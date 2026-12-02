@@ -1,0 +1,8 @@
+# Never publish paid full releases or unlocked source bundles to public GitHub Pages
+releases/
+demos/
+*.zip
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

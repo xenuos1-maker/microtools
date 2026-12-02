@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аудитор юнит-экономики WB / Ozon 2026 (УСН + НДС 5%/7%/22%) — Живое Демо | AgentSyndicate</title>
+  <meta name="description" content="Бесплатный онлайн-калькулятор и массовый CSV-аудитор юнит-экономики Wildberries и Ozon 2026: УСН + НДС 5%/7%/22% (порог 20 млн ₽), реальная логистика с учетом процента выкупа, поиск убыточных SKU локально в браузере.">
+  <meta property="og:title" content="Аудитор юнит-экономики WB / Ozon 2026 (УСН + НДС 5%/7%/22%) — Живое Демо | AgentSyndicate">
+  <meta property="og:description" content="Найдите убыточные SKU на Wildberries и Ozon с учетом налогов 2026 (УСН + НДС 5%/7%/22%) и реального процента выкупа. 100% локально в браузере.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Аудитор юнит-экономики WB / Ozon 2026 (УСН + НДС 5%/7%/22%)",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "offers": {
+      "@type": "Offer",
+      "price": "2900",
+      "priceCurrency": "RUB"
+    },
+    "description": "Калькулятор и массовый CSV-аудитор юнит-экономики для селлеров Wildberries и Ozon 2026: учет нового порога НДС 20 млн руб. (5%/7%/22%), эффективной логистики с процентом выкупа и автопоиска убыточных SKU."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(99, 102, 241, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --indigo: #6366f1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+        radial-gradient(800px 480px at 95% 0%, rgba(16, 185, 129, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-privacy {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .badge-demo {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-pro {
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+    }
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.14;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.65);
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #e2e8f0;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .input-ctl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #0b1222;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .input-ctl:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+    .input-ctl.short { width: 92px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    @media (max-width: 820px) {
+      .kpi-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .txt-profit { color: #34d399; }
+    .txt-loss { color: #fb7185; }
+    .txt-warn { color: #fbbf24; }
+    .txt-accent { color: #38bdf8; }
+    .alert-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      border: 1px solid;
+    }
+    .alert-loss {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fecdd3;
+    }
+    .alert-risk {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fde68a;
+    }
+    .alert-ok {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+    .stacked-bar {
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #0b1222;
+      margin: 10px 0 12px;
+      border: 1px solid var(--border);
+    }
+    .stacked-bar > div { height: 100%; transition: width 0.2s ease; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-table th, .mini-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .mini-table th {
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .mini-table .num { text-align: right; }
+    .mini-table tr.active-tax {
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .batch-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .toolbar-left, .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .inline-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(14, 165, 233, 0.55);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #022c22;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+    }
+    .btn-danger-outline {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+    .btn-pro-lock {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(234, 88, 12, 0.25));
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .dropzone {
+      border: 2px dashed rgba(99, 102, 241, 0.45);
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dropzone.dragover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .dropzone strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .dropzone span { font-size: 12.5px; color: var(--muted); }
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0b1222;
+    }
+    .sku-id { font-weight: 800; color: #f8fafc; font-size: 13px; }
+    .sku-name { font-size: 12px; color: var(--muted); max-width: 240px; }
+    .sub-cell { font-size: 11px; color: var(--muted); }
+    .mp-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .mp-wb { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .mp-ozon { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill-loss { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+    .pill-risk { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .pill-profit { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    tr.row-loss { background: rgba(244, 63, 94, 0.07); }
+    tr.row-risk { background: rgba(245, 158, 11, 0.05); }
+    .lock-banner {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+    .lock-banner strong { color: #fde68a; display: block; margin-bottom: 3px; }
+    .lock-banner span { color: #cbd5e1; }
+    .btn-unlock-sm {
+      background: #22c55e;
+      color: #022c22;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pro-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+    }
+    .filter-right { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-right .input-ctl { width: auto; min-width: 210px; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      max-width: 360px;
+      background: #0f172a;
+      border: 1px solid #22c55e;
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: #38bdf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">MP</div>
+        <div>
+          <div>UnitAudit 2026 &bull; WB &amp; Ozon</div>
+          <div style="font-size:11.5px;color:#94a3b8;font-weight:500;">УСН + НДС 5%/7%/22% &bull; Эффективный % выкупа</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="pill badge-privacy">&#128274; 100% локально в браузере</span>
+        <span class="pill badge-demo">DEMO РЕЖИМ (ЛИМИТ 5 SKU)</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Аудитор юнит-экономики <span>WB / Ozon 2026</span></h1>
+      <p>
+        Старые Excel-таблицы ломаются на новом пороге НДС 20 млн ₽ и занижают логистику в 2–4 раза на низком выкупе.
+        Проверьте реальную прибыль по каждому SKU с учетом расчетного НДС (<strong>5/105</strong>, <strong>7/107</strong>, <strong>22/122</strong>),
+        эффективной логистики и найдите убыточные артикулы за 10 секунд — без загрузки данных на чужие серверы.
+      </p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="single" role="tab" aria-selected="true">1. Калькулятор SKU + Налоги 2026</button>
+      <button type="button" class="tab-btn" data-tab="batch" role="tab" aria-selected="false">2. Массовый аудит CSV-прайса</button>
+    </nav>
+
+    <!-- TAB 1: SINGLE SKU -->
+    <section id="tab-single" class="panel">
+      <div class="calc-grid">
+        <div>
+          <div class="section-title">
+            <span>Параметры товара (SKU)</span>
+            <span style="font-size:11px;color:#38bdf8;font-weight:700;">Авторасчет в реальном времени</span>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-preset="hoodie">WB Одежда (выкуп 36% — ловушка!)</button>
+            <button type="button" class="preset-btn" data-preset="organizer">Ozon Дом (выкуп 84%)</button>
+            <button type="button" class="preset-btn" data-preset="shoes">WB Обувь (выкуп 29%)</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-price">Розничная цена продажи, ₽</label>
+              <input id="f-price" type="number" class="input-ctl" value="2490" min="1" step="10">
+            </div>
+            <div class="field">
+              <label for="f-cogs">Себестоимость закупки, ₽</label>
+              <input id="f-cogs" type="number" class="input-ctl" value="890" min="0" step="10">
+            </div>
+            <div class="field">
+              <label for="f-pack">Упаковка + фулфилмент, ₽</label>
+              <input id="f-pack" type="number" class="input-ctl" value="65" min="0" step="5">
+            </div>
+            <div class="field">
+              <label for="f-comm">Комиссия МП, %</label>
+              <input id="f-comm" type="number" class="input-ctl" value="24.5" min="0" max="60" step="0.5">
+            </div>
+            <div class="field">
+              <label for="f-log-fwd">Логистика до клиента, ₽</label>
+              <input id="f-log-fwd" type="number" class="input-ctl" value="135" min="0" step="5">
+            </div>
+            <div class="field">
+              <label for="f-log-ret">Обратная логистика (отказ), ₽</label>
+              <input id="f-log-ret" type="number" class="input-ctl" value="50" min="0" step="5">
+            </div>
+            <div class="field">
+              <label for="f-buyout">Процент выкупа (ПВ), %</label>
+              <input id="f-buyout" type="number" class="input-ctl" value="36" min="5" max="100" step="1">
+            </div>
+            <div class="field">
+              <label for="f-storage">Хранение на 1 выкуп, ₽</label>
+              <input id="f-storage" type="number" class="input-ctl" value="48" min="0" step="2">
+            </div>
+            <div class="field">
+              <label for="f-drr">Реклама (ДРР / TACoS), %</label>
+              <input id="f-drr" type="number" class="input-ctl" value="14" min="0" max="60" step="0.5">
+            </div>
+            <div class="field">
+              <label for="f-acq">Эквайринг + РКО, %</label>
+              <input id="f-acq" type="number" class="input-ctl" value="1.5" min="0" max="10" step="0.1">
+            </div>
+            <div class="field">
+              <label for="f-qty">Продаж в месяц, шт.</label>
+              <input id="f-qty" type="number" class="input-ctl" value="180" min="1" step="10">
+            </div>
+            <div class="field">
+              <label for="f-target">Целевая чистая маржа, %</label>
+              <input id="f-target" type="number" class="input-ctl" value="20" min="5" max="60" step="1">
+            </div>
+            <div class="field full">
+              <label for="f-tax">Налоговый режим 2026</label>
+              <select id="f-tax" class="input-ctl">
+                <option value="usn6_vat5" selected>УСН 6% + НДС 5% (оборот 20 – 272.5 млн ₽, расчет 5/105)</option>
+                <option value="usn6_vat0">УСН 6% без НДС (оборот до 20 млн ₽)</option>
+                <option value="usn6_vat7">УСН 6% + НДС 7% (оборот 272.5 – 490.5 млн ₽, расчет 7/107)</option>
+                <option value="usn15_vat5">УСН 15% (Доходы - Расходы, min 1%) + НДС 5%</option>
+                <option value="usn6_vat22">УСН 6% + НДС 22% (с вычетом входного НДС)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <span>Финансовый вердикт SKU</span>
+            <span id="single-verdict-badge" class="status-pill pill-loss">УБЫТОК</span>
+          </div>
+
+          <div id="single-alert" class="alert-box alert-loss"></div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Чистая прибыль / шт.</div>
+              <div class="kpi-value" id="out-net-unit">0 ₽</div>
+              <div class="kpi-sub" id="out-margin-roi">Маржа 0% &bull; ROI 0%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Прибыль в месяц</div>
+              <div class="kpi-value" id="out-net-month">0 ₽</div>
+              <div class="kpi-sub" id="out-revenue-month">Выручка: 0 ₽</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Эффективная логистика</div>
+              <div class="kpi-value txt-warn" id="out-eff-log">0 ₽</div>
+              <div class="kpi-sub" id="out-eff-log-mult">С учетом возвратов и ПВ</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Рекомендованная цена</div>
+              <div class="kpi-value txt-accent" id="out-rec-price">0 ₽</div>
+              <div class="kpi-sub" id="out-be-price">Безубыток: 0 ₽</div>
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-top:6px;">
+            <span>Структура розничной цены</span>
+            <span id="out-tax-summary" style="font-size:12px;color:#cbd5e1;font-weight:700;">Налоги: 0 ₽</span>
+          </div>
+          <div class="stacked-bar" id="cost-bar"></div>
+          <div class="legend" id="cost-legend"></div>
+
+          <div class="section-title" style="margin-top:8px;">
+            <span>Сравнение налоговых режимов 2026 на этом SKU</span>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Режим 2026</th>
+                <th class="num">НДС</th>
+                <th class="num">УСН</th>
+                <th class="num">Прибыль/шт</th>
+                <th class="num">Маржа</th>
+              </tr>
+            </thead>
+            <tbody id="tax-compare-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BATCH CSV AUDIT -->
+    <section id="tab-batch" class="panel" style="display:none;">
+      
+          <div class="batch-toolbar">
+            <div class="toolbar-left">
+              <label class="inline-field">
+                <span>Налоговый режим 2026</span>
+                <select id="batch-tax-mode" class="input-ctl">
+                  <option value="usn6_vat5" selected>УСН 6% + НДС 5% (20–272.5 млн ₽)</option>
+                  <option value="usn6_vat0">УСН 6% без НДС (&lt;20 млн ₽)</option>
+                  <option value="usn6_vat7">УСН 6% + НДС 7% (272.5–490.5 млн ₽)</option>
+                  <option value="usn15_vat5">УСН 15% Д-Р + НДС 5%</option>
+                  <option value="usn6_vat22">УСН 6% + НДС 22% (с вычетом)</option>
+                </select>
+              </label>
+              <label class="inline-field">
+                <span>Целевая маржа, %</span>
+                <input type="number" id="batch-target-margin" class="input-ctl short" value="20" min="5" max="60" step="1">
+              </label>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-primary" id="btn-load-sample">Загрузить пример (28 SKU WB/Ozon)</button>
+              <button type="button" class="btn btn-ghost" id="btn-download-template">Скачать шаблон CSV</button>
+              <button type="button" class="btn btn-pro-lock" id="btn-pro-export">Экспорт отчета в Excel &#128274; Pro</button>
+            </div>
+          </div>
+
+
+      <div class="dropzone" id="csv-dropzone">
+        <input type="file" id="csv-file-input" accept=".csv,.tsv,.txt" style="display:none;">
+        <strong>Перетащите ваш CSV / TSV-файл сюда или кликните для выбора</strong>
+        <span>Поддерживаются разделители <code>;</code>, <code>,</code>, <code>Tab</code> и кодировки UTF-8 / Windows-1251. Файл не отправляется на сервер.</span>
+      </div>
+
+      <div id="batch-results" style="display:none;">
+        <div class="kpi-grid four">
+          <div class="kpi">
+            <div class="kpi-label">Обработано позиций</div>
+            <div class="kpi-value" id="batch-kpi-total">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Убыточные SKU (утечка)</div>
+            <div class="kpi-value txt-loss" id="batch-kpi-loss">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Зона риска (&lt;12% маржи)</div>
+            <div class="kpi-value txt-warn" id="batch-kpi-risk">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Итого чистая прибыль</div>
+            <div class="kpi-value txt-profit" id="batch-kpi-profit">0 ₽</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Артикул / Товар</th>
+                <th>МП</th>
+                <th>Статус</th>
+                <th class="num">Цена</th>
+                <th class="num">Эфф. логистика</th>
+                <th class="num">Налоги 2026</th>
+                <th class="num">Прибыль/шт</th>
+                <th class="num">Маржа</th>
+                <th class="num">Прибыль/мес</th>
+                <th class="num">Рек. цена</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody"></tbody>
+          </table>
+        </div>
+        
+          <div id="demo-lock-banner" class="lock-banner" style="display:none;">
+            <div>
+              <strong>Еще <span id="demo-hidden-count">23</span> SKU скрыты в Demo-версии.</strong>
+              <span>В публичном демо движок обрабатывает строго первые 5 строк и отключает выгрузку Excel. Получите безлимитную автономную Pro-версию + CLI-скрипт навсегда за 2 900 ₽.</span>
+            </div>
+            <button type="button" class="btn btn-unlock-sm" id="btn-banner-unlock">Разблокировать все SKU &rarr;</button>
+          </div>
+
+      </div>
+    </section>
+
+    
+<!-- PAYWALL_WIDGET_START -->
+<section id="paywall-unlock" class="pw-card" aria-labelledby="pw-heading">
+  <style>
+    .pw-card {
+      position: relative;
+      margin: 28px 0;
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1120 0%, #111c33 55%, #172554 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .pw-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0) 70%);
+      pointer-events: none;
+    }
+    .pw-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(210px, 240px);
+      gap: 26px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .pw-grid { grid-template-columns: 1fr; }
+    }
+    .pw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    .pw-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pw-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .pw-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .pw-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .pw-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .pw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pw-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 55%, #06b6d4 100%);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pw-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .pw-price-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(2, 44, 34, 0.18);
+      font-weight: 900;
+    }
+    .pw-order-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pw-order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fde047;
+      letter-spacing: 0.04em;
+    }
+    .pw-copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pw-copy-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .pw-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .pw-qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .pw-qr-frame {
+      width: 168px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .pw-qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .pw-qr-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+  <div class="pw-grid">
+    <div>
+      <div class="pw-badge">PRO UNLOCK &bull; РАЗОВАЯ ОПЛАТА &bull; НАВСЕГДА</div>
+      <h2 id="pw-heading" class="pw-title">Разблокировать полную Pro-версию UnitAudit 2026</h2>
+      <p class="pw-sub">Снимите лимит в 5 SKU навсегда: загружайте выгрузки на 10 000+ артикулов WB/Ozon, выгружайте готовый Excel-отчет по убыткам и запускайте пакетный Python CLI.</p>
+      <ul class="pw-list">
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Безлимитный аудит CSV/TSV-прайсов (10 000+ SKU в браузере)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Полный экспорт отчета в Excel CSV + отдельная выгрузка убыточных SKU</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Автономный офлайн-файл (работает без интернета навсегда)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Бонус: Python CLI-скрипт batch_audit_cli.py для автоматизации</span></li>
+      </ul>
+      <div class="pw-actions">
+        <a class="pw-cta" href="https://yoomoney.ru/fundraise/1LTNPE2606J.261202" target="_blank" rel="noopener noreferrer">
+          <span>Оплатить / Разблокировать полную версию</span>
+          <span class="pw-price-pill">2 900 ₽</span>
+        </a>
+        <div class="pw-order-box">
+          <span>Код заказа:</span>
+          <span id="pw-order-id" class="pw-order-code">#ORD-001</span>
+          <button type="button" class="pw-copy-btn" id="pw-copy-order-btn" onclick="(function(btn){var code='#ORD-001';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).catch(function(){});}else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}btn.textContent='Скопировано!';setTimeout(function(){btn.textContent='Копировать';},1800);})(this)">Копировать</button>
+        </div>
+      </div>
+      <p class="pw-hint">После перевода укажите код заказа в комментарии — полная версия (ZIP без ограничений) отправляется в ответ в течение 5 минут.</p>
+    </div>
+    <div class="pw-qr-panel">
+      <div class="pw-qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" role="img" aria-label="QR-код для оплаты" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;border-radius:12px;"><rect width="41" height="41" fill="#ffffff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h9v1h-9zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM19 6h9v1h-9zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h3v1h-3zM24 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h5v1h-5zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h6v1h-6zM18 15h1v1h-1zM23 15h3v1h-3zM32 15h3v1h-3zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h4v1h-4zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM27 16h1v1h-1zM32 16h2v1h-2zM35 16h1v1h-1zM7 17h2v1h-2zM13 17h9v1h-9zM24 17h8v1h-8zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h5v1h-5zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h5v1h-5zM35 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h6v1h-6zM20 19h1v1h-1zM22 19h9v1h-9zM33 19h2v1h-2zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h4v1h-4zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h4v1h-4zM16 21h2v1h-2zM20 21h4v1h-4zM25 21h3v1h-3zM29 21h3v1h-3zM33 21h3v1h-3zM4 22h3v1h-3zM8 22h4v1h-4zM13 22h1v1h-1zM15 22h7v1h-7zM24 22h2v1h-2zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h3v1h-3zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM19 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h5v1h-5zM5 24h7v1h-7zM13 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h2v1h-2zM15 25h3v1h-3zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h3v1h-3zM31 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM13 26h3v1h-3zM19 26h2v1h-2zM24 26h2v1h-2zM28 26h1v1h-1zM30 26h3v1h-3zM34 26h2v1h-2zM4 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h3v1h-3zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM17 28h3v1h-3zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h6v1h-6zM34 28h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h3v1h-3zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM18 31h2v1h-2zM23 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h3v1h-3zM24 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM32 33h5v1h-5zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM21 34h3v1h-3zM26 34h2v1h-2zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h4v1h-4zM20 35h1v1h-1zM22 35h4v1h-4zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z" fill="#0f172a"/></svg>
+      </div>
+      <div class="pw-qr-caption">Оплата по QR-коду (ЮMoney)</div>
+      <div class="pw-qr-sub">Укажите <strong>#ORD-001</strong> в комментарии</div>
+    </div>
+  </div>
+</section>
+<!-- PAYWALL_WIDGET_END -->
+
+
+    <footer>
+      <div>UnitAudit 2026 &bull; Работает 100% локально в браузере (Zero-Backend, 0 ₽ серверов)</div>
+      <div><a href="../index.html">&larr; Все микро-инструменты AgentSyndicate</a></div>
+    </footer>
+  </div>
+
+  <div id="demo-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SAMPLE_CSV = "sku;name;mp;price;cogs;packaging;commission_pct;acquiring_pct;log_forward;log_return;buyout_pct;storage;drr_pct;monthly_qty\nWB-10421;Худи оверсайз с начесом унисекс;WB;2490;890;65;24.5;1.5;135;50;36;48;14;180\nWB-10422;Костюм спортивный женский футер;WB;3890;1420;80;24.5;1.5;165;50;31;62;15;140\nOZ-20911;Органайзер для косметики акрил;Ozon;1290;340;45;19.0;1.5;118;65;84;28;11;310\nWB-10455;Кроссовки демисезонные сетка;WB;2990;1180;75;23.0;1.5;155;50;29;55;13;210\nOZ-20934;Термокружка вакуумная 500 мл;Ozon;1490;410;40;18.5;1.5;95;55;88;22;10;260\nWB-10501;Платье миди трикотаж лапша;WB;2290;820;55;25.0;1.5;125;50;33;44;16;195\nWB-10519;Набор контейнеров для круп 6 шт;WB;1690;520;70;21.0;1.5;148;50;78;38;12;240\nOZ-20977;Коврик для йоги TPE 6 мм;Ozon;1890;590;55;19.5;1.5;132;60;82;35;11;175\nWB-10544;Куртка демисезонная стеганая;WB;4590;1790;95;24.5;1.5;195;50;34;78;14;115\nOZ-21004;Увлажнитель воздуха ультразвуковой;Ozon;2390;760;60;17.5;1.5;124;65;85;34;12;220\nWB-10588;Джинсы прямые высокая посадка;WB;2790;1090;60;24.5;1.5;140;50;32;50;15;165\nWB-10602;Плед пушистый микрофибра 200x220;WB;1790;610;75;22.0;1.5;160;50;76;45;13;290\nOZ-21038;Набор ножей кухонных 5 предметов;Ozon;2590;840;65;18.0;1.5;128;60;86;30;10;150\nWB-10615;Сумка шоппер экокожа;WB;1590;490;45;23.5;1.5;112;50;68;29;14;230\nWB-10629;Рубашка оверсайз хлопок;WB;1990;740;50;24.5;1.5;115;50;35;38;15;205\nOZ-21061;Фен-щетка с ионизацией 1200 Вт;Ozon;3190;1050;70;17.0;1.5;130;65;87;32;11;160\nWB-10640;Шторы блэкаут 2 полотна 150x270;WB;2890;960;85;22.5;1.5;168;50;72;52;12;190\nWB-10658;Ботинки челси экокожа;WB;3490;1450;85;23.0;1.5;175;50;28;64;14;130\nOZ-21089;Лампа настольная LED с диммером;Ozon;1990;620;55;18.0;1.5;115;60;85;28;10;210\nWB-10677;Набор полотенец махровых 3 шт;WB;1490;470;50;22.0;1.5;122;50;79;31;12;270\nOZ-21102;Блендер погружной 1000 Вт;Ozon;2690;880;65;16.5;1.5;126;65;88;29;11;185\nWB-10691;Жилетка утепленная женская;WB;2590;980;65;24.5;1.5;145;50;35;49;16;155\nWB-10712;Чехол на диван натяжной 3-местный;WB;2190;730;60;22.0;1.5;138;50;71;40;13;170\nOZ-21145;Весы напольные умные Bluetooth;Ozon;1390;420;45;17.5;1.5;108;55;86;24;11;320\nWB-10733;Рюкзак городской водоотталкивающий;WB;2390;760;55;23.0;1.5;135;50;74;36;12;200\nOZ-21170;Подставка для ноутбука алюминий;Ozon;1590;430;40;18.0;1.5;98;55;90;20;9;280\nWB-10754;Свитер крупной вязки шерсть;WB;2690;1040;60;24.5;1.5;138;50;34;47;14;145\nOZ-21199;Швабра с отжимом и ведром 12 л;Ozon;1890;660;85;19.0;1.5;182;75;79;46;13;235\n";
+
+    const TAX_LABELS = {
+      usn6_vat0: 'УСН 6% без НДС (<20 млн)',
+      usn6_vat5: 'УСН 6% + НДС 5% (5/105)',
+      usn6_vat7: 'УСН 6% + НДС 7% (7/107)',
+      usn15_vat5: 'УСН 15% Д-Р + НДС 5%',
+      usn6_vat22: 'УСН 6% + НДС 22% (с вычетом)'
+    };
+
+    const PRESETS = {
+      hoodie: { price: 2490, cogs: 890, packaging: 65, commissionPct: 24.5, logForward: 135, logReturn: 50, buyoutPct: 36, storage: 48, drrPct: 14, acquiringPct: 1.5, monthlyQty: 180 },
+      organizer: { price: 1290, cogs: 340, packaging: 45, commissionPct: 19, logForward: 118, logReturn: 65, buyoutPct: 84, storage: 28, drrPct: 11, acquiringPct: 1.5, monthlyQty: 310 },
+      shoes: { price: 2990, cogs: 1180, packaging: 75, commissionPct: 23, logForward: 155, logReturn: 50, buyoutPct: 29, storage: 55, drrPct: 13, acquiringPct: 1.5, monthlyQty: 210 }
+    };
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function numVal(id, fallback = 0) {
+      const el = document.getElementById(id);
+      if (!el) return fallback;
+      const v = parseFloat(String(el.value).replace(',', '.'));
+      return Number.isFinite(v) ? v : fallback;
+    }
+
+    function fmtRub(val) {
+      const sign = val < 0 ? '−' : '';
+      return sign + Math.round(Math.abs(val)).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function calcSku(row, taxMode, priceOverride = null) {
+      const price = priceOverride === null ? row.price : priceOverride;
+      const cogs = row.cogs;
+      const packaging = row.packaging;
+      const commission = price * (row.commissionPct / 100);
+      const acquiring = price * (row.acquiringPct / 100);
+      const buyout = Math.max(0.05, Math.min(1, row.buyoutPct / 100));
+      const effLogistics = (row.logForward + (1 - buyout) * row.logReturn) / buyout;
+      const storage = row.storage;
+      const ads = price * (row.drrPct / 100);
+
+      let vat = 0;
+      let usn = 0;
+      if (taxMode === 'usn6_vat0') {
+        vat = 0;
+        usn = price * 0.06;
+      } else if (taxMode === 'usn6_vat5') {
+        vat = price * 5 / 105;
+        usn = (price - vat) * 0.06;
+      } else if (taxMode === 'usn6_vat7') {
+        vat = price * 7 / 107;
+        usn = (price - vat) * 0.06;
+      } else if (taxMode === 'usn15_vat5') {
+        vat = price * 5 / 105;
+        const revExVat = price - vat;
+        const expenses = cogs + packaging + commission + acquiring + effLogistics + storage + ads;
+        usn = Math.max(revExVat * 0.01, Math.max(0, revExVat - expenses) * 0.15);
+      } else if (taxMode === 'usn6_vat22') {
+        const outVat = price * 22 / 122;
+        const inVat = (cogs + commission + effLogistics + storage + ads) * 22 / 122;
+        vat = Math.max(0, outVat - inVat);
+        usn = (price - outVat) * 0.06;
+      }
+
+      const totalCosts = cogs + packaging + commission + acquiring + effLogistics + storage + ads + vat + usn;
+      const netProfit = price - totalCosts;
+      const marginPct = price > 0 ? (netProfit / price) * 100 : 0;
+      const inv = cogs + packaging;
+      const roiPct = inv > 0 ? (netProfit / inv) * 100 : 0;
+      const monthlyProfit = netProfit * row.monthlyQty;
+
+      return {
+        price, cogs, packaging, commission, acquiring, effLogistics, storage, ads,
+        vat, usn, totalCosts, netProfit, marginPct, roiPct, monthlyProfit
+      };
+    }
+
+    function solvePriceForMargin(row, taxMode, targetMarginPct) {
+      let lo = 1;
+      let hi = Math.max(row.price * 5, (row.cogs + row.packaging + row.logForward) * 12, 50000);
+      if (calcSku(row, taxMode, hi).marginPct < targetMarginPct) return 0;
+      for (let i = 0; i < 45; i++) {
+        const mid = (lo + hi) / 2;
+        if (calcSku(row, taxMode, mid).marginPct >= targetMarginPct) hi = mid;
+        else lo = mid;
+      }
+      return Math.ceil(hi);
+    }
+
+    function readSingleForm() {
+      return {
+        sku: 'SINGLE',
+        name: 'Текущий SKU',
+        mp: 'WB',
+        price: Math.max(1, numVal('f-price', 2490)),
+        cogs: Math.max(0, numVal('f-cogs', 890)),
+        packaging: Math.max(0, numVal('f-pack', 65)),
+        commissionPct: Math.max(0, numVal('f-comm', 24.5)),
+        logForward: Math.max(0, numVal('f-log-fwd', 135)),
+        logReturn: Math.max(0, numVal('f-log-ret', 50)),
+        buyoutPct: Math.max(5, Math.min(100, numVal('f-buyout', 36))),
+        storage: Math.max(0, numVal('f-storage', 48)),
+        drrPct: Math.max(0, numVal('f-drr', 14)),
+        acquiringPct: Math.max(0, numVal('f-acq', 1.5)),
+        monthlyQty: Math.max(1, numVal('f-qty', 180))
+      };
+    }
+
+    function updateSingleCalc() {
+      const row = readSingleForm();
+      const taxMode = document.getElementById('f-tax').value;
+      const targetMargin = numVal('f-target', 20);
+      const res = calcSku(row, taxMode);
+      const bePrice = solvePriceForMargin(row, taxMode, 0);
+      const recPrice = solvePriceForMargin(row, taxMode, targetMargin);
+
+      const netUnitEl = document.getElementById('out-net-unit');
+      netUnitEl.textContent = fmtRub(res.netProfit);
+      netUnitEl.className = 'kpi-value ' + (res.netProfit < 0 ? 'txt-loss' : 'txt-profit');
+
+      document.getElementById('out-margin-roi').textContent =
+        `Маржа ${res.marginPct.toFixed(1)}% • ROI ${res.roiPct.toFixed(0)}%`;
+
+      const netMonthEl = document.getElementById('out-net-month');
+      netMonthEl.textContent = fmtRub(res.monthlyProfit);
+      netMonthEl.className = 'kpi-value ' + (res.monthlyProfit < 0 ? 'txt-loss' : 'txt-profit');
+      document.getElementById('out-revenue-month').textContent = `Выручка: ${fmtRub(row.price * row.monthlyQty)}/мес`;
+
+      const mult = row.logForward > 0 ? (res.effLogistics / row.logForward).toFixed(1) : '1.0';
+      document.getElementById('out-eff-log').textContent = fmtRub(res.effLogistics);
+      document.getElementById('out-eff-log-mult').textContent = `×${mult} к базовой (${row.logForward} ₽) при выкупе ${row.buyoutPct}%`;
+
+      document.getElementById('out-rec-price').textContent = recPrice > 0 ? fmtRub(recPrice) : 'Недостижимо';
+      document.getElementById('out-be-price').textContent = `Безубыток: ${fmtRub(bePrice)} (для маржи ${targetMargin}%)`;
+      document.getElementById('out-tax-summary').textContent = `Налоги 2026: ${fmtRub(res.vat + res.usn)} (НДС ${fmtRub(res.vat)} + УСН ${fmtRub(res.usn)})`;
+
+      const badge = document.getElementById('single-verdict-badge');
+      const alertBox = document.getElementById('single-alert');
+      if (res.netProfit < 0) {
+        badge.textContent = 'УБЫТОК';
+        badge.className = 'status-pill pill-loss';
+        alertBox.className = 'alert-box alert-loss';
+        alertBox.textContent = `Товар работает в минус: потеря ${fmtRub(Math.abs(res.monthlyProfit))} в месяц! Поднимите цену минимум до ${fmtRub(bePrice)} (или до ${fmtRub(recPrice)} для маржи ${targetMargin}%).`;
+      } else if (res.marginPct < 12) {
+        badge.textContent = 'ЗОНА РИСКА';
+        badge.className = 'status-pill pill-risk';
+        alertBox.className = 'alert-box alert-risk';
+        alertBox.textContent = `Низкий запас прочности (${res.marginPct.toFixed(1)}%): любая акция маркетплейса или рост ДРР на 3% уведет SKU в минус. Целевая цена: ${fmtRub(recPrice)}.`;
+      } else {
+        badge.textContent = 'ПРОФИТ';
+        badge.className = 'status-pill pill-profit';
+        alertBox.className = 'alert-box alert-ok';
+        alertBox.textContent = `Здоровая юнит-экономика 2026: чистая маржа ${res.marginPct.toFixed(1)}%, ROI на закупку ${res.roiPct.toFixed(0)}%, чистый денежный поток ${fmtRub(res.monthlyProfit)}/мес.`;
+      }
+
+      // Stacked cost breakdown
+      const segments = [
+        { label: 'Закупка + ФФ', val: res.cogs + res.packaging, color: '#6366f1' },
+        { label: 'Комиссия + Экв.', val: res.commission + res.acquiring, color: '#0ea5e9' },
+        { label: 'Логистика + Хран.', val: res.effLogistics + res.storage, color: '#f59e0b' },
+        { label: 'Реклама (ДРР)', val: res.ads, color: '#ec4899' },
+        { label: 'Налоги 2026', val: res.vat + res.usn, color: '#ef4444' },
+        { label: 'Прибыль', val: Math.max(0, res.netProfit), color: '#10b981' }
+      ];
+      const totalBar = segments.reduce((s, x) => s + x.val, 0) || 1;
+      const barEl = document.getElementById('cost-bar');
+      const legEl = document.getElementById('cost-legend');
+      barEl.innerHTML = '';
+      legEl.innerHTML = '';
+      segments.forEach(seg => {
+        const pct = (seg.val / totalBar) * 100;
+        const d = document.createElement('div');
+        d.style.width = pct.toFixed(2) + '%';
+        d.style.background = seg.color;
+        d.title = `${seg.label}: ${fmtRub(seg.val)} (${pct.toFixed(1)}%)`;
+        barEl.appendChild(d);
+
+        const l = document.createElement('span');
+        l.innerHTML = `<span class="dot" style="background:${seg.color}"></span>${seg.label}: <strong>${fmtRub(seg.val)}</strong>`;
+        legEl.appendChild(l);
+      });
+
+      // Compare all 5 tax modes
+      const cmpBody = document.getElementById('tax-compare-body');
+      cmpBody.innerHTML = '';
+      Object.entries(TAX_LABELS).forEach(([key, label]) => {
+        const c = calcSku(row, key);
+        const tr = document.createElement('tr');
+        if (key === taxMode) tr.className = 'active-tax';
+        tr.innerHTML = `
+          <td>${esc(label)}</td>
+          <td class="num">${fmtRub(c.vat)}</td>
+          <td class="num">${fmtRub(c.usn)}</td>
+          <td class="num ${c.netProfit < 0 ? 'txt-loss' : 'txt-profit'}"><strong>${fmtRub(c.netProfit)}</strong></td>
+          <td class="num">${c.marginPct.toFixed(1)}%</td>
+        `;
+        cmpBody.appendChild(tr);
+      });
+    }
+
+    function parseNum(v, fallback = 0) {
+      if (v === undefined || v === null) return fallback;
+      const cleaned = String(v).trim().replace(/\s+/g, '').replace(',', '.').replace('%', '');
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function parseCsvText(text) {
+      const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return [];
+      const first = lines[0];
+      const counts = { ';': (first.match(/;/g) || []).length, ',': (first.match(/,/g) || []).length, '\t': (first.match(/\t/g) || []).length };
+      const delim = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+      const headers = first.split(delim).map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+
+      const idxOf = (...names) => {
+        for (const n of names) {
+          const i = headers.indexOf(n.toLowerCase());
+          if (i !== -1) return i;
+        }
+        return -1;
+      };
+
+      const cols = {
+        sku: idxOf('sku', 'артикул'),
+        name: idxOf('name', 'название', 'товар'),
+        mp: idxOf('mp', 'площадка', 'маркетплейс'),
+        price: idxOf('price', 'цена'),
+        cogs: idxOf('cogs', 'себестоимость', 'закупка'),
+        packaging: idxOf('packaging', 'упаковка', 'фф'),
+        commissionPct: idxOf('commission_pct', 'комиссия_%', 'комиссия'),
+        acquiringPct: idxOf('acquiring_pct', 'эквайринг_%', 'эквайринг'),
+        logForward: idxOf('log_forward', 'логистика_туда', 'логистика'),
+        logReturn: idxOf('log_return', 'логистика_обратно', 'обратная_логистика'),
+        buyoutPct: idxOf('buyout_pct', 'выкуп_%', 'выкуп'),
+        storage: idxOf('storage', 'хранение'),
+        drrPct: idxOf('drr_pct', 'дрр_%', 'реклама_%'),
+        monthlyQty: idxOf('monthly_qty', 'продаж_мес', 'продажи')
+      };
+
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const parts = lines[i].split(delim).map(p => p.trim().replace(/^"|"$/g, ''));
+        if (parts.length < 3) continue;
+        const get = (k, def = '') => cols[k] >= 0 ? (parts[cols[k]] ?? def) : def;
+        rows.push({
+          sku: get('sku', `SKU-${i}`),
+          name: get('name', `Товар ${i}`),
+          mp: get('mp', 'WB'),
+          price: Math.max(1, parseNum(get('price'), 1500)),
+          cogs: Math.max(0, parseNum(get('cogs'), 500)),
+          packaging: Math.max(0, parseNum(get('packaging'), 45)),
+          commissionPct: Math.max(0, parseNum(get('commissionPct'), 22)),
+          acquiringPct: Math.max(0, parseNum(get('acquiringPct'), 1.5)),
+          logForward: Math.max(0, parseNum(get('logForward'), 110)),
+          logReturn: Math.max(0, parseNum(get('logReturn'), 50)),
+          buyoutPct: Math.max(5, Math.min(100, parseNum(get('buyoutPct'), 70))),
+          storage: Math.max(0, parseNum(get('storage'), 30)),
+          drrPct: Math.max(0, parseNum(get('drrPct'), 11)),
+          monthlyQty: Math.max(1, parseNum(get('monthlyQty'), 80))
+        });
+      }
+      return rows;
+    }
+
+    let currentBatchRaw = [];
+    
+    const DEMO_SKU_LIMIT = 5;
+    let lastLoadedMeta = { total: 0, shown: 0 };
+
+    function renderBatchAudit(rawRows) {
+      const taxMode = document.getElementById('batch-tax-mode').value;
+      const targetMargin = numVal('batch-target-margin', 20);
+      const totalCount = rawRows.length;
+      const limitedRows = rawRows.slice(0, DEMO_SKU_LIMIT);
+      lastLoadedMeta = { total: totalCount, shown: limitedRows.length };
+
+      const evaluated = limitedRows.map((row, idx) => {
+        const res = calcSku(row, taxMode);
+        const bePrice = solvePriceForMargin(row, taxMode, 0);
+        const recPrice = solvePriceForMargin(row, taxMode, targetMargin);
+        const status = res.netProfit < 0 ? 'loss' : (res.marginPct < 12 ? 'risk' : 'profit');
+        return { idx: idx + 1, row, res, bePrice, recPrice, status };
+      });
+
+      const lossItems = evaluated.filter(x => x.status === 'loss');
+      const riskItems = evaluated.filter(x => x.status === 'risk');
+      const monthlyNet = evaluated.reduce((s, x) => s + x.res.monthlyProfit, 0);
+      const monthlyBleed = lossItems.reduce((s, x) => s + x.res.monthlyProfit, 0);
+
+      document.getElementById('batch-kpi-total').textContent = `${limitedRows.length} из ${totalCount} SKU`;
+      document.getElementById('batch-kpi-loss').textContent = `${lossItems.length} шт. (${fmtRub(monthlyBleed)}/мес)`;
+      document.getElementById('batch-kpi-risk').textContent = `${riskItems.length} шт.`;
+      document.getElementById('batch-kpi-profit').textContent = `${fmtRub(monthlyNet)}/мес`;
+
+      const tbody = document.getElementById('batch-tbody');
+      tbody.innerHTML = '';
+      evaluated.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.className = item.status === 'loss' ? 'row-loss' : (item.status === 'risk' ? 'row-risk' : '');
+        const statusLabel = item.status === 'loss' ? 'УБЫТОК' : (item.status === 'risk' ? 'РИСК' : 'ПРОФИТ');
+        const pillClass = item.status === 'loss' ? 'pill-loss' : (item.status === 'risk' ? 'pill-risk' : 'pill-profit');
+        tr.innerHTML = `
+          <td><div class="sku-id">${esc(item.row.sku)}</div><div class="sku-name">${esc(item.row.name)}</div></td>
+          <td><span class="mp-tag mp-${esc(item.row.mp.toLowerCase())}">${esc(item.row.mp)}</span></td>
+          <td><span class="status-pill ${pillClass}">${statusLabel}</span></td>
+          <td class="num">${fmtRub(item.row.price)}</td>
+          <td class="num">${fmtRub(item.res.effLogistics)}<div class="sub-cell">выкуп ${item.row.buyoutPct}%</div></td>
+          <td class="num">${fmtRub(item.res.vat + item.res.usn)}<div class="sub-cell">НДС ${fmtRub(item.res.vat)}</div></td>
+          <td class="num ${item.res.netProfit < 0 ? 'txt-loss' : 'txt-profit'}">${fmtRub(item.res.netProfit)}</td>
+          <td class="num">${item.res.marginPct.toFixed(1)}%</td>
+          <td class="num ${item.res.monthlyProfit < 0 ? 'txt-loss' : 'txt-profit'}">${fmtRub(item.res.monthlyProfit)}</td>
+          <td class="num"><strong>${fmtRub(item.recPrice)}</strong><div class="sub-cell">мин ${fmtRub(item.bePrice)}</div></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const hiddenCount = Math.max(0, totalCount - limitedRows.length);
+      const lockBanner = document.getElementById('demo-lock-banner');
+      if (hiddenCount > 0) {
+        lockBanner.style.display = 'flex';
+        document.getElementById('demo-hidden-count').textContent = String(hiddenCount);
+      } else {
+        lockBanner.style.display = 'none';
+      }
+      document.getElementById('batch-results').style.display = 'block';
+    }
+
+    function jumpToPaywall(reason) {
+      const el = document.getElementById('paywall-unlock');
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.style.outline = '2px solid #22c55e';
+      el.style.outlineOffset = '4px';
+      const toast = document.getElementById('demo-toast');
+      if (toast && reason) {
+        toast.textContent = reason;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3600);
+      }
+      setTimeout(() => { el.style.outline = 'none'; }, 2400);
+    }
+
+
+    function loadCsvFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const buf = new Uint8Array(reader.result);
+        let text = new TextDecoder('utf-8').decode(buf);
+        if (text.includes('\uFFFD')) {
+          try { text = new TextDecoder('windows-1251').decode(buf); } catch (e) {}
+        }
+        currentBatchRaw = parseCsvText(text);
+        if (currentBatchRaw.length) renderBatchAudit(currentBatchRaw);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-single').style.display = tab === 'single' ? 'block' : 'none';
+        document.getElementById('tab-batch').style.display = tab === 'batch' ? 'block' : 'none';
+      });
+    });
+
+    // Presets
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById('f-price').value = p.price;
+        document.getElementById('f-cogs').value = p.cogs;
+        document.getElementById('f-pack').value = p.packaging;
+        document.getElementById('f-comm').value = p.commissionPct;
+        document.getElementById('f-log-fwd').value = p.logForward;
+        document.getElementById('f-log-ret').value = p.logReturn;
+        document.getElementById('f-buyout').value = p.buyoutPct;
+        document.getElementById('f-storage').value = p.storage;
+        document.getElementById('f-drr').value = p.drrPct;
+        document.getElementById('f-acq').value = p.acquiringPct;
+        document.getElementById('f-qty').value = p.monthlyQty;
+        updateSingleCalc();
+      });
+    });
+
+    // Single inputs
+    document.querySelectorAll('#tab-single input, #tab-single select').forEach(el => {
+      el.addEventListener('input', updateSingleCalc);
+      el.addEventListener('change', updateSingleCalc);
+    });
+
+    // Batch controls
+    document.getElementById('btn-load-sample').addEventListener('click', () => {
+      currentBatchRaw = parseCsvText(SAMPLE_CSV);
+      renderBatchAudit(currentBatchRaw);
+    });
+
+    document.getElementById('btn-download-template').addEventListener('click', () => {
+      const templateLines = SAMPLE_CSV.split(/\r?\n/).slice(0, 4).join('\r\n');
+      const blob = new Blob(['\uFEFF' + templateLines], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'template_wb_ozon_sku_2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('batch-tax-mode').addEventListener('change', () => {
+      if (currentBatchRaw.length) renderBatchAudit(currentBatchRaw);
+    });
+    document.getElementById('batch-target-margin').addEventListener('input', () => {
+      if (currentBatchRaw.length) renderBatchAudit(currentBatchRaw);
+    });
+
+    const dz = document.getElementById('csv-dropzone');
+    const fi = document.getElementById('csv-file-input');
+    dz.addEventListener('click', () => fi.click());
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) loadCsvFile(e.dataTransfer.files[0]);
+    });
+    fi.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) loadCsvFile(e.target.files[0]);
+    });
+
+    
+    document.getElementById('btn-pro-export').addEventListener('click', () => {
+      jumpToPaywall('Полный экспорт Excel/CSV и аудит 10 000+ SKU доступны в Pro-версии (#ORD-001).');
+    });
+    document.getElementById('btn-banner-unlock').addEventListener('click', () => {
+      jumpToPaywall('Оплатите #ORD-001 по кнопке или QR-коду — полная версия придет без ограничений.');
+    });
+
+
+    // Initial render
+    updateSingleCalc();
+  </script>
+</body>
+</html>
