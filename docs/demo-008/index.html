@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Готовый 6-секционный сайт агентства + Конструктор HTML/Tilda — Живое демо | AgentSyndicate</title>
+  <meta name="description" content="Готовый одностраничный сайт агентства из 6 секций (Hero, Услуги, Прайс, Отзывы, Контакты, Реквизиты и Политика) с живым редактором и чистым HTML-экспортом.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="canonical" href="https://xenuos1-maker.github.io/microtools/demo-008/">
+  <meta property="og:url" content="https://xenuos1-maker.github.io/microtools/demo-008/">
+  <meta property="og:image" content="https://xenuos1-maker.github.io/microtools/assets/og-demo-008.svg">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 460px at 10% 0%, rgba(99, 102, 241, 0.2), transparent 60%),
+        radial-gradient(800px 460px at 95% 15%, rgba(16, 185, 129, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .builder-topbar {
+      position: sticky; top: 0; z-index: 60;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 20px; background: rgba(7, 11, 20, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge-live {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .b-btn {
+      border: none; border-radius: 9px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .b-ghost { background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border); }
+    .b-pro { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .b-green { background: #22c55e; color: #022c22; }
+    .editor-drawer {
+      max-width: 1160px; margin: 14px auto 0; padding: 18px; border-radius: 14px;
+      background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .ed-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .ed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .ed-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .ed-grid input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #070b14; color: #fff; font-size: 13px; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    nav.site-nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo-txt { font-size: 18px; font-weight: 900; letter-spacing: 0.02em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #38bdf8; }
+
+    /* 1. HERO + VIDEO SHOWREEL CARD */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px;
+      align-items: center; padding: 54px 0 44px;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .hero-eyebrow {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 46px); line-height: 1.1; font-weight: 900; letter-spacing: -0.025em; }
+    .hero p { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 560px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-main {
+      display: inline-flex; align-items: center; padding: 14px 24px; border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; font-weight: 800; text-decoration: none;
+    }
+    .btn-sec {
+      display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); color: #e2e8f0; font-weight: 700; text-decoration: none;
+    }
+    .video-box {
+      position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(135deg, #111c33, #1e1b4b); border: 1px solid rgba(99, 102, 241, 0.45);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px;
+      box-shadow: 0 24px 50px -20px rgba(0,0,0,0.7);
+    }
+    .play-circle {
+      width: 66px; height: 66px; border-radius: 50%; background: rgba(34, 197, 94, 0.9); color: #022c22;
+      display: grid; place-items: center; font-size: 24px; font-weight: 900; margin-bottom: 12px;
+      box-shadow: 0 0 0 12px rgba(34, 197, 94, 0.18);
+    }
+
+    section.sec { padding: 42px 0; border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { margin: 0 0 6px; font-size: 28px; font-weight: 900; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* 3. PRICE */
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .price-card.featured { border-color: rgba(56, 189, 248, 0.55); background: linear-gradient(180deg, #13203b, #0f172a); }
+    .price-num { font-size: 30px; font-weight: 900; color: #34d399; margin: 8px 0; }
+    .price-ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 13.5px; color: #cbd5e1; }
+
+    /* 4. REVIEWS */
+    .rev-author { margin-top: 12px; font-size: 13px; font-weight: 700; color: #7dd3fc; }
+
+    /* 5. CONTACTS */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .contact-item { margin-bottom: 10px; font-size: 15px; }
+    .contact-item span { color: var(--muted); display: block; font-size: 12px; }
+    .lead-form { display: grid; gap: 10px; }
+    .lead-form input { padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: #070b14; color: #fff; font-size: 14px; }
+    .lead-form button { padding: 12px; border-radius: 10px; border: none; background: #22c55e; color: #022c22; font-weight: 800; font-size: 14px; cursor: pointer; }
+
+    /* 6. FOOTER + LEGAL */
+    footer.site-footer {
+      padding: 28px 0 40px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer.site-footer a { color: #7dd3fc; text-decoration: none; }
+    .wrap-paywall { max-width: 1160px; margin: 12px auto 40px; padding: 0 20px; }
+    
+  </style>
+</head>
+<body>
+  
+  <div class="builder-topbar no-print">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
+      <span class="badge-live">&#9889; ЖИВОЕ ДЕМО • РЕДАКТОР + ПРОТОТИП</span>
+      <span style="color:#cbd5e1;font-size:13px;">6 секций: Hero &bull; Услуги &bull; Прайс &bull; Отзывы &bull; Контакты &bull; Реквизиты/Политика</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="b-btn b-ghost" id="btn-toggle-editor">&#9998; Редактировать тексты и прайс</button>
+      <button type="button" class="b-btn b-pro" id="btn-export-html">Скачать чистый index.html &#128274; Pro</button>
+    </div>
+  </div>
+
+  
+  <aside id="editor-drawer" class="editor-drawer no-print" style="display:none;">
+    <div class="ed-head">
+      <strong>Живой редактор сайта (обновляет лендинг мгновенно)</strong>
+      <button type="button" class="b-btn b-ghost" id="btn-close-editor" style="padding:5px 10px;">Свернуть</button>
+    </div>
+    <div class="ed-grid">
+      <label>Название агентства<input id="ed-brand" value="DIGITAL PEAK STUDIO"></label>
+      <label>Главный заголовок (Hero)<input id="ed-h1" value="Приводим B2B-заявки и запускаем продающую упаковку за 14 дней"></label>
+      <label>Подзаголовок Hero<input id="ed-sub" value="Аналитика, перформанс-маркетинг, сайты и сквозная окупаемость с отчетом каждую пятницу."></label>
+      <label>Телефон<input id="ed-phone" value="+7 (495) 123-45-67"></label>
+      <label>Адрес офиса<input id="ed-addr" value="Москва, Пресненская наб., д. 12, оф. 410"></label>
+      <label>Telegram / Соцсети<input id="ed-tg" value="https://t.me/agency_contact"></label>
+      <label>Прайс Старт, ₽<input id="ed-p1" value="35 000 ₽"></label>
+      <label>Прайс Рост, ₽<input id="ed-p2" value="75 000 ₽"></label>
+      <label>Прайс Под ключ, ₽<input id="ed-p3" value="140 000 ₽"></label>
+      <label>Реквизиты (подвал)<input id="ed-req" value="ООО «ДИДЖИТАЛ ПИК» • ИНН 7707083893 • ОГРН 1247700123456"></label>
+    </div>
+  </aside>
+
+
+  <div class="container">
+    <nav class="site-nav">
+      <div class="logo-txt" id="site-brand">DIGITAL PEAK STUDIO</div>
+      <div class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#pricing">Прайс</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </nav>
+
+    <!-- 1. HERO + VIDEO/MEDIA SLOT -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">B2B-маркетинг и разработка под ключ</div>
+        <h1 id="site-h1">Приводим B2B-заявки и запускаем продающую упаковку за 14 дней</h1>
+        <p id="site-sub">Аналитика, перформанс-маркетинг, сайты и сквозная окупаемость с отчетом каждую пятницу.</p>
+        <div class="hero-btns">
+          <a href="#contacts" class="btn-main">Обсудить задачу</a>
+          <a href="#pricing" class="btn-sec">Смотреть прайс</a>
+        </div>
+      </div>
+      <div class="video-box">
+        <div class="play-circle">&#9654;</div>
+        <strong style="font-size:17px;margin-bottom:4px;">Видео-презентация или шоурил</strong>
+        <span style="font-size:13px;color:#94a3b8;">Сюда вставляется ваше MP4 / YouTube / RuTube видео или фото команды</span>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES -->
+    <section id="services" class="sec">
+      <div class="sec-head">
+        <h2>Услуги агентства</h2>
+        <p>Закрываем весь цикл привлечения клиентов — от упаковки до аналитики сделок</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>1. Продающие сайты и лендинги</h3>
+          <p>Прототип, копирайтинг, адаптивная верстка, подключение форм заявок в Telegram и CRM за 5–10 дней.</p>
+        </article>
+        <article class="card">
+          <h3>2. Перформанс-трафик и SEO</h3>
+          <p>Яндекс Директ, Telegram Ads, Авито и SEO-продвижение с фокусом на стоимость подтвержденного лида.</p>
+        </article>
+        <article class="card">
+          <h3>3. Сквозная аналитика и CRM</h3>
+          <p>Настройка amoCRM / Битрикс24, дашборды окупаемости рекламы, автоматизация счетов и отчетов.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. PRICING -->
+    <section id="pricing" class="sec">
+      <div class="sec-head">
+        <h2>Прозрачный прайс</h2>
+        <p>Фиксированная стоимость работ по договору без скрытых доплат</p>
+      </div>
+      <div class="grid-3">
+        <article class="card price-card">
+          <div>
+            <h3>Старт</h3>
+            <div class="price-num" id="price-1">35 000 ₽</div>
+            <ul class="price-ul">
+              <li>&#10003; Лендинг до 6 экранов</li>
+              <li>&#10003; Адаптив под смартфоны</li>
+              <li>&#10003; Заявки в Telegram</li>
+            </ul>
+          </div>
+          <a href="#contacts" class="btn-sec" style="justify-content:center;">Выбрать Старт</a>
+        </article>
+        <article class="card price-card featured">
+          <div>
+            <h3>Рост (Хит)</h3>
+            <div class="price-num" id="price-2">75 000 ₽</div>
+            <ul class="price-ul">
+              <li>&#10003; Сайт + квиз-калькулятор</li>
+              <li>&#10003; Запуск Яндекс Директ</li>
+              <li>&#10003; Интеграция с CRM</li>
+            </ul>
+          </div>
+          <a href="#contacts" class="btn-main" style="justify-content:center;">Выбрать Рост</a>
+        </article>
+        <article class="card price-card">
+          <div>
+            <h3>Под ключ</h3>
+            <div class="price-num" id="price-3">140 000 ₽</div>
+            <ul class="price-ul">
+              <li>&#10003; Многостраничный сайт / ИМ</li>
+              <li>&#10003; Все каналы трафика + SEO</li>
+              <li>&#10003; Еженедельная аналитика ROI</li>
+            </ul>
+          </div>
+          <a href="#contacts" class="btn-sec" style="justify-content:center;">Выбрать Под ключ</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. REVIEWS -->
+    <section id="reviews" class="sec">
+      <div class="sec-head">
+        <h2>Отзывы клиентов</h2>
+        <p>Реальные результаты компаний, с которыми мы работаем в 2025–2026 гг.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <p>«За две недели пересобрали сайт и запустили рекламу. Стоимость заявки снизилась с 2 400 до 890 ₽, окупили бюджет в первый месяц.»</p>
+          <div class="rev-author">Алексей Громов &bull; СтройКомплект</div>
+        </article>
+        <article class="card">
+          <p>«Понравилась четкая коммуникация без воды: показали рабочий прототип еще до старта, подключили CRM и еженедельные отчеты.»</p>
+          <div class="rev-author">Марина Соколова &bull; Клиника Эстетики</div>
+        </article>
+        <article class="card">
+          <p>«Сделали быстрый сайт без тяжелых конструкторов, загрузка моментальная, конверсия в звонок выросла в 2.1 раза.»</p>
+          <div class="rev-author">Дмитрий Волков &bull; Вектор Логистик</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. CONTACTS -->
+    <section id="contacts" class="sec">
+      <div class="sec-head">
+        <h2>Контакты</h2>
+        <p>Отвечаем в течение 15 минут в рабочее время</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card">
+          <div class="contact-item"><span>Телефон</span><strong id="site-phone">+7 (495) 123-45-67</strong></div>
+          <div class="contact-item"><span>Адрес</span><strong id="site-addr">Москва, Пресненская наб., д. 12, оф. 410</strong></div>
+          <div class="contact-item"><span>Соцсети и мессенджеры</span><a id="site-tg" href="https://t.me/agency_contact" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;">Telegram / WhatsApp</a></div>
+        </div>
+        <form class="card lead-form" onsubmit="event.preventDefault();document.getElementById('form-ok').style.display='block';">
+          <strong>Оставить заявку на бесплатный аудит</strong>
+          <input type="text" placeholder="Ваше имя" required>
+          <input type="tel" placeholder="+7 (___) ___-__-__" required>
+          <button type="submit">Отправить заявку</button>
+          <div id="form-ok" style="display:none;color:#6ee7b7;font-size:13px;font-weight:700;">Заявка принята (демо-форма работает локально).</div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER + REQUISITES + PRIVACY -->
+    <footer class="site-footer">
+      <div>
+        <strong id="footer-brand" style="color:#f8fafc;">DIGITAL PEAK STUDIO</strong><br>
+        <span id="footer-req">ООО «ДИДЖИТАЛ ПИК» • ИНН 7707083893 • ОГРН 1247700123456</span>
+      </div>
+      <div style="text-align:right;">
+        <a href="#policy" onclick="event.preventDefault();alert('Политика обработки персональных данных (152-ФЗ): заполните реквизиты вашей компании перед публикацией.');">Политика конфиденциальности (152-ФЗ)</a><br>
+        <span>&copy; 2026 Все права защищены</span>
+      </div>
+    </footer>
+  </div>
+
+  
+  <div class="wrap-paywall no-print">
+<!-- PAYWALL_WIDGET_START -->
+<section id="paywall-unlock" class="pw-card" aria-labelledby="pw-heading">
+  <style>
+    .pw-card {
+      position: relative;
+      margin: 28px 0;
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1120 0%, #111c33 55%, #172554 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .pw-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0) 70%);
+      pointer-events: none;
+    }
+    .pw-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(210px, 240px);
+      gap: 26px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .pw-grid { grid-template-columns: 1fr; }
+    }
+    .pw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    .pw-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pw-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .pw-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .pw-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .pw-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .pw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pw-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 55%, #06b6d4 100%);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pw-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .pw-price-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(2, 44, 34, 0.18);
+      font-weight: 900;
+    }
+    .pw-order-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pw-order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fde047;
+      letter-spacing: 0.04em;
+    }
+    .pw-copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pw-copy-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .pw-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .pw-delivery {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .pw-qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .pw-qr-frame {
+      width: 168px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .pw-qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .pw-qr-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+  <div class="pw-grid">
+    <div>
+      <div class="pw-badge">PRO UNLOCK &bull; РАЗОВАЯ ОПЛАТА &bull; НАВСЕГДА</div>
+      <h2 id="pw-heading" class="pw-title">Скачать чистый 6-секционный сайт (HTML + Tilda T123) без ограничений</h2>
+      <p class="pw-sub">Получите готовый конструктор + чистый файл index.html (0 ₽ хостинг, загрузка за 0.1 сек) и блок для вставки в Tilda.</p>
+      <ul class="pw-list">
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Чистый 1-файловый index.html без водяных знаков (GitHub Pages = 0 ₽/мес)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Копирование HTML-кода в 1 клик для Tilda Zero-HTML (T123)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Живой редактор всех 6 секций (Hero, Услуги, Прайс, Отзывы, Контакты, Реквизиты)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Адаптация секций под ваш бренд за 10 минут через @Alexey_492</span></li>
+      </ul>
+      <div class="pw-actions">
+        <a class="pw-cta" href="https://yoomoney.ru/fundraise/1LTNPE2606J.261202" target="_blank" rel="noopener noreferrer">
+          <span>Оплатить / Разблокировать полную версию</span>
+          <span class="pw-price-pill">990 ₽</span>
+        </a>
+        <div class="pw-order-box">
+          <span>Код заказа:</span>
+          <span id="pw-order-id" class="pw-order-code">#ORD-008</span>
+          <button type="button" class="pw-copy-btn" id="pw-copy-order-btn" onclick="(function(btn){var code='#ORD-008';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).catch(function(){});}else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}btn.textContent='Скопировано!';setTimeout(function(){btn.textContent='Копировать';},1800);})(this)">Копировать</button>
+        </div>
+      </div>
+      <div class="pw-delivery">&#9889; <strong>После оплаты напишите код <span style="color:#fde047;">#ORD-008</span> в <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Telegram @Alexey_492</a></strong> — пришлю полную версию без лимитов за 2 минуты.</div>
+    </div>
+    <div class="pw-qr-panel">
+      <div class="pw-qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" role="img" aria-label="QR-код для оплаты" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;border-radius:12px;"><rect width="41" height="41" fill="#ffffff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h9v1h-9zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM19 6h9v1h-9zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h3v1h-3zM24 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h5v1h-5zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h6v1h-6zM18 15h1v1h-1zM23 15h3v1h-3zM32 15h3v1h-3zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h4v1h-4zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM27 16h1v1h-1zM32 16h2v1h-2zM35 16h1v1h-1zM7 17h2v1h-2zM13 17h9v1h-9zM24 17h8v1h-8zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h5v1h-5zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h5v1h-5zM35 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h6v1h-6zM20 19h1v1h-1zM22 19h9v1h-9zM33 19h2v1h-2zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h4v1h-4zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h4v1h-4zM16 21h2v1h-2zM20 21h4v1h-4zM25 21h3v1h-3zM29 21h3v1h-3zM33 21h3v1h-3zM4 22h3v1h-3zM8 22h4v1h-4zM13 22h1v1h-1zM15 22h7v1h-7zM24 22h2v1h-2zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h3v1h-3zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM19 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h5v1h-5zM5 24h7v1h-7zM13 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h2v1h-2zM15 25h3v1h-3zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h3v1h-3zM31 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM13 26h3v1h-3zM19 26h2v1h-2zM24 26h2v1h-2zM28 26h1v1h-1zM30 26h3v1h-3zM34 26h2v1h-2zM4 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h3v1h-3zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM17 28h3v1h-3zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h6v1h-6zM34 28h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h3v1h-3zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM18 31h2v1h-2zM23 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h3v1h-3zM24 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM32 33h5v1h-5zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM21 34h3v1h-3zM26 34h2v1h-2zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h4v1h-4zM20 35h1v1h-1zM22 35h4v1h-4zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z" fill="#0f172a"/></svg>
+      </div>
+      <div class="pw-qr-caption">Оплата по QR-коду (ЮMoney)</div>
+      <div class="pw-qr-sub">Укажите <strong>#ORD-008</strong> в комментарии</div>
+    </div>
+  </div>
+</section>
+<!-- PAYWALL_WIDGET_END -->
+  <div style="text-align:center;margin-top:10px;font-size:13px;color:#94a3b8;"><a href="../index.html" style="color:#38bdf8;text-decoration:none;font-weight:700;">&larr; Все 8 микро-инструментов AgentSyndicate</a></div>
+  </div>
+
+
+  <script data-keep="1">
+    
+    const drawer = document.getElementById('editor-drawer');
+    document.getElementById('btn-toggle-editor').addEventListener('click', () => {
+      drawer.style.display = drawer.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('btn-close-editor').addEventListener('click', () => {
+      drawer.style.display = 'none';
+    });
+    const bindText = (inputId, targetId, attr = null) => {
+      const inp = document.getElementById(inputId);
+      const tgt = document.getElementById(targetId);
+      if (!inp || !tgt) return;
+      inp.addEventListener('input', () => {
+        if (attr) tgt.setAttribute(attr, inp.value);
+        else tgt.textContent = inp.value;
+      });
+    };
+    bindText('ed-brand', 'site-brand');
+    bindText('ed-brand', 'footer-brand');
+    bindText('ed-h1', 'site-h1');
+    bindText('ed-sub', 'site-sub');
+    bindText('ed-phone', 'site-phone');
+    bindText('ed-addr', 'site-addr');
+    bindText('ed-tg', 'site-tg', 'href');
+    bindText('ed-p1', 'price-1');
+    bindText('ed-p2', 'price-2');
+    bindText('ed-p3', 'price-3');
+    bindText('ed-req', 'footer-req');
+
+    function jumpPaywall() {
+      const el = document.getElementById('paywall-unlock');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.style.outline = '2px solid #22c55e';
+        setTimeout(() => { el.style.outline = 'none'; }, 2200);
+      }
+    }
+    document.getElementById('btn-export-html').addEventListener('click', jumpPaywall);
+
+  </script>
+</body>
+</html>

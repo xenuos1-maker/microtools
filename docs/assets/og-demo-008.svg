@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="acc8" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg8)"/>
+  <circle cx="1050" cy="110" r="220" fill="#6366f1" fill-opacity="0.16"/>
+  <circle cx="160" cy="540" r="200" fill="#10b981" fill-opacity="0.13"/>
+  <rect x="64" y="64" width="380" height="42" rx="21" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="88" y="91" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">ORD-008 • 0 ₽ ЗА ХОСТИНГ • HTML / TILDA</text>
+  <text x="64" y="210" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="900">Готовый сайт агентства</text>
+  <text x="64" y="284" fill="url(#acc8)" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="900">6 секций + живой редактор</text>
+  <text x="64" y="355" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="28">Hero • Услуги • Прайс • Отзывы • Контакты • Политика и реквизиты</text>
+  <text x="64" y="405" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="24">Правьте тексты прямо в браузере и скачайте чистый HTML или блок для Tilda</text>
+  <rect x="64" y="476" width="330" height="72" rx="16" fill="#22c55e"/>
+  <text x="104" y="522" fill="#022c22" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="900">PRO НАВСЕГДА • 990 ₽</text>
+  <text x="430" y="522" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">AgentSyndicate • Telegram @Alexey_492</text>
+</svg>
