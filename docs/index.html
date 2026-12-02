@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgentSyndicate MicroTools — 6 приватных B2B микро-сервисов в браузере (2026)</title>
-  <meta name="description" content="6 приватных офлайн B2B-инструментов 2026 в браузере без отправки файлов на сервер: юнит-экономика WB/Ozon (УСН + НДС), конвертер 1С kl_to_1c.txt ↔ Excel, очиститель баз РФ (+7/ИНН/ОГРН), компаратор ПСН/УСН/АУСН 2026, генератор Счета с ГОСТ QR + Акта + УПД и термоэтикетки WB/Ozon 58×40 + КИЗ.">
+  <title>AgentSyndicate MicroTools — 7 приватных B2B микро-сервисов в браузере (2026)</title>
+  <meta name="description" content="7 приватных офлайн B2B-инструментов 2026 в браузере без отправки файлов на сервер: юнит-экономика WB/Ozon, конвертер 1С kl_to_1c.txt ↔ Excel, очиститель баз РФ (+7/ИНН/ОГРН), компаратор ПСН/УСН/АУСН 2026, генератор Счета с ГОСТ QR + Акта + УПД, термоэтикетки WB/Ozon 58×40 + КИЗ и сверка накладных/прайсов по SKU.">
   <link rel="canonical" href="https://xenuos1-maker.github.io/microtools/">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xenuos1-maker.github.io/microtools/">
-  <meta property="og:title" content="AgentSyndicate MicroTools — 6 приватных B2B-утилит 2026">
-  <meta property="og:description" content="6 живых офлайн-инструментов для селлеров WB/Ozon, бухгалтеров 1С, ИП/ООО и отделов продаж. 100% локально в браузере без подписок и серверов.">
+  <meta property="og:title" content="AgentSyndicate MicroTools — 7 приватных B2B-утилит 2026">
+  <meta property="og:description" content="7 живых офлайн-инструментов для селлеров WB/Ozon, бухгалтеров 1С, ИП/ООО, закупщиков и отделов продаж. 100% локально в браузере без подписок и серверов.">
   <meta property="og:image" content="https://xenuos1-maker.github.io/microtools/assets/og-showcase.svg">
   <script type="application/ld+json">
   {
@@ -18,7 +18,7 @@
     "@type": "ItemList",
     "name": "Витрина приватных офлайн B2B микро-инструментов AgentSyndicate (2026)",
     "url": "https://xenuos1-maker.github.io/microtools/",
-    "numberOfItems": 6,
+    "numberOfItems": 7,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -55,6 +55,12 @@
         "position": 6,
         "name": "Локальный генератор термоэтикеток WB/Ozon 58×40 + КИЗ Честный ЗНАК",
         "url": "https://xenuos1-maker.github.io/microtools/demo-006/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Сверка накладных и прайсов по артикулу (CSV / Excel Diff)",
+        "url": "https://xenuos1-maker.github.io/microtools/demo-007/"
       }
     ]
   }
@@ -109,7 +115,7 @@
     header p { margin: 0; color: var(--muted); max-width: 760px; font-size: 16px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 20px;
     }
     .card {
@@ -171,9 +177,9 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="eyebrow">100% Client-Side Offline &bull; 6 Живых Инструментов &bull; Без подписок</div>
+      <div class="eyebrow">100% Client-Side Offline &bull; 7 Живых Инструментов &bull; Без подписок</div>
       <h1>Витрина микро-инструментов <span>AgentSyndicate</span></h1>
-      <p>Практичные B2B-утилиты под задачи РФ-рынка 2026: работают прямо в вашем браузере без отправки выписок, прайсов, печатей, КИЗ и клиентских баз на чужие серверы. Базовый объем бесплатен, Pro-версия покупается разово навсегда.</p>
+      <p>Практичные B2B-утилиты под задачи РФ-рынка 2026: работают прямо в вашем браузере без отправки выписок, прайсов, накладных, печатей, КИЗ и клиентских баз на чужие серверы. Базовый объем бесплатен, Pro-версия покупается разово навсегда.</p>
     </header>
 
     <main class="grid">
@@ -253,6 +259,19 @@
           <div class="free-note">Бесплатно: до 10 термоэтикеток 58&times;40 мм в PDF</div>
         </div>
         <a class="cta" href="./demo-006/">Открыть инструмент &rarr;</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="tag">Live &bull; #ORD-007</span>
+            <span class="price">Pro: 990 ₽</span>
+          </div>
+          <h2>Сверка накладных и прайсов по артикулу (CSV / Excel Diff)</h2>
+          <p>Локальное сопоставление Плана и Факта по SKU/артикулу в браузере: автоматический расчет переплат, подорожаний, недовозов, излишков и лишних позиций без слива цен в облако.</p>
+          <div class="free-note">Бесплатно: сверка первых 10 SKU (пример 22 SKU внутри)</div>
+        </div>
+        <a class="cta" href="./demo-007/">Открыть инструмент &rarr;</a>
       </article>
     </main>
 

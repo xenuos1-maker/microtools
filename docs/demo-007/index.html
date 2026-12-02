@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сверка накладных и прайсов по артикулу (CSV / Excel Diff 2026) — Живое Демо | AgentSyndicate</title>
+
+  <meta name="description" content="Бесплатная локальная сверка накладных и прайсов по артикулу (SKU) в браузере: поиск подорожания, переплат, недовозов и лишних позиций между Планом и Фактом. Без загрузки прайсов в облако.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="canonical" href="https://xenuos1-maker.github.io/microtools/demo-007/">
+  <meta property="og:title" content="Сверка накладных и прайсов по артикулу (CSV / Excel Diff 2026) — Живое Демо | AgentSyndicate">
+  <meta property="og:description" content="Сравните входящий прайс/заказ с итоговой накладной по SKU за 2 секунды локально в браузере: дельты по цене, количеству и сумме.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xenuos1-maker.github.io/microtools/demo-007/">
+  <meta property="og:image" content="https://xenuos1-maker.github.io/microtools/assets/og-demo-007.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Сверка накладных и прайсов по артикулу (CSV / Excel Diff 2026)",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side Offline)",
+    "url": "https://xenuos1-maker.github.io/microtools/demo-007/",
+    "offers": {
+      "@type": "Offer",
+      "price": "990",
+      "priceCurrency": "RUB"
+    },
+    "description": "Приватный локальный инструмент сверки входящих прайсов и итоговых накладных по артикулу (SKU): выявляет подорожание, недовозы, излишки и лишние позиции без отправки коммерческих цен на сервер."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(56, 189, 248, 0.2), transparent 60%),
+        radial-gradient(800px 480px at 95% 0%, rgba(244, 63, 94, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 16px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 14px;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .badge-privacy { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-demo { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-pro { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.45); }
+    .hero { margin-bottom: 20px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(25px, 3.4vw, 38px); line-height: 1.15; font-weight: 900; letter-spacing: -0.025em; }
+    .hero h1 span { background: linear-gradient(90deg, #38bdf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { margin: 0; max-width: 880px; color: var(--muted); font-size: 15px; }
+    .privacy-strip {
+      margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #a7f3d0; font-size: 13px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7); margin-bottom: 20px;
+    }
+    .io-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 860px) { .io-grid { grid-template-columns: 1fr; } }
+    .drop-card {
+      background: #0b1222; border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .drop-card.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .drop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .drop-title { font-weight: 800; font-size: 14px; color: #f8fafc; }
+    textarea.csv-box {
+      width: 100%; min-height: 132px; resize: vertical; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #070b14; color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.45;
+      outline: none;
+    }
+    textarea.csv-box:focus { border-color: var(--accent); }
+    .actions-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 15px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #06b6d4); color: #022c22; }
+    .btn-unlock-sm { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1e1b4b; }
+    .btn-ghost { background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border); padding: 7px 12px; font-size: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi { background: #0b1222; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 23px; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 4px; color: #f8fafc; }
+    .kpi-val.rose { color: #fb7185; }
+    .kpi-val.emerald { color: #34d399; }
+    .kpi-val.amber { color: #fbbf24; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fpill {
+      border: 1px solid var(--border); background: var(--surface-2); color: #cbd5e1;
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .fpill.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #0b1222; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: #111c33; color: #cbd5e1; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .st-pill { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; display: inline-block; }
+    .st-hike { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+    .st-qty { background: rgba(245, 158, 11, 0.2); color: #fde047; }
+    .st-miss { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+    .st-extra { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .st-drop { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .st-ok { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+    .lock-banner {
+      margin-top: 14px; padding: 14px 18px; border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.38);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 13.5px; color: #fef3c7;
+    }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      background: #0f172a; color: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6); display: none; max-width: 380px;
+    }
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted);
+    }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .panel, .kpi, table, th, td { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; box-shadow: none !important; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-logo">Δ</div>
+        <div>
+          <div>SKU Diff Auditor 2026 &bull; Сверка накладных и прайсов</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">План / Входящий прайс vs Факт / Итоговая накладная по артикулу</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="pill badge-privacy">&#128274; 100% локально &mdash; цены не уходят в сеть</span>
+        <span class="pill badge-demo">DEMO &bull; ДО 10 SKU</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Сверка <span>накладных и прайсов по SKU</span> за 2 секунды</h1>
+      <p>
+        Вставьте из Excel или перетащите CSV/TSV-файлы <strong>План (заказ/прайс)</strong> и <strong>Факт (итоговая накладная)</strong>. Инструмент мгновенно найдет скрытое подорожание, переплату, недовоз, излишки и лишние позиции по артикулу.
+      </p>
+      <div class="privacy-strip">
+        <span>&#128737; <strong>Приватность 100%:</strong> ваши закупочные цены, поставщики и маржа обрабатываются локально в браузере (0 байт на сервер).</span>
+      </div>
+    </section>
+
+    <section class="panel no-print">
+      <div class="io-grid">
+        <div class="drop-card" id="dz-plan">
+          <div class="drop-head">
+            <div class="drop-title">1. План / Заказ / Входящий прайс</div>
+            <button type="button" class="btn btn-ghost" id="btn-file-plan">Выбрать CSV/TSV</button>
+            <input type="file" id="fi-plan" accept=".csv,.tsv,.txt" style="display:none;">
+          </div>
+          <textarea id="ta-plan" class="csv-box" placeholder="sku;name;qty;price;sum&#10;ART-1001;Кабель ВВГнг;20;6450;129000"></textarea>
+        </div>
+
+        <div class="drop-card" id="dz-fact">
+          <div class="drop-head">
+            <div class="drop-title">2. Факт / Итоговая накладная</div>
+            <button type="button" class="btn btn-ghost" id="btn-file-fact">Выбрать CSV/TSV</button>
+            <input type="file" id="fi-fact" accept=".csv,.tsv,.txt" style="display:none;">
+          </div>
+          <textarea id="ta-fact" class="csv-box" placeholder="sku;name;qty;price;sum&#10;ART-1001;Кабель ВВГнг;20;7190;143800"></textarea>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="btn-load-sample">Загрузить пример сверки (22 SKU с расхождениями)</button>
+        </div>
+        
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btn-run-diff">Сверить сейчас</button>
+            <button type="button" class="btn btn-unlock-sm" id="btn-pro-export">Скачать Протокол CSV (Pro)</button>
+          </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl">Сумма по Плану</div>
+          <div id="kpi-plan" class="kpi-val">0 ₽</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Сумма по Факту</div>
+          <div id="kpi-fact" class="kpi-val">0 ₽</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Переплата / Дельта</div>
+          <div id="kpi-delta" class="kpi-val rose">0 ₽</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">SKU с расхождениями</div>
+          <div id="kpi-mismatches" class="kpi-val amber">0</div>
+        </div>
+      </div>
+
+      
+        <div class="filter-bar">
+          <div style="font-size:13px;font-weight:700;color:#cbd5e1;">Показаны первые 10 SKU (фильтры по типам расхождений и выгрузка в Excel &mdash; в Pro)</div>
+          <button type="button" class="btn btn-ghost" onclick="jumpToPaywall('Фильтрация по типам расхождений и поиск по SKU доступны в Pro (#ORD-007).')">&#128274; Фильтр расхождений (Pro)</button>
+        </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Артикул (SKU)</th>
+              <th>Наименование</th>
+              <th>Статус</th>
+              <th class="num">Кол План</th>
+              <th class="num">Кол Факт</th>
+              <th class="num">Дельта кол.</th>
+              <th class="num">Цена План</th>
+              <th class="num">Цена Факт</th>
+              <th class="num">Дельта цены</th>
+              <th class="num">Сумма План</th>
+              <th class="num">Сумма Факт</th>
+              <th class="num">Дельта суммы</th>
+            </tr>
+          </thead>
+          <tbody id="diff-tbody"></tbody>
+        </table>
+      </div>
+      
+        <div id="demo-lock-banner" class="lock-banner" style="display:none;">
+          <div>
+            <strong>Еще <span id="demo-hidden-count">14</span> SKU скрыты в Demo-версии.</strong>
+            <span>Публичное демо обрабатывает строго первые 10 артикулов и блокирует экспорт Протокола в Excel CSV. Разблокируйте 20 000+ SKU, фильтры и Python CLI навсегда за 990 ₽.</span>
+          </div>
+          <button type="button" class="btn btn-unlock-sm" id="btn-banner-unlock">Разблокировать все SKU &rarr;</button>
+        </div>
+    </section>
+
+    
+    <!-- PAYWALL_WIDGET_START -->
+<section id="paywall-unlock" class="pw-card" aria-labelledby="pw-heading">
+  <style>
+    .pw-card {
+      position: relative;
+      margin: 28px 0;
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1120 0%, #111c33 55%, #172554 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .pw-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0) 70%);
+      pointer-events: none;
+    }
+    .pw-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(210px, 240px);
+      gap: 26px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .pw-grid { grid-template-columns: 1fr; }
+    }
+    .pw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    .pw-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pw-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .pw-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .pw-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .pw-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .pw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pw-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 55%, #06b6d4 100%);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pw-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .pw-price-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(2, 44, 34, 0.18);
+      font-weight: 900;
+    }
+    .pw-order-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pw-order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fde047;
+      letter-spacing: 0.04em;
+    }
+    .pw-copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pw-copy-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .pw-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .pw-delivery {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .pw-qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .pw-qr-frame {
+      width: 168px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .pw-qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .pw-qr-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+  <div class="pw-grid">
+    <div>
+      <div class="pw-badge">PRO UNLOCK &bull; РАЗОВАЯ ОПЛАТА &bull; НАВСЕГДА</div>
+      <h2 id="pw-heading" class="pw-title">Разблокировать безлимитную сверку 20 000+ SKU и экспорт CSV</h2>
+      <p class="pw-sub">Снимите лимит в 10 артикулов навсегда: сверяйте полные прайсы и накладные, фильтруйте подорожания/недовозы и выгружайте «Протокол расхождений» в Excel.</p>
+      <ul class="pw-list">
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Безлимитная сверка 20 000+ SKU (UTF-8 и Windows-1251, ; / , / Tab)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Фильтры по типам расхождений (подорожание, недовоз, нет/лишнее) + поиск</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Выгрузка готового «Протокола расхождений» в Excel CSV + печать A4</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Бонус: Python CLI-скрипт diff_sku_cli.py для автоматизации</span></li>
+      </ul>
+      <div class="pw-actions">
+        <a class="pw-cta" href="https://yoomoney.ru/fundraise/1LTNPE2606J.261202" target="_blank" rel="noopener noreferrer">
+          <span>Оплатить / Разблокировать полную версию</span>
+          <span class="pw-price-pill">990 ₽</span>
+        </a>
+        <div class="pw-order-box">
+          <span>Код заказа:</span>
+          <span id="pw-order-id" class="pw-order-code">#ORD-007</span>
+          <button type="button" class="pw-copy-btn" id="pw-copy-order-btn" onclick="(function(btn){var code='#ORD-007';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).catch(function(){});}else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}btn.textContent='Скопировано!';setTimeout(function(){btn.textContent='Копировать';},1800);})(this)">Копировать</button>
+        </div>
+      </div>
+      <div class="pw-delivery">&#9889; <strong>После оплаты напишите код <span style="color:#fde047;">#ORD-007</span> в <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Telegram @Alexey_492</a></strong> — пришлю полную версию без лимитов за 2 минуты.</div>
+    </div>
+    <div class="pw-qr-panel">
+      <div class="pw-qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" role="img" aria-label="QR-код для оплаты" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;border-radius:12px;"><rect width="41" height="41" fill="#ffffff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h9v1h-9zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM19 6h9v1h-9zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h3v1h-3zM24 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h5v1h-5zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h6v1h-6zM18 15h1v1h-1zM23 15h3v1h-3zM32 15h3v1h-3zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h4v1h-4zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM27 16h1v1h-1zM32 16h2v1h-2zM35 16h1v1h-1zM7 17h2v1h-2zM13 17h9v1h-9zM24 17h8v1h-8zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h5v1h-5zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h5v1h-5zM35 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h6v1h-6zM20 19h1v1h-1zM22 19h9v1h-9zM33 19h2v1h-2zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h4v1h-4zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h4v1h-4zM16 21h2v1h-2zM20 21h4v1h-4zM25 21h3v1h-3zM29 21h3v1h-3zM33 21h3v1h-3zM4 22h3v1h-3zM8 22h4v1h-4zM13 22h1v1h-1zM15 22h7v1h-7zM24 22h2v1h-2zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h3v1h-3zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM19 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h5v1h-5zM5 24h7v1h-7zM13 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h2v1h-2zM15 25h3v1h-3zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h3v1h-3zM31 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM13 26h3v1h-3zM19 26h2v1h-2zM24 26h2v1h-2zM28 26h1v1h-1zM30 26h3v1h-3zM34 26h2v1h-2zM4 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h3v1h-3zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM17 28h3v1h-3zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h6v1h-6zM34 28h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h3v1h-3zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM18 31h2v1h-2zM23 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h3v1h-3zM24 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM32 33h5v1h-5zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM21 34h3v1h-3zM26 34h2v1h-2zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h4v1h-4zM20 35h1v1h-1zM22 35h4v1h-4zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z" fill="#0f172a"/></svg>
+      </div>
+      <div class="pw-qr-caption">Оплата по QR-коду (ЮMoney)</div>
+      <div class="pw-qr-sub">Укажите <strong>#ORD-007</strong> в комментарии</div>
+    </div>
+  </div>
+</section>
+<!-- PAYWALL_WIDGET_END -->
+
+    
+    <footer>
+      <div>SKU Diff Auditor 2026 (#ORD-007) &bull; 100% локально в браузере &bull; Поддержка: <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer">@Alexey_492</a></div>
+      <div><a href="../index.html">&larr; Все микро-инструменты AgentSyndicate</a></div>
+    </footer>
+  </div>
+
+  <div id="demo-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SAMPLE_PLAN = "sku;name;qty;price;sum\nART-1001;Кабель ВВГнг-LS 3x2.5 (бухта 100м);20;6450;129000\nART-1002;Автомат ABB SH201L C16 1P;120;340;40800\nART-1003;Розетка двойная Schneider Blanca;85;290;24650\nART-1004;Светильник LED 36W 6500K IP40;50;980;49000\nART-1005;Щит распределительный навесной 24 мод.;12;2150;25800\nART-1006;Гофра ПНД d20 с зондом (100м);15;1120;16800\nART-1007;УЗО IEK ВД1-63 2P 40А 30мА;30;890;26700\nART-1008;Клеммник WAGO 221-413 (уп. 50 шт);40;1450;58000\nART-1009;Лента изоляционная ПВХ синяя 19мм;200;65;13000\nART-1010;Кабель-канал 40x25 белый (2м);90;145;13050\nART-1011;Датчик движения потолочный 360°;25;620;15500\nART-1012;Реле напряжения RBUZ D2-63;10;3400;34000\nART-1013;Вилка силовая 32А 3P+E IP44;18;410;7380\nART-1014;Прожектор светодиодный 50W IP65;24;1280;30720\nART-1015;Коробка распределительная IP55 100x100;60;115;6900\nART-1016;Стяжка нейлоновая 4.8x300 черная (100шт);50;210;10500\nART-1017;Счетчик электроэнергии Меркурий 231;8;4850;38800\nART-1018;Шина нулевая на DIN-изоляторе 8 отв.;45;95;4275\nART-1019;Выключатель 2-клавишный Legrand Etika;70;360;25200\nART-1020;Термоусадка ТУТ 10/5 черная (10м);30;190;5700\nART-1021;Лампа LED E27 12W 4000K (уп. 10шт);35;780;27300\nART-1022;Перчатки диэлектрические до 1000В;12;690;8280\n";
+    const SAMPLE_FACT = "sku;name;qty;price;sum\nART-1001;Кабель ВВГнг-LS 3x2.5 (бухта 100м);20;7190;143800\nART-1002;Автомат ABB SH201L C16 1P;108;340;36720\nART-1003;Розетка двойная Schneider Blanca;85;290;24650\nART-1004;Светильник LED 36W 6500K IP40;50;1120;56000\nART-1005;Щит распределительный навесной 24 мод.;14;2150;30100\nART-1007;УЗО IEK ВД1-63 2P 40А 30мА;30;890;26700\nART-1008;Клеммник WAGO 221-413 (уп. 50 шт);40;1620;64800\nART-1009;Лента изоляционная ПВХ синяя 19мм;200;65;13000\nART-1010;Кабель-канал 40x25 белый (2м);75;160;12000\nART-9001;Доставка спецтранспортом (не согл.);1;8500;8500\nART-1011;Датчик движения потолочный 360°;25;620;15500\nART-1012;Реле напряжения RBUZ D2-63;10;3890;38900\nART-1013;Вилка силовая 32А 3P+E IP44;15;410;6150\nART-1014;Прожектор светодиодный 50W IP65;24;1280;30720\nART-1016;Стяжка нейлоновая 4.8x300 черная (100шт);50;210;10500\nART-1017;Счетчик электроэнергии Меркурий 231;8;5200;41600\nART-1018;Шина нулевая на DIN-изоляторе 8 отв.;45;95;4275\nART-1019;Выключатель 2-клавишный Legrand Etika;80;360;28800\nART-1020;Термоусадка ТУТ 10/5 черная (10м);30;175;5250\nART-1021;Лампа LED E27 12W 4000K (уп. 10шт);35;780;27300\nART-1022;Перчатки диэлектрические до 1000В;10;690;6900\nART-9002;Упаковка паллетная доп.;2;1950;3900\n";
+
+    const COL_ALIASES = {
+      sku: ['sku', 'артикул', 'арт', 'код', 'code', 'article', 'vendorcode'],
+      name: ['name', 'наименование', 'товар', 'позиция', 'описание', 'title'],
+      qty: ['qty', 'количество', 'кол-во', 'кол', 'count', 'шт', 'quantity'],
+      price: ['price', 'цена', 'стоимость', 'цена за ед', 'unit_price'],
+      sum: ['sum', 'сумма', 'итого', 'total', 'amount']
+    };
+
+    function esc(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fmtRub(val) {
+      const sign = val < 0 ? '−' : '';
+      return sign + Math.round(Math.abs(val)).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function fmtSignedRub(val) {
+      if (Math.abs(val) < 0.5) return '0 ₽';
+      return (val > 0 ? '+' : '−') + Math.round(Math.abs(val)).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function parseNum(raw) {
+      let s = String(raw ?? '').trim().replace(/\u00a0/g, '').replace(/\s+/g, '');
+      if (!s) return 0;
+      if (s.includes(',') && s.includes('.')) s = s.replace(/,/g, '');
+      else if (s.includes(',')) s = s.replace(',', '.');
+      const v = parseFloat(s);
+      return Number.isFinite(v) ? v : 0;
+    }
+
+    function splitDelimitedLine(line, delim) {
+      const out = [];
+      let cur = '';
+      let inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (ch === delim && !inQ) {
+          out.push(cur);
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur);
+      return out.map(s => s.trim());
+    }
+
+    function parseCsvMap(text) {
+      const clean = String(text ?? '').replace(/^\uFEFF/, '').trim();
+      if (!clean) return new Map();
+      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (!lines.length) return new Map();
+
+      const headSample = lines.slice(0, 5).join('\n');
+      const counts = [';', '\t', ','].map(d => [d, (headSample.split(d).length - 1)]);
+      counts.sort((a, b) => b[1] - a[1]);
+      const delim = counts[0][0];
+
+      const header = splitDelimitedLine(lines[0], delim).map(h => h.toLowerCase());
+      const colMap = {};
+      for (const [field, keys] of Object.entries(COL_ALIASES)) {
+        for (let idx = 0; idx < header.length; idx++) {
+          const h = header[idx];
+          if (keys.some(k => h === k || h.includes(k))) {
+            if (colMap[field] === undefined) colMap[field] = idx;
+          }
+        }
+      }
+
+      const hasHeader = colMap.sku !== undefined || colMap.qty !== undefined || colMap.price !== undefined;
+      const startIdx = hasHeader ? 1 : 0;
+      if (!hasHeader) {
+        colMap.sku = 0; colMap.name = 1; colMap.qty = 2; colMap.price = 3; colMap.sum = 4;
+      }
+
+      const map = new Map();
+      for (let i = startIdx; i < lines.length; i++) {
+        const row = splitDelimitedLine(lines[i], delim);
+        const skuRaw = colMap.sku !== undefined ? (row[colMap.sku] || '') : '';
+        if (!skuRaw) continue;
+        const key = skuRaw.toUpperCase();
+        const name = colMap.name !== undefined ? (row[colMap.name] || '') : '';
+        const qty = colMap.qty !== undefined ? parseNum(row[colMap.qty]) : 0;
+        let price = colMap.price !== undefined ? parseNum(row[colMap.price]) : 0;
+        let sum = colMap.sum !== undefined ? parseNum(row[colMap.sum]) : 0;
+        if (sum === 0 && qty !== 0 && price !== 0) sum = qty * price;
+        else if (price === 0 && qty > 0 && sum !== 0) price = sum / qty;
+
+        if (map.has(key)) {
+          const prev = map.get(key);
+          prev.qty += qty;
+          prev.sum += sum;
+          prev.price = prev.qty > 0 ? prev.sum / prev.qty : price;
+        } else {
+          map.set(key, { sku: skuRaw, name, qty, price, sum });
+        }
+      }
+      return map;
+    }
+
+    function diffItemsFromMaps(planMap, factMap, keysSubset) {
+      const rows = [];
+      for (const key of keysSubset) {
+        const p = planMap.get(key);
+        const f = factMap.get(key);
+        const sku = (p || f).sku;
+        const name = (f && f.name) || (p && p.name) || '';
+        const pq = p ? p.qty : 0, pp = p ? p.price : 0, ps = p ? p.sum : 0;
+        const fq = f ? f.qty : 0, fp = f ? f.price : 0, fs = f ? f.sum : 0;
+        const qd = fq - pq, pd = fp - pp, sd = fs - ps;
+
+        let status = 'MATCH', statusLabel = 'СОВПАЛО 100%', pillCls = 'st-ok';
+        if (p && !f) {
+          status = 'MISSING'; statusLabel = 'НЕТ В ФАКТЕ'; pillCls = 'st-miss';
+        } else if (f && !p) {
+          status = 'EXTRA'; statusLabel = 'ЛИШНЕЕ В ФАКТЕ'; pillCls = 'st-extra';
+        } else if (Math.abs(pd) < 0.01 && Math.abs(qd) < 0.001) {
+          status = 'MATCH'; statusLabel = 'СОВПАЛО 100%'; pillCls = 'st-ok';
+        } else if (pd > 0.01) {
+          status = 'PRICE_HIKE'; statusLabel = 'ПОДОРОЖАНИЕ / ПЕРЕПЛАТА'; pillCls = 'st-hike';
+        } else if (pd < -0.01 && Math.abs(qd) < 0.001) {
+          status = 'PRICE_DROP'; statusLabel = 'СКИДКА / ДЕШЕВЛЕ'; pillCls = 'st-drop';
+        } else {
+          status = 'QTY_DIFF'; statusLabel = qd < 0 ? 'НЕДОВОЗ' : 'ИЗЛИШЕК'; pillCls = 'st-qty';
+        }
+        rows.push({ sku, name, status, statusLabel, pillCls, pq, fq, qd, pp, fp, pd, ps, fs, sd });
+      }
+      rows.sort((a, b) => {
+        const am = a.status === 'MATCH' ? 1 : 0;
+        const bm = b.status === 'MATCH' ? 1 : 0;
+        if (am !== bm) return am - bm;
+        return Math.abs(b.sd) - Math.abs(a.sd);
+      });
+      return rows;
+    }
+
+    function readTextFileAuto(file, onText) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const buf = new Uint8Array(reader.result);
+        let text = new TextDecoder('utf-8').decode(buf);
+        if (text.includes('\uFFFD')) {
+          try { text = new TextDecoder('windows-1251').decode(buf); } catch (e) {}
+        }
+        onText(text);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+
+    function paintKpiOnly(rows, totalUniqueCount) {
+      const planSum = rows.reduce((s, r) => s + r.ps, 0);
+      const factSum = rows.reduce((s, r) => s + r.fs, 0);
+      const deltaSum = factSum - planSum;
+      const misCount = rows.filter(r => r.status !== 'MATCH').length;
+
+      document.getElementById('kpi-plan').textContent = fmtRub(planSum);
+      document.getElementById('kpi-fact').textContent = fmtRub(factSum);
+      const dEl = document.getElementById('kpi-delta');
+      dEl.textContent = fmtSignedRub(deltaSum);
+      dEl.className = 'kpi-val ' + (deltaSum > 0.5 ? 'rose' : (deltaSum < -0.5 ? 'emerald' : ''));
+      document.getElementById('kpi-mismatches').textContent = `${misCount} из ${rows.length}` + (totalUniqueCount > rows.length ? ` (всего ${totalUniqueCount})` : '');
+    }
+
+    function paintRowsOnly(rows) {
+      document.getElementById('diff-tbody').innerHTML = rows.map(r => {
+        const sdColor = r.sd > 0.5 ? '#fb7185' : (r.sd < -0.5 ? '#34d399' : '#94a3b8');
+        return `
+          <tr>
+            <td><strong>${esc(r.sku)}</strong></td>
+            <td>${esc(r.name)}</td>
+            <td><span class="st-pill ${r.pillCls}">${esc(r.statusLabel)}</span></td>
+            <td class="num">${r.pq}</td>
+            <td class="num">${r.fq}</td>
+            <td class="num">${r.qd === 0 ? '0' : (r.qd > 0 ? '+' + r.qd : r.qd)}</td>
+            <td class="num">${fmtRub(r.pp)}</td>
+            <td class="num">${fmtRub(r.fp)}</td>
+            <td class="num">${fmtSignedRub(r.pd)}</td>
+            <td class="num">${fmtRub(r.ps)}</td>
+            <td class="num">${fmtRub(r.fs)}</td>
+            <td class="num" style="color:${sdColor};font-weight:800;">${fmtSignedRub(r.sd)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function paintKpiAndTable(rows, totalUniqueCount) {
+      paintKpiOnly(rows, totalUniqueCount);
+      paintRowsOnly(rows);
+    }
+
+
+    const DEMO_MAX_SKUS = 10;
+
+    function jumpToPaywall(msg) {
+      const pw = document.getElementById('paywall-unlock');
+      if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const toast = document.getElementById('demo-toast');
+      if (toast && msg) {
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 4200);
+      }
+    }
+
+    function runAudit() {
+      const planMap = parseCsvMap(document.getElementById('ta-plan').value);
+      const factMap = parseCsvMap(document.getElementById('ta-fact').value);
+      const allKeys = Array.from(new Set([...planMap.keys(), ...factMap.keys()]));
+      const totalKeys = allKeys.length;
+      const slicedKeys = allKeys.slice(0, DEMO_MAX_SKUS);
+
+      const rows = diffItemsFromMaps(planMap, factMap, slicedKeys);
+      paintKpiAndTable(rows, totalKeys);
+
+      const hidden = Math.max(0, totalKeys - slicedKeys.length);
+      const lock = document.getElementById('demo-lock-banner');
+      if (lock) {
+        lock.style.display = hidden > 0 ? 'flex' : 'none';
+        document.getElementById('demo-hidden-count').textContent = String(hidden);
+      }
+    }
+
+    document.getElementById('btn-pro-export').addEventListener('click', () => {
+      jumpToPaywall('Экспорт Протокола расхождений в Excel CSV и сверка 20 000+ SKU доступны в Pro (#ORD-007).');
+    });
+    document.getElementById('btn-banner-unlock').addEventListener('click', () => {
+      jumpToPaywall('Оплатите #ORD-007 (990 ₽) по кнопке или QR-коду — полная версия придет за 2 минуты.');
+    });
+
+
+    function bindDropZone(dzId, btnId, fiId, taId) {
+      const dz = document.getElementById(dzId);
+      const btn = document.getElementById(btnId);
+      const fi = document.getElementById(fiId);
+      const ta = document.getElementById(taId);
+      btn.addEventListener('click', () => fi.click());
+      fi.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          readTextFileAuto(e.target.files[0], txt => { ta.value = txt; runAudit(); });
+        }
+      });
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          readTextFileAuto(e.dataTransfer.files[0], txt => { ta.value = txt; runAudit(); });
+        }
+      });
+      ta.addEventListener('input', runAudit);
+    }
+
+    bindDropZone('dz-plan', 'btn-file-plan', 'fi-plan', 'ta-plan');
+    bindDropZone('dz-fact', 'btn-file-fact', 'fi-fact', 'ta-fact');
+
+    document.getElementById('btn-load-sample').addEventListener('click', () => {
+      document.getElementById('ta-plan').value = SAMPLE_PLAN;
+      document.getElementById('ta-fact').value = SAMPLE_FACT;
+      runAudit();
+    });
+    document.getElementById('btn-run-diff').addEventListener('click', runAudit);
+
+    // Auto-render sample on initial load for instant "Aha!"
+    document.getElementById('ta-plan').value = SAMPLE_PLAN;
+    document.getElementById('ta-fact').value = SAMPLE_FACT;
+    runAudit();
+  </script>
+</body>
+</html>
