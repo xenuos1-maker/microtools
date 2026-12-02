@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgentSyndicate MicroTools — B2B микро-сервисы для РФ-рынка (2026)</title>
-  <meta name="description" content="Интерактивные B2B микро-утилиты для селлеров WB/Ozon, бухгалтеров и бизнеса 2026: 100% локально в браузере, без серверов и подписок.">
-  <meta property="og:title" content="AgentSyndicate MicroTools — B2B утилиты 2026">
-  <meta property="og:description" content="Живые локальные веб-инструменты для Wildberries, Ozon, 1С и Excel. Работают в браузере без отправки данных на сервер.">
+  <title>AgentSyndicate MicroTools — Приватные B2B микро-сервисы в браузере (2026)</title>
+  <meta name="description" content="Приватные офлайн B2B-инструменты 2026 в браузере без отправки файлов на сервер: юнит-экономика WB/Ozon (УСН + НДС 5%/7%/22%), конвертер выписок 1С (kl_to_1c.txt, Windows-1251) в Excel и очиститель B2B-баз РФ (+7, ИНН/ОГРН).">
+  <link rel="canonical" href="https://xenuos1-maker.github.io/microtools/">
+  <meta property="og:url" content="https://xenuos1-maker.github.io/microtools/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AgentSyndicate MicroTools — Приватные B2B-утилиты 2026">
+  <meta property="og:description" content="3 живых офлайн-инструмента для селлеров WB/Ozon, бухгалтеров 1С и отделов продаж. 100% локально в браузере.">
   <style>
     :root {
       --bg: #070b14;
@@ -27,8 +30,8 @@
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
     }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 36px 20px 64px; }
-    header { margin-bottom: 36px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { margin-bottom: 34px; }
     .eyebrow {
       display: inline-block;
       padding: 5px 12px;
@@ -54,15 +57,15 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    header p { margin: 0; color: var(--muted); max-width: 720px; font-size: 16px; }
+    header p { margin: 0; color: var(--muted); max-width: 760px; font-size: 16px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 20px;
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(56, 189, 248, 0.34);
       border-radius: 18px;
       padding: 22px;
       display: flex;
@@ -70,8 +73,9 @@
       justify-content: space-between;
       gap: 16px;
       box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .card.live { border-color: rgba(56, 189, 248, 0.42); }
+    .card:hover { transform: translateY(-2px); border-color: rgba(52, 211, 153, 0.6); }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .tag {
       font-size: 11px;
@@ -79,12 +83,18 @@
       padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
     }
-    .tag-live { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .tag-soon { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
     .price { font-weight: 900; font-size: 15px; color: #fde047; }
     .card h2 { margin: 8px 0 6px; font-size: 19px; line-height: 1.25; }
     .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .free-note {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
     .cta {
       display: inline-flex;
       justify-content: center;
@@ -99,11 +109,6 @@
       text-decoration: none;
     }
     .cta:hover { filter: brightness(1.08); }
-    .cta.disabled {
-      background: rgba(30, 41, 59, 0.7);
-      color: #64748b;
-      pointer-events: none;
-    }
     footer {
       margin-top: 40px;
       padding-top: 16px;
@@ -111,56 +116,60 @@
       font-size: 12.5px;
       color: var(--muted);
     }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="eyebrow">100% Client-Side &bull; Zero-Backend &bull; Без подписок</div>
+      <div class="eyebrow">100% Client-Side Offline &bull; 3 Живых Инструмента &bull; Без подписок</div>
       <h1>Витрина микро-инструментов <span>AgentSyndicate</span></h1>
-      <p>Практичные B2B-утилиты под задачи РФ-рынка 2026: работают прямо в браузере, не отправляют ваши финансовые файлы на чужие серверы и покупаются разово навсегда.</p>
+      <p>Практичные B2B-утилиты под задачи РФ-рынка 2026: работают прямо в вашем браузере без отправки выписок, прайсов и клиентских баз на чужие серверы. Базовый объем бесплатен, Pro-версия покупается разово навсегда.</p>
     </header>
 
     <main class="grid">
-      <article class="card live">
+      <article class="card">
         <div>
           <div class="card-top">
-            <span class="tag tag-live">Live Demo &bull; #ORD-001</span>
+            <span class="tag">Live &bull; #ORD-001</span>
             <span class="price">Pro: 2 900 ₽</span>
           </div>
           <h2>Аудитор юнит-экономики WB / Ozon 2026</h2>
           <p>Учет нового порога НДС 20 млн ₽ (УСН + НДС 5% / 7% / 22%), формула эффективной логистики с процентом выкупа и массовый аудит CSV SKU на убыточные товары.</p>
+          <div class="free-note">Бесплатно: калькулятор 1 SKU + 5 строк CSV</div>
         </div>
-        <a class="cta" href="./demo-001/index.html">Открыть живое демо &rarr;</a>
+        <a class="cta" href="./demo-001/">Открыть инструмент &rarr;</a>
       </article>
 
       <article class="card">
         <div>
           <div class="card-top">
-            <span class="tag tag-soon">В очереди &bull; #ORD-002</span>
-            <span class="price">Pro: 1 900 ₽</span>
+            <span class="tag">Live &bull; #ORD-002</span>
+            <span class="price">Pro: 990 ₽</span>
           </div>
-          <h2>Конвертер выписок 1С (kl_to_1c.txt) &harr; Excel</h2>
-          <p>Локальный разбор банковских выписок 1CClientBankExchange (Windows-1251) в чистый Excel/CSV прямо в браузере без передачи на сторонние сайты.</p>
+          <h2>Офлайн-конвертер выписок 1С (kl_to_1c.txt) &harr; Excel</h2>
+          <p>100% локальный разбор банковских выписок 1CClientBankExchange (Windows-1251) в Excel/CSV и обратная сборка в Windows-1251 — выписка не покидает ваш ПК.</p>
+          <div class="free-note">Бесплатно: до 30 операций с экспортом</div>
         </div>
-        <span class="cta disabled">Скоро в каталоге</span>
+        <a class="cta" href="./demo-002/">Открыть инструмент &rarr;</a>
       </article>
 
       <article class="card">
         <div>
           <div class="card-top">
-            <span class="tag tag-soon">В очереди &bull; #ORD-003</span>
-            <span class="price">Pro: 2 400 ₽</span>
+            <span class="tag">Live &bull; #ORD-003</span>
+            <span class="price">Pro: 990 ₽</span>
           </div>
-          <h2>Очиститель B2B-баз РФ (Телефоны / ИНН / ОГРН)</h2>
-          <p>Нормализация телефонов РФ в единый формат +7, проверка контрольных сумм ИНН/ОГРН и дедупликация CSV-баз до 100 000 строк локально в браузере.</p>
+          <h2>Очиститель B2B-баз РФ (+7, ИНН/ОГРН, дубли)</h2>
+          <p>Нормализация телефонов РФ к +7, строгая математическая проверка контрольных цифр ИНН (10/12) и ОГРН/ОГРНИП (13/15), дедупликация CSV локально в браузере.</p>
+          <div class="free-note">Бесплатно: до 50 строк с выгрузкой CSV</div>
         </div>
-        <span class="cta disabled">Скоро в каталоге</span>
+        <a class="cta" href="./demo-003/">Открыть инструмент &rarr;</a>
       </article>
     </main>
 
     <footer>
-      AgentSyndicate MicroTools &bull; Статический хостинг GitHub Pages (0 ₽) &bull; Выдача Pro-версий и доработки под заказ: <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;text-decoration:none;font-weight:700;">Telegram @Alexey_492</a>
+      AgentSyndicate MicroTools &bull; Все расчеты идут локально в браузере &bull; Выдача Pro-версий за 2 минуты и доработки под заказ: <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer">Telegram @Alexey_492</a>
     </footer>
   </div>
 </body>

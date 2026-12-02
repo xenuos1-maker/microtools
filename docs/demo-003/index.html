@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Очиститель B2B-баз РФ в браузере: +7, проверка ИНН 10/12 и ОГРН 13/15, дедупликация | AgentSyndicate</title>
+  <meta name="description" content="Бесплатный локальный очиститель B2B-баз РФ в браузере: нормализация телефонов +7, строгая математическая проверка контрольных цифр ИНН 10/12 и ОГРН 13/15, дедупликация CSV без слива клиентской базы.">
+  <meta property="og:title" content="Очиститель B2B-баз РФ в браузере: +7, проверка ИНН 10/12 и ОГРН 13/15, дедупликация | AgentSyndicate">
+  <meta property="og:description" content="Очистите CSV-выгрузку для CRM за 2 секунды локально в браузере: +7, контрольные суммы ИНН/ОГРН, удаление дублей.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Очиститель B2B-баз РФ: нормализация телефонов +7, проверка ИНН 10/12 и ОГРН 13/15, дедупликация",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side Offline)",
+    "offers": {
+      "@type": "Offer",
+      "price": "990",
+      "priceCurrency": "RUB"
+    },
+    "description": "Приватный локальный очиститель CRM и CSV-баз РФ в браузере: приводит телефоны к +7, проверяет контрольные цифры ИНН (10/12) и ОГРН/ОГРНИП (13/15), удаляет дубли без загрузки данных на сервер."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 460px at 10% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
+        radial-gradient(800px 450px at 90% 0%, rgba(168, 85, 247, 0.18), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 16px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #a855f7);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 14px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge-privacy { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-demo { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-pro { background: rgba(99, 102, 241, 0.2); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.45); }
+    .privacy-shield {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      padding: 14px 18px; border-radius: 14px; margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 14px; color: #e0f2fe;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(25px, 3.6vw, 38px); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin: 0 0 20px; color: var(--muted); max-width: 860px; font-size: 15px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn { border: none; border-radius: 10px; padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn:hover { filter: brightness(1.07); }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #22c55e, #10b981); color: #022c22; }
+    .btn-danger-outline { background: rgba(244, 63, 94, 0.14); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .btn-pro-lock { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .btn-unlock-sm { background: #22c55e; color: #022c22; font-weight: 800; white-space: nowrap; }
+    .dropzone {
+      border: 2px dashed rgba(56, 189, 248, 0.45); background: rgba(15, 23, 42, 0.55);
+      border-radius: 14px; padding: 24px; text-align: center; margin-bottom: 18px; cursor: pointer;
+    }
+    .dropzone.dragover { border-color: #c084fc; background: rgba(168, 85, 247, 0.08); }
+    .dropzone strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .dropzone span { font-size: 12.5px; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .kpi-value { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .txt-ok { color: #34d399; }
+    .txt-bad { color: #fb7185; }
+    .txt-warn { color: #fbbf24; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #0b1222; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .tag-ok { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .tag-bad { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+    .tag-dup { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 800; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    tr.row-bad { background: rgba(244, 63, 94, 0.06); }
+    tr.row-dup { background: rgba(245, 158, 11, 0.06); opacity: 0.78; }
+    .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .lock-banner {
+      margin-top: 16px; padding: 16px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 13.5px;
+    }
+    .lock-banner strong { color: #fde68a; display: block; margin-bottom: 3px; }
+    .lock-banner span { color: #cbd5e1; }
+    .pro-filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 14px; align-items: center; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .chip.active { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.5); color: #e0f2fe; }
+    .input-ctl { padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.24); background: #0b1222; color: #f8fafc; font-size: 13.5px; min-width: 240px; }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; max-width: 380px; background: #0f172a;
+      border: 1px solid #22c55e; color: #f8fafc; padding: 12px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 20px 45px rgba(0,0,0,0.65);
+      opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.2s ease; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+    footer a { color: #38bdf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">B2B</div>
+        <div>
+          <div>CleanBase RF &bull; Очиститель CRM-баз</div>
+          <div style="font-size:11.5px;color:#94a3b8;font-weight:500;">Телефоны +7 &bull; Контрольные цифры ИНН 10/12 и ОГРН 13/15</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="pill badge-privacy">&#128274; 100% в браузере — база не уходит на сервер</span>
+        <span class="pill badge-demo">БЕСПЛАТНО ДО 50 СТРОК • DEMO</span>
+      </div>
+    </header>
+
+    <div class="privacy-shield">
+      <span style="font-size:22px;">&#128737;</span>
+      <div>
+        <strong>Ваша клиентская база остается строго на вашем ПК!</strong>
+        Никакой передачи контактов в облако: нормализация телефонов, математическая сверка контрольных цифр ФНС (ИНН 10/12, ОГРН 13, ОГРНИП 15) и удаление дублей работают офлайн в браузере.
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>Очиститель B2B-баз РФ <span>+7 &bull; ИНН &bull; ОГРН &bull; Дедупликация</span></h1>
+      <p>
+        Загрузите сырую выгрузку из парсера, Excel или CRM (CSV/TSV, UTF-8 или Windows-1251): инструмент мгновенно приведет телефоны к единому формату <code>+7XXXXXXXXXX</code>,
+        выловит невидимые глазами битые контрольные цифры ИНН и ОГРН и вычистит скрытые дубли.
+      </p>
+    </section>
+
+    <section class="panel">
+      
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-load-sample">Загрузить грязную базу (72 строки: дубли + битые ИНН/ОГРН)</button>
+          <button type="button" class="btn btn-emerald" id="btn-export-clean">Скачать чистую базу CSV (до 50 строк бесплатно)</button>
+          <button type="button" class="btn btn-pro-lock" id="btn-pro-unlimited">Безлимит 100 000+ строк &#128274; Pro</button>
+        </div>
+
+
+      <div class="dropzone" id="csv-dropzone">
+        <input type="file" id="csv-file-input" accept=".csv,.tsv,.txt" style="display:none;">
+        <strong>Перетащите ваш CSV / TSV-файл с базой клиентов сюда или кликните для выбора</strong>
+        <span>Поддерживаются колонки <code>company/Компания</code>, <code>phone/Телефон</code>, <code>inn/ИНН</code>, <code>ogrn/ОГРН</code>, <code>email</code> (UTF-8 / Windows-1251).</span>
+      </div>
+
+      <div id="clean-results" style="display:none;">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Обработано строк</div><div class="kpi-value" id="kpi-total">0</div></div>
+          <div class="kpi"><div class="kpi-label">Уникальных контактов</div><div class="kpi-value txt-ok" id="kpi-unique">0</div></div>
+          <div class="kpi"><div class="kpi-label">Найдено дублей</div><div class="kpi-value txt-warn" id="kpi-dups">0</div></div>
+          <div class="kpi"><div class="kpi-label">Ошибки ИНН / ОГРН / Тел.</div><div class="kpi-value txt-bad" id="kpi-errors">0</div></div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Компания / ИП</th>
+                <th>Телефон (+7)</th>
+                <th>ИНН (10/12)</th>
+                <th>ОГРН / ОГРНИП (13/15)</th>
+                <th>Email</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="b2b-tbody"></tbody>
+          </table>
+        </div>
+        
+        <div id="demo-lock-banner" class="lock-banner" style="display:none;">
+          <div>
+            <strong>Еще <span id="demo-hidden-count">22</span> строк скрыто в бесплатном Demo-режиме (лимит 50 строк).</strong>
+            <span>Разблокируйте офлайн Pro-версию без лимитов (100 000+ строк, фильтры брака, выгрузка в amoCRM/Битрикс24 + Python CLI) за 990 ₽ навсегда.</span>
+          </div>
+          <button type="button" class="btn btn-unlock-sm" id="btn-banner-unlock">Снять лимит (990 ₽) &rarr;</button>
+        </div>
+
+      </div>
+    </section>
+
+    
+<!-- PAYWALL_WIDGET_START -->
+<section id="paywall-unlock" class="pw-card" aria-labelledby="pw-heading">
+  <style>
+    .pw-card {
+      position: relative;
+      margin: 28px 0;
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1120 0%, #111c33 55%, #172554 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .pw-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0) 70%);
+      pointer-events: none;
+    }
+    .pw-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(210px, 240px);
+      gap: 26px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .pw-grid { grid-template-columns: 1fr; }
+    }
+    .pw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    .pw-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pw-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .pw-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .pw-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .pw-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .pw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pw-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 55%, #06b6d4 100%);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pw-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .pw-price-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(2, 44, 34, 0.18);
+      font-weight: 900;
+    }
+    .pw-order-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pw-order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fde047;
+      letter-spacing: 0.04em;
+    }
+    .pw-copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pw-copy-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .pw-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .pw-delivery {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .pw-qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .pw-qr-frame {
+      width: 168px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .pw-qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .pw-qr-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+  <div class="pw-grid">
+    <div>
+      <div class="pw-badge">PRO UNLOCK &bull; РАЗОВАЯ ОПЛАТА &bull; НАВСЕГДА</div>
+      <h2 id="pw-heading" class="pw-title">Снять лимит 50 строк — Pro-версия навсегда</h2>
+      <p class="pw-sub">Чистите выгрузки на 100 000+ контактов за 2 секунды локально в браузере: фильтруйте битые ИНН/ОГРН, выгружайте чистую базу в amoCRM/Битрикс24 и используйте Python CLI.</p>
+      <ul class="pw-list">
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Безлимитная чистка CSV/TSV-баз (100 000+ строк без отправки на сервер)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Нормализация телефонов РФ (+7) + математическая проверка ИНН 10/12 и ОГРН 13/15</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Отдельная выгрузка чистых лидов и отчета по браку в Excel CSV</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Бонус: локальный Python CLI clean_b2b_cli.py + офлайн-версия навсегда</span></li>
+      </ul>
+      <div class="pw-actions">
+        <a class="pw-cta" href="https://yoomoney.ru/fundraise/1LTNPE2606J.261202" target="_blank" rel="noopener noreferrer">
+          <span>Оплатить / Разблокировать полную версию</span>
+          <span class="pw-price-pill">990 ₽</span>
+        </a>
+        <div class="pw-order-box">
+          <span>Код заказа:</span>
+          <span id="pw-order-id" class="pw-order-code">#ORD-003</span>
+          <button type="button" class="pw-copy-btn" id="pw-copy-order-btn" onclick="(function(btn){var code='#ORD-003';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).catch(function(){});}else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}btn.textContent='Скопировано!';setTimeout(function(){btn.textContent='Копировать';},1800);})(this)">Копировать</button>
+        </div>
+      </div>
+      <div class="pw-delivery">&#9889; <strong>После оплаты напишите код <span style="color:#fde047;">#ORD-003</span> в <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Telegram @Alexey_492</a></strong> — пришлю полную версию без лимитов за 2 минуты.</div>
+    </div>
+    <div class="pw-qr-panel">
+      <div class="pw-qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" role="img" aria-label="QR-код для оплаты" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;border-radius:12px;"><rect width="41" height="41" fill="#ffffff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h9v1h-9zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM19 6h9v1h-9zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h3v1h-3zM24 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h5v1h-5zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h6v1h-6zM18 15h1v1h-1zM23 15h3v1h-3zM32 15h3v1h-3zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h4v1h-4zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM27 16h1v1h-1zM32 16h2v1h-2zM35 16h1v1h-1zM7 17h2v1h-2zM13 17h9v1h-9zM24 17h8v1h-8zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h5v1h-5zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h5v1h-5zM35 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h6v1h-6zM20 19h1v1h-1zM22 19h9v1h-9zM33 19h2v1h-2zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h4v1h-4zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h4v1h-4zM16 21h2v1h-2zM20 21h4v1h-4zM25 21h3v1h-3zM29 21h3v1h-3zM33 21h3v1h-3zM4 22h3v1h-3zM8 22h4v1h-4zM13 22h1v1h-1zM15 22h7v1h-7zM24 22h2v1h-2zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h3v1h-3zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM19 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h5v1h-5zM5 24h7v1h-7zM13 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h2v1h-2zM15 25h3v1h-3zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h3v1h-3zM31 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM13 26h3v1h-3zM19 26h2v1h-2zM24 26h2v1h-2zM28 26h1v1h-1zM30 26h3v1h-3zM34 26h2v1h-2zM4 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h3v1h-3zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM17 28h3v1h-3zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h6v1h-6zM34 28h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h3v1h-3zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM18 31h2v1h-2zM23 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h3v1h-3zM24 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM32 33h5v1h-5zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM21 34h3v1h-3zM26 34h2v1h-2zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h4v1h-4zM20 35h1v1h-1zM22 35h4v1h-4zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z" fill="#0f172a"/></svg>
+      </div>
+      <div class="pw-qr-caption">Оплата по QR-коду (ЮMoney)</div>
+      <div class="pw-qr-sub">Укажите <strong>#ORD-003</strong> в комментарии</div>
+    </div>
+  </div>
+</section>
+<!-- PAYWALL_WIDGET_END -->
+
+
+    <footer>
+      <div>CleanBase RF &bull; 100% локально в браузере &bull; Поддержка: <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer">Telegram @Alexey_492</a></div>
+      <div><a href="../index.html">&larr; Все микро-инструменты AgentSyndicate</a></div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SAMPLE_DIRTY_CSV = "company;phone;inn;ogrn;email\nООО \"Вектор Логистик 1\";8 (916) 100-00-00;7720000007;1247700100009;  Sales.1@B2B-Client1.RU \nООО \"Альфа Снаб 2\";+7 916 101 2347;7720000977;1247700100438;  Sales.2@B2B-Client2.RU \nООО \"ТехноПром 3\";9161024694 доб. 104;7720001949;1247700100867;  Sales.3@B2B-Client3.RU \nИП Лебедева О.Н. (4);7-916-103-7041;771000041193;326774600100879;  Sales.4@B2B-Client4.RU \nООО \"СтройМастер 5\";89161049388;7720003883;1247700101725;  Sales.5@B2B-Client5.RU \nООО \"МедТехника Про 6\";8 (916) 106-17-35;7720004851;1247700102154;  Sales.6@B2B-Client6.RU \nООО \"Сибирь Опт 7\";+7 916 107 4082;7720005823;1247700102583;  Sales.7@B2B-Client7.RU \nООО \"Альфа Снаб 2\" [ДУБЛЬ];+7(916)101-23-47;7720000977;1247700100438;sales.2@b2b-client2.ru\nИП Егорова Н.А. (8);9161086429 доб. 104;771000095978;326774600102031;  Sales.8@B2B-Client8.RU \nООО \"Глобал Пак 9\";7-916-109-8776;7720007764;1247700103441;  Sales.9@B2B-Client9.RU \nООО \"ЭкоФуд Ритейл 10\";89161111123;7720008736;1247700103870;broken-email-no-at\nООО \"СтальСервис 11\";8 (916) 112-34-70;7720009708;1247700104300;  Sales.11@B2B-Client2.RU \nИП Лебедева О.Н. (12);+7 916 113 5817;771000150798;326774600103197;  Sales.12@B2B-Client3.RU \nООО \"Дельта Софт 13\";9161148164 доб. 104;7720011640;1247700105168;  Sales.13@B2B-Client4.RU \nИП Егорова Н.А. (8) [ДУБЛЬ];+7(916)108-64-29;771000095978;326774600102031;sales.8@b2b-client8.ru\nООО \"Бизнес Фулфилмент 14\";8 (495) 12-34;7720012612;1247700105597;  Sales.14@B2B-Client5.RU \nООО \"Прайм Маркет 15\";89161172858;7720013581;1247700106026;  Sales.15@B2B-Client6.RU \nИП Егорова Н.А. (16);8 (916) 118-52-05;771000205518;326774600104356;  Sales.16@B2B-Client7.RU \nООО \"Волга Полимер 17\";+7 916 119 7552;7720015525;1247700106887;  Sales.17@B2B-Client8.RU \nООО \"Кама АвтоЗапчасть 18\";9161209899 доб. 104;7720016494;1247700107313;  Sales.18@B2B-Client9.RU \nООО \"Юг Фрукт Опт 19\";7-916-122-2246;7720017466;1247700107742;  Sales.19@B2B-Client1.RU \nООО \"Бизнес Фулфилмент 14\" [ДУБЛЬ];+7(916)116-05-11;7720012612;1247700105597;sales.14@b2b-client5.ru\nИП Лебедева О.Н. (20);89161234593;771000260311;326774600105515;  Sales.20@B2B-Client2.RU \nООО \"Вектор Логистик 21\";8 (916) 124-69-40;7720019400;1247700108600;  Sales.21@B2B-Client3.RU \nООО \"Альфа Снаб 22\";+7 916 125 9287;7720020370;1247700109030;  Sales.22@B2B-Client4.RU \nООО \"ТехноПром 23\";9161271634 доб. 104;7720021342;1247700109469;  Sales.23@B2B-Client5.RU \nИП Егорова Н.А. (24);7-916-128-3981;771000315140;326774600106674;  Sales.24@B2B-Client6.RU \nООО \"СтройМастер 25\";89161296328;7720023283;1247700110327;  Sales.25@B2B-Client7.RU \nИП Лебедева О.Н. (20) [ДУБЛЬ];+7(916)123-45-93;771000260311;326774600105515;sales.20@b2b-client2.ru\nООО \"МедТехника Про 26\";8 (916) 130-86-75;7720024255;1247700110756;broken-email-no-at\nООО \"Сибирь Опт 27\";+7 916 132 1022;7720025227;1247700111185;  Sales.27@B2B-Client9.RU \nИП Лебедева О.Н. (28);9161333369 доб. 104;771000369928;326774600107833;  Sales.28@B2B-Client1.RU \nООО \"Глобал Пак 29\";7-916-134-5716;7720027168;1247700112043;  Sales.29@B2B-Client2.RU \nООО \"ЭкоФуд Ритейл 30\";89161358063;7720028130;1247700112475;  Sales.30@B2B-Client3.RU \nООО \"СтальСервис 31\";8 (916) 137-04-10;7720029101;1247700112901;  Sales.31@B2B-Client4.RU \nООО \"МедТехника Про 26\" [ДУБЛЬ];+7(916)130-86-75;7720024255;1247700110756;broken-email-no-at\nИП Егорова Н.А. (32);+7 916 138 2757;771000424742;326774600108992;  Sales.32@B2B-Client5.RU \nООО \"Дельта Софт 33\";9161395104 доб. 104;7720031044;1247700113760;  Sales.33@B2B-Client6.RU \nООО \"Бизнес Фулфилмент 34\";8 (495) 12-34;7720032016;1247700114199;  Sales.34@B2B-Client7.RU \nООО \"Прайм Маркет 35\";89161419798;7720032986;1247700114628;  Sales.35@B2B-Client8.RU \nИП Лебедева О.Н. (36);8 (916) 143-21-45;771000479558;326774600110151;  Sales.36@B2B-Client9.RU \nООО \"Волга Полимер 37\";+7 916 144 4492;7720034923;1247700115486;  Sales.37@B2B-Client1.RU \nИП Егорова Н.А. (32) [ДУБЛЬ];+7(916)138-27-57;771000424742;326774600108992;sales.32@b2b-client5.ru\nООО \"Кама АвтоЗапчасть 38\";9161456839 доб. 104;7720035899;1247700115915;  Sales.38@B2B-Client2.RU \nООО \"Юг Фрукт Опт 39\";7-916-146-9186;7720036860;1247700116344;  Sales.39@B2B-Client3.RU \nИП Егорова Н.А. (40);89161481533;771000534375;326774600111310;  Sales.40@B2B-Client4.RU \nООО \"Вектор Логистик 41\";8 (916) 149-38-80;7720038804;1247700117202;  Sales.41@B2B-Client5.RU \nООО \"Альфа Снаб 42\";+7 916 150 6227;7720039773;1247700117634;  Sales.42@B2B-Client6.RU \nООО \"ТехноПром 43\";9161518574 доб. 104;7720040747;1247700118060;  Sales.43@B2B-Client7.RU \nИП Лебедева О.Н. (44);7-916-153-0921;771000589180;326774600112472;  Sales.44@B2B-Client8.RU \nООО \"СтройМастер 45\";89161543268;7720042681;1247700118929;  Sales.45@B2B-Client9.RU \nООО \"МедТехника Про 46\";8 (916) 155-56-15;7720043650;1247700119358;  Sales.46@B2B-Client1.RU \nООО \"Сибирь Опт 47\";+7 916 156 7962;7720044621;1247700119787;  Sales.47@B2B-Client2.RU \nИП Егорова Н.А. (48);9161580309 доб. 104;771000643977;326774600113631;  Sales.48@B2B-Client3.RU \nООО \"Глобал Пак 49\";7-916-159-2656;7720046562;1247700120645;  Sales.49@B2B-Client4.RU \nООО \"ЭкоФуд Ритейл 50\";8 (495) 12-34;7720047534;1247700121074;  Sales.50@B2B-Client5.RU \nООО \"СтальСервис 51\";8 (916) 161-73-50;7720048506;1247700121503;  Sales.51@B2B-Client6.RU \nИП Лебедева О.Н. (52);+7 916 162 9697;771000698782;326774600114790;  Sales.52@B2B-Client7.RU \nООО \"Дельта Софт 53\";9161642044 доб. 104;7720050442;1247700122361;  Sales.53@B2B-Client8.RU \nООО \"Бизнес Фулфилмент 54\";7-916-165-4391;7720051410;1247700122790;  Sales.54@B2B-Client9.RU \nООО \"Прайм Маркет 55\";89161666738;7720052380;1247700123220;  Sales.55@B2B-Client1.RU \nИП Егорова Н.А. (56);8 (916) 167-90-85;771000753507;326774600115952;  Sales.56@B2B-Client2.RU \nООО \"Волга Полимер 57\";+7 916 169 1432;7720054323;1247700124088;  Sales.57@B2B-Client3.RU \nООО \"Кама АвтоЗапчасть 58\";9161703779 доб. 104;7720055292;1247700124517;  Sales.58@B2B-Client4.RU \nООО \"Альфа Снаб 2\" [ДУБЛЬ];+7(916)101-23-47;7720000977;1247700100438;sales.2@b2b-client2.ru\nООО \"МедТехника Про 6\" [ДУБЛЬ];+7(916)106-17-35;7720004851;1247700102154;sales.6@b2b-client6.ru\nООО \"ЭкоФуд Ритейл 10\" [ДУБЛЬ];+7(916)111-11-23;7720008736;1247700103870;broken-email-no-at\nООО \"Бизнес Фулфилмент 14\" [ДУБЛЬ];+7(916)116-05-11;7720012612;1247700105597;sales.14@b2b-client5.ru\nООО \"Кама АвтоЗапчасть 18\" [ДУБЛЬ];+7(916)120-98-99;7720016494;1247700107313;sales.18@b2b-client9.ru\nООО \"Альфа Снаб 22\" [ДУБЛЬ];+7(916)125-92-87;7720020370;1247700109030;sales.22@b2b-client4.ru\nООО \"МедТехника Про 26\" [ДУБЛЬ];+7(916)130-86-75;7720024255;1247700110756;broken-email-no-at\nООО \"ЭкоФуд Ритейл 30\" [ДУБЛЬ];+7(916)135-80-63;7720028130;1247700112475;sales.30@b2b-client3.ru\n";
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3800);
+    }
+
+    function normalizePhoneRu(raw) {
+      const base = String(raw ?? '').split(/(?:доб\.?|ext\.?|#)/i)[0];
+      const d = base.replace(/\D+/g, '');
+      let ten = '';
+      if (d.length === 11 && (d[0] === '7' || d[0] === '8')) ten = d.slice(1);
+      else if (d.length === 10 && ['3', '4', '8', '9'].includes(d[0])) ten = d;
+      if (ten.length === 10) {
+        return {
+          ok: true,
+          e164: '+7' + ten,
+          pretty: `+7 (${ten.slice(0,3)}) ${ten.slice(3,6)}-${ten.slice(6,8)}-${ten.slice(8)}`
+        };
+      }
+      return { ok: false, e164: String(raw ?? '').trim(), pretty: String(raw ?? '').trim() };
+    }
+
+    function validateInn(raw) {
+      const d = String(raw ?? '').replace(/\D+/g, '');
+      if (!d) return { val: '', ok: false, label: 'Пусто' };
+      if (/^0+$/.test(d)) return { val: d, ok: false, label: 'Нули' };
+      if (d.length === 10) {
+        const w = [2, 4, 10, 3, 5, 9, 4, 6, 8];
+        let sum = 0;
+        for (let i = 0; i < 9; i++) sum += Number(d[i]) * w[i];
+        const ok = ((sum % 11) % 10) === Number(d[9]);
+        return { val: d, ok, label: ok ? 'OK ЮЛ-10' : 'Битый ИНН-10' };
+      }
+      if (d.length === 12) {
+        const w11 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+        const w12 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+        let s11 = 0, s12 = 0;
+        for (let i = 0; i < 10; i++) s11 += Number(d[i]) * w11[i];
+        for (let i = 0; i < 11; i++) s12 += Number(d[i]) * w12[i];
+        const ok = (((s11 % 11) % 10) === Number(d[10])) && (((s12 % 11) % 10) === Number(d[11]));
+        return { val: d, ok, label: ok ? 'OK ИП-12' : 'Битый ИНН-12' };
+      }
+      return { val: d, ok: false, label: `Длина ${d.length}` };
+    }
+
+    function validateOgrn(raw) {
+      const d = String(raw ?? '').replace(/\D+/g, '');
+      if (!d) return { val: '', ok: false, label: 'Пусто' };
+      if (/^0+$/.test(d)) return { val: d, ok: false, label: 'Нули' };
+      if (d.length === 13) {
+        const ok = ((BigInt(d.slice(0, 12)) % 11n) % 10n) === BigInt(d[12]);
+        return { val: d, ok, label: ok ? 'OK ОГРН-13' : 'Битый ОГРН-13' };
+      }
+      if (d.length === 15) {
+        const ok = ((BigInt(d.slice(0, 14)) % 13n) % 10n) === BigInt(d[14]);
+        return { val: d, ok, label: ok ? 'OK ОГРНИП-15' : 'Битый ОГРНИП-15' };
+      }
+      return { val: d, ok: false, label: `Длина ${d.length}` };
+    }
+
+    function validateEmail(raw) {
+      const clean = String(raw ?? '').trim().toLowerCase();
+      if (!clean) return { val: '', ok: true };
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean);
+      return { val: clean, ok };
+    }
+
+    function parseCsv(text) {
+      const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return [];
+      const first = lines[0];
+      const counts = { ';': (first.match(/;/g) || []).length, ',': (first.match(/,/g) || []).length, '\t': (first.match(/\t/g) || []).length };
+      const delim = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+      const headers = first.split(delim).map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+      const idx = (...keys) => {
+        for (const k of keys) {
+          const i = headers.indexOf(k);
+          if (i !== -1) return i;
+        }
+        return -1;
+      };
+      const cCompany = idx('company', 'компания', 'название', 'организация');
+      const cPhone = idx('phone', 'телефон', 'тел');
+      const cInn = idx('inn', 'инн');
+      const cOgrn = idx('ogrn', 'огрн', 'огрнип');
+      const cEmail = idx('email', 'почта', 'e-mail');
+
+      const out = [];
+      for (let i = 1; i < lines.length; i++) {
+        const parts = lines[i].split(delim).map(p => p.trim().replace(/^"|"$/g, ''));
+        if (parts.length < 2) continue;
+        out.push({
+          company: cCompany >= 0 ? (parts[cCompany] || '') : (parts[0] || ''),
+          phone: cPhone >= 0 ? (parts[cPhone] || '') : (parts[1] || ''),
+          inn: cInn >= 0 ? (parts[cInn] || '') : (parts[2] || ''),
+          ogrn: cOgrn >= 0 ? (parts[cOgrn] || '') : (parts[3] || ''),
+          email: cEmail >= 0 ? (parts[cEmail] || '') : (parts[4] || '')
+        });
+      }
+      return out;
+    }
+
+    function processRowsEngine(rawRows) {
+      const seenPhones = new Set();
+      const seenInns = new Set();
+      const allAnnotated = [];
+      const uniqueRows = [];
+      let dupCount = 0;
+      let badReqCount = 0;
+
+      rawRows.forEach(r => {
+        const ph = normalizePhoneRu(r.phone);
+        const inn = validateInn(r.inn);
+        const ogrn = validateOgrn(r.ogrn);
+        const em = validateEmail(r.email);
+
+        let isDup = false;
+        let dupReason = '';
+        if (ph.ok && seenPhones.has(ph.e164)) {
+          isDup = true; dupReason = 'Дубль телефона';
+        } else if (inn.ok && seenInns.has(inn.val)) {
+          isDup = true; dupReason = 'Дубль ИНН';
+        }
+
+        if (isDup) {
+          dupCount++;
+        } else {
+          if (ph.ok) seenPhones.add(ph.e164);
+          if (inn.ok) seenInns.add(inn.val);
+        }
+
+        const allValid = ph.ok && inn.ok && ogrn.ok && em.ok;
+        if (!isDup && !allValid) badReqCount++;
+
+        const rec = {
+          company: r.company.trim(),
+          rawPhone: r.phone,
+          phoneE164: ph.e164,
+          phonePretty: ph.pretty,
+          phoneOk: ph.ok,
+          inn: inn.val,
+          innOk: inn.ok,
+          innLabel: inn.label,
+          ogrn: ogrn.val,
+          ogrnOk: ogrn.ok,
+          ogrnLabel: ogrn.label,
+          email: em.val,
+          emailOk: em.ok,
+          isDup,
+          dupReason,
+          allValid
+        };
+        allAnnotated.push(rec);
+        if (!isDup) uniqueRows.push(rec);
+      });
+
+      return { allAnnotated, uniqueRows, dupCount, badReqCount };
+    }
+
+    function paintTableRows(list) {
+      const tbody = document.getElementById('b2b-tbody');
+      tbody.innerHTML = '';
+      list.forEach(r => {
+        const tr = document.createElement('tr');
+        if (r.isDup) tr.className = 'row-dup';
+        else if (!r.allValid) tr.className = 'row-bad';
+
+        const statusBadge = r.isDup
+          ? `<span class="tag-dup">${esc(r.dupReason)}</span>`
+          : (r.allValid ? '<span class="tag-ok">ЧИСТЫЙ</span>' : '<span class="tag-bad">ОШИБКА</span>');
+
+        tr.innerHTML = `
+          <td><strong>${esc(r.company)}</strong></td>
+          <td><div>${esc(r.phoneE164)}</div><div class="sub">${r.phoneOk ? esc(r.phonePretty) : '<span class="tag-bad">Битый номер</span>'}</div></td>
+          <td><div>${esc(r.inn || '—')}</div><div class="sub"><span class="${r.innOk ? 'tag-ok' : 'tag-bad'}">${esc(r.innLabel)}</span></div></td>
+          <td><div>${esc(r.ogrn || '—')}</div><div class="sub"><span class="${r.ogrnOk ? 'tag-ok' : 'tag-bad'}">${esc(r.ogrnLabel)}</span></div></td>
+          <td><div>${esc(r.email || '—')}</div>${!r.emailOk ? '<div class="sub"><span class="tag-bad">Битый Email</span></div>' : ''}</td>
+          <td>${statusBadge}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function downloadB2BCsv(rows, filename) {
+      const header = ['Компания', 'Телефон_E164', 'Телефон_Красивый', 'Статус_Телефона', 'ИНН', 'Статус_ИНН', 'ОГРН', 'Статус_ОГРН', 'Email'];
+      const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const lines = [header.join(';')];
+      rows.forEach(r => {
+        lines.push([
+          q(r.company), q(r.phoneE164), q(r.phonePretty), q(r.phoneOk ? 'OK' : 'ОШИБКА'),
+          q(r.inn), q(r.innLabel), q(r.ogrn), q(r.ogrnLabel), q(r.email)
+        ].join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    
+    const DEMO_ROW_LIMIT = 50;
+    let demoCleanRows = [];
+
+    function runCleaning(rawRows) {
+      const totalInput = rawRows.length;
+      const sliced = rawRows.slice(0, DEMO_ROW_LIMIT);
+      const processed = processRowsEngine(sliced);
+      demoCleanRows = processed.uniqueRows;
+
+      document.getElementById('kpi-total').textContent = `${sliced.length} из ${totalInput}`;
+      document.getElementById('kpi-unique').textContent = String(processed.uniqueRows.length);
+      document.getElementById('kpi-dups').textContent = String(processed.dupCount);
+      document.getElementById('kpi-errors').textContent = String(processed.badReqCount);
+
+      paintTableRows(processed.allAnnotated);
+
+      const hidden = Math.max(0, totalInput - sliced.length);
+      const lock = document.getElementById('demo-lock-banner');
+      if (hidden > 0) {
+        lock.style.display = 'flex';
+        document.getElementById('demo-hidden-count').textContent = String(hidden);
+      } else {
+        lock.style.display = 'none';
+      }
+      document.getElementById('btn-export-clean').textContent =
+        hidden > 0 ? `Скачать чистую базу CSV (первые ${DEMO_ROW_LIMIT} строк бесплатно)` : `Скачать чистую базу CSV (${processed.uniqueRows.length} строк)`;
+      document.getElementById('clean-results').style.display = 'block';
+    }
+
+    function exportDemoClean() {
+      if (!demoCleanRows.length) return;
+      downloadB2BCsv(demoCleanRows, 'b2b_clean_demo_50rows.csv');
+    }
+
+    function jumpToPaywall(msg) {
+      const el = document.getElementById('paywall-unlock');
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.style.outline = '2px solid #22c55e';
+      el.style.outlineOffset = '4px';
+      if (msg) showToast(msg);
+      setTimeout(() => { el.style.outline = 'none'; }, 2400);
+    }
+
+
+    document.getElementById('btn-load-sample').addEventListener('click', () => {
+      runCleaning(parseCsv(SAMPLE_DIRTY_CSV));
+    });
+
+    const dz = document.getElementById('csv-dropzone');
+    const fi = document.getElementById('csv-file-input');
+    function handleCsvFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const buf = new Uint8Array(reader.result);
+        let text = new TextDecoder('utf-8').decode(buf);
+        if (text.includes('\uFFFD')) {
+          try { text = new TextDecoder('windows-1251').decode(buf); } catch (e) {}
+        }
+        const parsed = parseCsv(text);
+        if (!parsed.length) { showToast('Не удалось прочитать строки CSV. Проверьте разделитель (; или ,).'); return; }
+        runCleaning(parsed);
+        showToast(`Локально обработан файл ${file.name} (${parsed.length} строк).`);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+    dz.addEventListener('click', () => fi.click());
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault(); dz.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleCsvFile(e.dataTransfer.files[0]);
+    });
+    fi.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) handleCsvFile(e.target.files[0]);
+    });
+
+    
+    document.getElementById('btn-export-clean').addEventListener('click', exportDemoClean);
+    document.getElementById('btn-pro-unlimited').addEventListener('click', () => {
+      jumpToPaywall('Безлимитная чистка баз на 100 000+ строк и выгрузка брака доступны в Pro-версии (#ORD-003, 990 ₽).');
+    });
+    document.getElementById('btn-banner-unlock').addEventListener('click', () => {
+      jumpToPaywall('Оплатите #ORD-003 (990 ₽) и напишите в Telegram @Alexey_492 — пришлю безлимит за 2 минуты.');
+    });
+
+  </script>
+</body>
+</html>
