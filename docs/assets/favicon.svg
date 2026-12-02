@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </linearGradient>
+    <linearGradient id="shieldStroke" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="asGrad" x1="7" y1="9" x2="25" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield -->
+  <path d="M16 2.2L27.5 6.4V15.3C27.5 22.1 22.6 27.6 16 29.8C9.4 27.6 4.5 22.1 4.5 15.3V6.4L16 2.2Z" fill="url(#bgGrad)" stroke="url(#shieldStroke)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Inner subtle facet -->
+  <path d="M16 4.6L25.2 8V15.1C25.2 20.6 21.3 25.1 16 27.1C10.7 25.1 6.8 20.6 6.8 15.1V8L16 4.6Z" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="0.9" stroke-linejoin="round"/>
+  <!-- Geometric "A" -->
+  <path d="M8.7 21.5L12.3 10.5H14.5L16.3 16.2M9.8 18.2H14.9" stroke="url(#asGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Geometric "S" -->
+  <path d="M22.8 12.1C22.2 11.1 21 10.6 19.6 10.6C18.1 10.6 17.1 11.4 17.1 12.6C17.1 13.8 18.2 14.3 19.9 14.7C21.8 15.2 23.1 15.9 23.1 17.7C23.1 19.6 21.5 20.9 19.4 20.9C17.8 20.9 16.6 20.2 16 19.1" stroke="#f8fafc" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Emerald lock/verified dot -->
+  <circle cx="16" cy="7.3" r="1.35" fill="#10b981"/>
+</svg>

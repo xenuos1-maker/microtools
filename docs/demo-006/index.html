@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор термоэтикеток 58×40 / 75×120 мм для WB & Ozon + Честный ЗНАК (Офлайн)</title>
+  <link rel="canonical" href="https://xenuos1-maker.github.io/microtools/demo-006/">
+  <meta name="description" content="Бесплатный локальный генератор термоэтикеток 58×40 и 75×120 мм для Wildberries и Ozon с проверкой дублей КИЗ Честный ЗНАК. Векторные штрихкоды Code-128B и EAN-13 в браузере без загрузки кодов в облако.">
+  <meta property="og:title" content="Генератор термоэтикеток 58×40 / 75×120 мм для WB & Ozon + Честный ЗНАК (Офлайн)">
+  <meta property="og:description" content="Вёрстка термоленты 58×40 / 75×120 мм и анти-дубль проверка КИЗ «Честного ЗНАКа» на 100% локально в браузере.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xenuos1-maker.github.io/microtools/demo-006/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Локальный генератор термоэтикеток 58×40 / 75×120 мм для WB & Ozon + Честный ЗНАК",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side Offline)",
+    "url": "https://xenuos1-maker.github.io/microtools/demo-006/",
+    "offers": {
+      "@type": "Offer",
+      "price": "890",
+      "priceCurrency": "RUB"
+    },
+    "description": "Офлайн-генератор векторных термоэтикеток Code-128B, EAN-13 и GS1 КИЗ Честный ЗНАК с защитой от повторной печати и точным @media print 58×40 / 75×120 мм."
+  }
+  </script>
+  <style id="dynamic-page-style">@page { size: 58mm 40mm; margin: 0; }</style>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #161f33;
+      --border: #243047;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 50%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.02em; font-size: 14px; color: var(--accent); text-transform: uppercase; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(17, 24, 39, 0.85);
+    }
+    .pill-shield { border-color: rgba(16, 185, 129, 0.45); color: #34d399; background: rgba(16, 185, 129, 0.1); }
+    .pill-mode { border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; background: rgba(245, 158, 11, 0.1); }
+    .hero {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(30, 41, 59, 0.9));
+      border: 1px solid var(--border); border-radius: 18px; padding: 26px; margin-bottom: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 31px); line-height: 1.22; }
+    .lead { margin: 0; color: #cbd5e1; font-size: 15px; max-width: 920px; }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .full-col { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; background: #0b1222; border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 9px 11px; font-size: 13px; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .setting-group { margin-bottom: 14px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: #0b1222; color: #cbd5e1; border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #fff; }
+    .chip.locked { border-style: dashed; color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+    .pro-guards { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 4px; }
+    .toggle-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #e2e8f0; cursor: pointer; margin: 0; }
+    .btn-mini {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn {
+      border: 0; border-radius: 11px; padding: 11px 16px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #059669); color: #022c22; }
+    .btn-outline { background: transparent; color: #e2e8f0; border: 1px solid var(--border); }
+    .btn-pro-lock { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px dashed rgba(245, 158, 11, 0.6); }
+    .btn-unlock-sm { background: #22c55e; color: #052e16; white-space: nowrap; }
+    .dropzone {
+      border: 2px dashed #334155; border-radius: 14px; padding: 18px; text-align: center;
+      cursor: pointer; background: rgba(11, 18, 34, 0.65); transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 12px;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 14px;
+    }
+    .kpi .k-lbl { font-size: 12px; color: var(--muted); }
+    .kpi .k-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .k-ok { color: #34d399; }
+    .k-warn { color: #fbbf24; }
+    .k-bad { color: #f87171; }
+    .lock-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; font-size: 13.5px;
+    }
+    .lock-banner strong { display: block; color: #fde68a; margin-bottom: 2px; }
+    .lock-banner span { color: #e2e8f0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #cbd5e1; font-weight: 700; white-space: nowrap; }
+    tr.dup-row { background: rgba(239, 68, 68, 0.1); }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .tag-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .tag-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .tag-bad { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+    .kiz-inspector {
+      background: #0b1222; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; gap: 12px; align-items: center; margin-top: 12px;
+    }
+    .kiz-inspector-qr { width: 74px; height: 74px; background: #fff; border-radius: 6px; padding: 3px; flex-shrink: 0; }
+    .kiz-inspector-info { font-size: 12px; color: #cbd5e1; word-break: break-all; }
+    .sheet-stage {
+      background: #1e293b; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; min-height: 170px;
+    }
+    .thermal-label {
+      background: #ffffff; color: #000000; border: 1px dashed #94a3b8; border-radius: 3px;
+      padding: 2mm 2.4mm; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); position: relative;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .thermal-label.size-58x40 { width: 58mm; height: 40mm; }
+    .thermal-label.size-75x120 { width: 75mm; height: 120mm; padding: 4mm; }
+    .thermal-label.size-43x25 { width: 43mm; height: 25mm; padding: 1.2mm 1.8mm; }
+    .tl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5mm; }
+    .tl-title { font-size: 8.5pt; font-weight: 700; line-height: 1.12; color: #000; }
+    .size-75x120 .tl-title { font-size: 13pt; line-height: 1.2; }
+    .size-43x25 .tl-title { font-size: 6.5pt; line-height: 1.05; }
+    .tl-eac { flex-shrink: 0; }
+    .tl-meta { font-size: 6.8pt; color: #111; line-height: 1.15; margin: 0.4mm 0; }
+    .size-75x120 .tl-meta { font-size: 9.5pt; margin: 2mm 0; }
+    .size-43x25 .tl-meta { font-size: 5.5pt; }
+    .tl-mid { display: flex; align-items: center; gap: 1.8mm; flex: 1; min-height: 0; }
+    .size-75x120 .tl-mid { flex-direction: column; justify-content: center; gap: 4mm; }
+    .tl-bc { flex: 1; width: 100%; height: 100%; max-height: 16mm; }
+    .size-75x120 .tl-bc { max-height: 36mm; }
+    .size-43x25 .tl-bc { max-height: 10.5mm; }
+    .tl-kiz-box { width: 13.5mm; flex-shrink: 0; text-align: center; }
+    .size-75x120 .tl-kiz-box { width: 32mm; }
+    .size-43x25 .tl-kiz-box { width: 9.5mm; }
+    .tl-kiz-qr { width: 11.5mm; height: 11.5mm; margin: 0 auto; }
+    .size-75x120 .tl-kiz-qr { width: 28mm; height: 28mm; }
+    .size-43x25 .tl-kiz-qr { width: 8.5mm; height: 8.5mm; }
+    .tl-kiz-cap { font-size: 5pt; line-height: 1.05; color: #000; font-family: monospace; word-break: break-all; }
+    .size-75x120 .tl-kiz-cap { font-size: 7.5pt; margin-top: 1mm; }
+    .tl-bot {
+      font-size: 5.8pt; color: #111; border-top: 0.4pt solid #64748b; padding-top: 0.5mm;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .size-75x120 .tl-bot { font-size: 8.5pt; padding-top: 1.5mm; white-space: normal; }
+    .size-43x25 .tl-bot { font-size: 4.8pt; }
+    .dup-stamp {
+      position: absolute; inset: 0; background: rgba(239, 68, 68, 0.16);
+      border: 1.5pt solid #dc2626; display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .dup-stamp span {
+      background: #dc2626; color: #fff; font-weight: 800; font-size: 7pt; padding: 1mm 2mm;
+      transform: rotate(-12deg);
+    }
+    .toast {
+      position: fixed; right: 18px; bottom: 18px; background: #0f172a; color: #f8fafc;
+      border: 1px solid var(--accent); border-radius: 12px; padding: 12px 16px; font-size: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); display: none; z-index: 9999; max-width: 420px;
+    }
+    @media print {
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .wrap { max-width: none; margin: 0; padding: 0; }
+      .card { border: none; background: transparent; padding: 0; margin: 0; }
+      .sheet-stage {
+        display: block; background: transparent; border: none; padding: 0; margin: 0; min-height: 0;
+      }
+      .thermal-label {
+        border: none !important; box-shadow: none !important; border-radius: 0 !important;
+        page-break-after: always; break-after: page;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .thermal-label:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar no-print">
+      <div class="brand">AgentSyndicate · WB / Ozon / Честный ЗНАК</div>
+      <div class="badges">
+        <span class="pill pill-shield">&#128274; Коды Честного ЗНАКа не покидают ваш ПК (0 байт в облако)</span>
+        <span class="pill pill-mode">DEMO (ЛИМИТ 10 ЭТИКЕТОК · 58×40)</span>
+      </div>
+    </div>
+
+    <section class="hero no-print">
+      <h1>Локальный генератор термоэтикеток 58×40 / 75×120 мм для WB &amp; Ozon + Честный ЗНАК</h1>
+      <p class="lead">
+        Векторные штрихкоды <strong>EAN-13</strong> (авторасчет и проверка Modulo-10) и <strong>Code-128B</strong> (таблица 106 шаблонов, Modulo-103) в чистом SVG без мыльного растра под термоголовки 203/300 DPI. Парсер GS1 КИЗ «Честный ЗНАК» с разделителем <span class="mono">\x1d</span> и мгновенной блокировкой дублей до печати.
+      </p>
+    </section>
+
+    <div class="grid-2 no-print">
+      <section class="card">
+        <h2>&#9998; Конструктор 1 этикетки (мгновенное превью)</h2>
+        <div class="form-grid">
+          <div>
+            <label>Маркетплейс</label>
+            <select id="s-mkt">
+              <option value="WB">Wildberries</option>
+              <option value="Ozon">Ozon</option>
+              <option value="Я.Маркет">Яндекс Маркет</option>
+            </select>
+          </div>
+          <div>
+            <label>Тип штрихкода</label>
+            <select id="s-bctype">
+              <option value="ean13">EAN-13 (автоконтроль Modulo-10)</option>
+              <option value="code128">Code-128B (WB / Ozon FBO/FBS)</option>
+            </select>
+          </div>
+          <div class="full-col">
+            <label>Наименование товара</label>
+            <input type="text" id="s-name" value="Футболка оверсайз хлопок Basic">
+          </div>
+          <div>
+            <label>Артикул / SKU</label>
+            <input type="text" id="s-art" value="FT-101-BLK">
+          </div>
+          <div>
+            <label>Значение штрихкода (12–13 цифр EAN или ASCII)</label>
+            <input type="text" id="s-bc" value="460700110001">
+          </div>
+          <div>
+            <label>Размер</label>
+            <input type="text" id="s-size" value="L (48-50)">
+          </div>
+          <div>
+            <label>Цвет</label>
+            <input type="text" id="s-color" value="Черный">
+          </div>
+          <div>
+            <label>Продавец / Бренд</label>
+            <input type="text" id="s-seller" value="ИП Соколова Е.В.">
+          </div>
+          <div>
+            <label>Состав / Страна</label>
+            <input type="text" id="s-comp" value="100% хлопок · Россия">
+          </div>
+          <div class="full-col">
+            <label>Код маркировки Честный ЗНАК (GS1 КИЗ, разделитель  или GS)</label>
+            <input type="text" id="s-kiz" value="0104607001100017215N'xA101K9\x1d91EE06\x1d92dGVzdC1zaWduLTAx">
+          </div>
+          <div>
+            <label>Количество копий (для 1 товара)</label>
+            <input type="number" id="s-qty" min="1" max="500" value="1">
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn btn-primary" style="width:100%;" id="btn-apply-single">Собрать этикетку в превью</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>&#9881; Формат термопринтера и пакетная загрузка CSV</h2>
+        
+        <div class="setting-group">
+          <label>Размер термоленты</label>
+          <div class="chip-row" id="size-chips">
+            <button type="button" class="chip active" data-size="58x40">58×40 мм (WB)</button>
+            <button type="button" class="chip locked" data-size="75x120">&#128274; 75×120 мм (Ozon)</button>
+            <button type="button" class="chip locked" data-size="43x25">&#128274; 43×25 мм (Мини)</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label>Макет этикетки</label>
+          <div class="chip-row" id="mode-chips">
+            <button type="button" class="chip active" data-mode="barcode">Только ШК (WB / Ozon)</button>
+            <button type="button" class="chip locked" data-mode="combo">&#128274; Комбо: ШК + КИЗ Честный ЗНАК</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="csv-dropzone">
+          <strong>Перетащите CSV или TXT (UTF-8 / Windows-1251)</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Колонки: marketplace;name;article;size;color;barcode_type;barcode;kiz;seller;composition;country</div>
+          <input type="file" id="csv-file-input" accept=".csv,.txt" style="display:none;">
+        </div>
+        
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-load-sample">Загрузить пример партии (25 этикеток WB/Ozon + дубль КИЗ)</button>
+          <button type="button" class="btn btn-emerald" id="btn-print-labels">&#128424; Печать / Сохранить PDF (до 10 шт.)</button>
+          <button type="button" class="btn btn-pro-lock" id="btn-pro-batch">&#128274; Печать 5 000+ этикеток + КИЗ (Pro · 890 ₽)</button>
+        </div>
+
+        <div class="kiz-inspector" id="kiz-inspector">
+          <div class="kiz-inspector-qr" id="kiz-inspector-qr"></div>
+          <div class="kiz-inspector-info" id="kiz-inspector-info">
+            Загрузите партию или выберите строку, чтобы проверить парсинг GS1 (01) GTIN, (21) Serial и криптохвост (91/92/93).
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="kpis no-print">
+      <div class="kpi"><div class="k-lbl">Загружено позиций</div><div class="k-val" id="kpi-total">0</div></div>
+      <div class="kpi"><div class="k-lbl">Готово к печати</div><div class="k-val k-ok" id="kpi-ready">0</div></div>
+      <div class="kpi"><div class="k-lbl">Распознано КИЗ GS1</div><div class="k-val" id="kpi-kiz">0</div></div>
+      <div class="kpi"><div class="k-lbl">Дубли КИЗ (защита!)</div><div class="k-val k-bad" id="kpi-dups">0</div></div>
+    </div>
+
+    <div class="no-print">
+      
+        <div id="demo-lock-banner" class="lock-banner" style="display:none;">
+          <div>
+            <strong>Еще <span id="demo-hidden-count">15</span> этикеток отрезано в Demo-режиме (лимит 10 этикеток, только 58×40 мм ШК).</strong>
+            <span>В Pro-версии (#ORD-006, 890 ₽ навсегда): безлимит 5 000+ этикеток, форматы 75×120 (Ozon) и 43×25 мм, комбо-макет «ШК + КИЗ» и локальный анти-дубль реестр + Python CLI.</span>
+          </div>
+          <button type="button" class="btn btn-unlock-sm" id="btn-banner-unlock">Снять лимит (890 ₽) &rarr;</button>
+        </div>
+
+    </div>
+
+    <section class="card">
+      <h2 class="no-print">&#128424; Предпросмотр термоленты (реальный масштаб для @media print)</h2>
+      <div class="sheet-stage" id="labels-sheet"></div>
+    </section>
+
+    <section class="card no-print" id="batch-table-card" style="display:none;">
+      <h2>&#128269; Реестр партии и анти-дубль проверка КИЗ</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Площадка / Товар</th>
+              <th>Штрихкод</th>
+              <th>GS1 Честный ЗНАК (01 / 21 / 91-93)</th>
+              <th>Статус КИЗ</th>
+            </tr>
+          </thead>
+          <tbody id="batch-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="no-print">
+      
+<!-- PAYWALL_WIDGET_START -->
+<section id="paywall-unlock" class="pw-card" aria-labelledby="pw-heading">
+  <style>
+    .pw-card {
+      position: relative;
+      margin: 28px 0;
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1120 0%, #111c33 55%, #172554 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .pw-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0) 70%);
+      pointer-events: none;
+    }
+    .pw-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(210px, 240px);
+      gap: 26px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .pw-grid { grid-template-columns: 1fr; }
+    }
+    .pw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    .pw-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pw-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .pw-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .pw-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .pw-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .pw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pw-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 55%, #06b6d4 100%);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pw-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .pw-price-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(2, 44, 34, 0.18);
+      font-weight: 900;
+    }
+    .pw-order-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pw-order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fde047;
+      letter-spacing: 0.04em;
+    }
+    .pw-copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pw-copy-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .pw-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .pw-delivery {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .pw-qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .pw-qr-frame {
+      width: 168px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .pw-qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .pw-qr-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+  <div class="pw-grid">
+    <div>
+      <div class="pw-badge">PRO UNLOCK &bull; РАЗОВАЯ ОПЛАТА &bull; НАВСЕГДА</div>
+      <h2 id="pw-heading" class="pw-title">Снять лимит 10 этикеток и открыть КИЗ — Pro-версия навсегда</h2>
+      <p class="pw-sub">Печатайте 5 000+ термоэтикеток WB и Ozon без подписок: коды «Честный ЗНАК» никогда не покидают ваш компьютер.</p>
+      <ul class="pw-list">
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Безлимитная печать 5 000+ этикеток из CSV/TXT (UTF-8 / Windows-1251)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Все форматы термоленты: 58×40 мм (WB), 75×120 мм (Ozon), 43×25 мм (Мини)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Комбинированный макет «ШК + 2D-матрица КИЗ Честный ЗНАК» + локальный анти-дубль реестр</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Бонус: автономный Python CLI generate_labels_cli.py + офлайн HTML навсегда</span></li>
+      </ul>
+      <div class="pw-actions">
+        <a class="pw-cta" href="https://yoomoney.ru/fundraise/1LTNPE2606J.261202" target="_blank" rel="noopener noreferrer">
+          <span>Оплатить / Разблокировать полную версию</span>
+          <span class="pw-price-pill">890 ₽</span>
+        </a>
+        <div class="pw-order-box">
+          <span>Код заказа:</span>
+          <span id="pw-order-id" class="pw-order-code">#ORD-006</span>
+          <button type="button" class="pw-copy-btn" id="pw-copy-order-btn" onclick="(function(btn){var code='#ORD-006';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).catch(function(){});}else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}btn.textContent='Скопировано!';setTimeout(function(){btn.textContent='Копировать';},1800);})(this)">Копировать</button>
+        </div>
+      </div>
+      <div class="pw-delivery">&#9889; <strong>После оплаты напишите код <span style="color:#fde047;">#ORD-006</span> в <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Telegram @Alexey_492</a></strong> — пришлю полную версию без лимитов за 2 минуты.</div>
+    </div>
+    <div class="pw-qr-panel">
+      <div class="pw-qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" role="img" aria-label="QR-код для оплаты" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;border-radius:12px;"><rect width="41" height="41" fill="#ffffff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h9v1h-9zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM19 6h9v1h-9zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h3v1h-3zM24 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h5v1h-5zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h6v1h-6zM18 15h1v1h-1zM23 15h3v1h-3zM32 15h3v1h-3zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h4v1h-4zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM27 16h1v1h-1zM32 16h2v1h-2zM35 16h1v1h-1zM7 17h2v1h-2zM13 17h9v1h-9zM24 17h8v1h-8zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h5v1h-5zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h5v1h-5zM35 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h6v1h-6zM20 19h1v1h-1zM22 19h9v1h-9zM33 19h2v1h-2zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h4v1h-4zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h4v1h-4zM16 21h2v1h-2zM20 21h4v1h-4zM25 21h3v1h-3zM29 21h3v1h-3zM33 21h3v1h-3zM4 22h3v1h-3zM8 22h4v1h-4zM13 22h1v1h-1zM15 22h7v1h-7zM24 22h2v1h-2zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h3v1h-3zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM19 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h5v1h-5zM5 24h7v1h-7zM13 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h2v1h-2zM15 25h3v1h-3zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h3v1h-3zM31 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM13 26h3v1h-3zM19 26h2v1h-2zM24 26h2v1h-2zM28 26h1v1h-1zM30 26h3v1h-3zM34 26h2v1h-2zM4 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h3v1h-3zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM17 28h3v1h-3zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h6v1h-6zM34 28h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h3v1h-3zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM18 31h2v1h-2zM23 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h3v1h-3zM24 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM32 33h5v1h-5zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM21 34h3v1h-3zM26 34h2v1h-2zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h4v1h-4zM20 35h1v1h-1zM22 35h4v1h-4zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z" fill="#0f172a"/></svg>
+      </div>
+      <div class="pw-qr-caption">Оплата по QR-коду (ЮMoney)</div>
+      <div class="pw-qr-sub">Укажите <strong>#ORD-006</strong> в комментарии</div>
+    </div>
+  </div>
+</section>
+<!-- PAYWALL_WIDGET_END -->
+
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast"></div>
+
+  <script>
+    const SAMPLE_CSV = "marketplace;name;article;size;color;barcode_type;barcode;kiz;seller;composition;country\nWB;Футболка оверсайз хлопок Basic;FT-101-BLK;L (48-50);Черный;ean13;460700110001;0104607001100017215N'xA101K9\\x1d91EE06\\x1d92dGVzdC1zaWduLTAx;ИП Соколова Е.В.;100% хлопок;Россия\nOzon;Худи утепленное с начесом Fleece;HD-204-GRY;M (46);Серый меланж;code128;OZN-778010204;0104607001100024215N'xB204M3\\x1d91EE06\\x1d92dGVzdC1zaWduLTAy;ИП Соколова Е.В.;80% хлопок, 20% п/э;Россия\nWB;Кроссовки беговые AirStep Pro;KR-310-WHT;42;Белый;ean13;4607001100034;0104607001100031215N'xC310R8\\x1d91FFD0\\x1d92c2hvZXMta2l6LTAz;ООО Вектор Фэшн;Текстиль, ЭВА;Китай\nWB;Лосины спортивные HighWaist;LS-115-NVY;S (42-44);Темно-синий;code128;2000148890115;0104607001100048215N'xD115Q2\\x1d91EE06\\x1d92bGVnZ2luZ3MtMDQ;ИП Соколова Е.В.;88% нейлон, 12% спандекс;Россия\nOzon;Парфюмерная вода Amber Oud 50мл;PF-501-GLD;50 мл;Янтарный;ean13;460700110005;0104607001100055215N'xE501P7\\x1d91001A\\x1d92cGVyZnVtZS1raXotMDU;ООО Бьюти Лайн;Парф. композиция;ОАЭ\nWB;Джинсы мом-фит с высокой посадкой;DJ-402-BLU;28 / 170;Голубой;code128;2000148890402;0104607001100062215N'xF402Z5\\x1d91EE06\\x1d92amVhbnMta2l6LTA2;ООО Вектор Фэшн;98% хлопок, 2% эластан;Турция\nOzon;Кроссовки беговые AirStep Pro (ПОВТОР КИЗ!);KR-310-WHT;42;Белый;ean13;4607001100034;0104607001100031215N'xC310R8\\x1d91FFD0\\x1d92c2hvZXMta2l6LTAz;ООО Вектор Фэшн;Текстиль, ЭВА;Китай\nWB;Постельное белье Евро Сатин;PB-610-CRM;Евро 200x220;Кремовый;ean13;4607001100089;0104607001100086215N'xG610W4\\x1d91EE06\\x1d92c2F0aW4ta2l6LTA4;ИП Морозов Д.А.;100% хлопок сатин;Россия\nOzon;Куртка демисезонная стеганая;JK-720-OLV;XL (52);Оливковый;code128;OZN-778010720;0104607001100093215N'xH720T1\\x1d91EE06\\x1d92amFja2V0LWtpei0wOQ;ООО Вектор Фэшн;100% полиэстер;Китай\nWB;Носки спортивные высокие (набор 5 пар);NK-050-MIX;40-44;Белый/Черный;ean13;460700110010;0104607001100109215N'xJ050V9\\x1d91EE06\\x1d92c29ja3Mta2l6LTEw;ИП Соколова Е.В.;85% хлопок, 15% эластан;Россия\nWB;Рубашка льняная летняя;RB-801-WHT;M (46-48);Белый;code128;2000148890801;0104607001100116215N'xK801L3\\x1d91EE06\\x1d92c2hpcnQta2l6LTEx;ИП Соколова Е.В.;70% лен, 30% хлопок;Россия\nOzon;Ботинки челси натуральная кожа;BT-905-BLK;43;Черный;ean13;4607001100126;0104607001100123215N'xL905M8\\x1d91FFD0\\x1d92Ym9vdHMta2l6LTEy;ООО Вектор Фэшн;Натуральная кожа;Россия\nWB;Пижама шелковая с шортами;PJ-112-PNK;S (42);Пудровый;code128;2000148890112;0104607001100130215N'xM112N4\\x1d91EE06\\x1d92cGlqYW1hLWtpei0xMw;ИП Морозов Д.А.;100% вискоза;Турция\nOzon;Парфюмерная вода Amber Oud 50мл (ДУБЛЬ КИЗ);PF-501-GLD;50 мл;Янтарный;ean13;460700110005;0104607001100055215N'xE501P7\\x1d91001A\\x1d92cGVyZnVtZS1raXotMDU;ООО Бьюти Лайн;Парф. композиция;ОАЭ\nWB;Свитшот унисекс HeavyCotton;SW-218-BEG;L (48-50);Бежевый;code128;2000148890218;0104607001100154215N'xN218C6\\x1d91EE06\\x1d92c3dlYXRzaGlydC0xNQ;ИП Соколова Е.В.;100% хлопок;Россия\nWB;Полотенце банное махровое 70x140;TW-330-GRY;70x140;Графит;ean13;4607001100164;0104607001100161215N'xP330D2\\x1d91EE06\\x1d92dG93ZWwta2l6LTE2;ИП Морозов Д.А.;100% хлопок;Узбекистан\nOzon;Термобелье комплект флис;TB-445-BLK;XL (52);Черный;code128;OZN-778010445;0104607001100178215N'xQ445F5\\x1d91EE06\\x1d92dGhlcm1hbC1raXotMTc;ООО Вектор Фэшн;95% полиэстер, 5% эластан;Россия\nWB;Кардиган вязаный оверсайз;KD-512-BRN;One Size;Шоколад;ean13;4607001100188;0104607001100185215N'xR512G9\\x1d91EE06\\x1d92Y2FyZGlnYW4ta2l6LTE4;ИП Соколова Е.В.;50% шерсть, 50% акрил;Турция\nOzon;Чехол-книжка MagSafe (без КИЗ, только ШК);CS-019-BLK;iPhone 15;Черный;code128;OZN-778010019;;ООО Гаджет Трейд;Экокожа, ТПУ;Китай\nWB;Плед микрофибра 200x220;PL-622-EMR;200x220;Изумрудный;ean13;4607001100201;0104607001100208215N'xS622H4\\x1d91EE06\\x1d92YmxhbmtldC1raXotMjA;ИП Морозов Д.А.;100% микрофибра;Россия\nWB;Костюм спортивный тройка;KS-705-KHK;M (46);Хаки;code128;2000148890705;0104607001100215215N'xT705J1\\x1d91EE06\\x1d92c3BvcnRzdWl0LTIx;ООО Вектор Фэшн;80% хлопок, 20% п/э;Россия\nOzon;Кеды классические канвас;KD-809-WHT;41;Белый;ean13;4607001100225;0104607001100222215N'xU809K8\\x1d91FFD0\\x1d92c25lYWtlcnMta2l6LTIy;ООО Вектор Фэшн;Хлопок, резина;Китай\nWB;Брюки палаццо костюмные;BR-914-BLK;S (44);Черный;code128;2000148890914;0104607001100239215N'xV914L3\\x1d91EE06\\x1d92dHJvdXNlcnMta2l6LTIz;ИП Соколова Е.В.;65% вискоза, 30% п/э;Россия\nOzon;Туалетная вода Citrus Breeze 100мл;PF-509-CYN;100 мл;Прозрачный;ean13;4607001100249;0104607001100246215N'xW509M7\\x1d91001A\\x1d92Y2l0cnVzLWtpei0yNA;ООО Бьюти Лайн;Парф. композиция;Франция\nWB;Шапка бини в рубчик;SH-088-SND;56-58;Песочный;code128;2000148890088;0104607001100253215N'xX088N2\\x1d91EE06\\x1d92YmVhbmllLWtpei0yNQ;ИП Соколова Е.В.;70% акрил, 30% шерсть;Россия\n";
+    const CODE128_PATTERNS = ["212222", "222122", "222221", "121223", "121322", "131222", "122213", "122312", "132212", "221213", "221312", "231212", "112232", "122132", "122231", "113222", "123122", "123221", "223211", "221132", "221231", "213212", "223112", "312131", "311222", "321122", "321221", "312212", "322112", "322211", "212123", "212321", "232121", "111323", "131123", "131321", "112313", "132113", "132311", "211313", "231113", "231311", "112133", "112331", "132131", "113123", "113321", "133121", "313121", "211331", "231131", "213113", "213311", "213131", "311123", "311321", "331121", "312113", "312311", "332111", "314111", "221411", "431111", "111224", "111422", "121124", "121421", "141122", "141221", "112214", "112412", "122114", "122411", "142112", "142211", "241211", "221114", "413111", "241112", "134111", "111242", "121142", "121241", "114212", "124112", "124211", "411212", "421112", "421211", "212141", "214121", "412121", "111143", "111341", "131141", "114113", "114311", "411113", "411311", "113141", "114131", "311141", "411131", "211412", "211214", "211232", "2331112"];
+
+    const EAN_L = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+    const EAN_G = ["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
+    const EAN_R = ["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"];
+    const EAN_PARITY = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400);
+    }
+
+    function calcEan13Check(first12) {
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        sum += Number(first12[i]) * (i % 2 === 0 ? 1 : 3);
+      }
+      return String((10 - (sum % 10)) % 10);
+    }
+
+    function renderEan13Svg(rawCode) {
+      const digits = String(rawCode || '').replace(/\D+/g, '');
+      let code13 = '';
+      let valid = true;
+      let autoCalc = false;
+      if (digits.length === 12) {
+        code13 = digits + calcEan13Check(digits);
+        autoCalc = true;
+      } else if (digits.length === 13) {
+        const expected = calcEan13Check(digits.slice(0, 12));
+        valid = digits[12] === expected;
+        code13 = digits;
+      } else {
+        const fallback = renderCode128BSvg(rawCode || '0000000000000');
+        return { svg: fallback.svg, code: fallback.code, valid: false, label: 'Неверная длина EAN-13 -> Code-128B' };
+      }
+
+      const first = Number(code13[0]);
+      const parity = EAN_PARITY[first];
+      const bits = [];
+      for (const b of '101') bits.push([b, true]);
+      for (let i = 0; i < 6; i++) {
+        const d = Number(code13[i + 1]);
+        const pat = parity[i] === 'L' ? EAN_L[d] : EAN_G[d];
+        for (const b of pat) bits.push([b, false]);
+      }
+      for (const b of '01010') bits.push([b, true]);
+      for (let i = 0; i < 6; i++) {
+        const d = Number(code13[i + 7]);
+        for (const b of EAN_R[d]) bits.push([b, false]);
+      }
+      for (const b of '101') bits.push([b, true]);
+
+      const qL = 10, qR = 7, totalW = qL + bits.length + qR;
+      let rects = '';
+      for (let i = 0; i < bits.length; i++) {
+        if (bits[i][0] === '1') {
+          const h = bits[i][1] ? 47 : 41;
+          rects += `<rect x="${qL + i}" y="1" width="1" height="${h}" fill="#000"/>`;
+        }
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} 58" width="100%" height="100%" shape-rendering="crispEdges"><rect width="${totalW}" height="58" fill="#fff"/>${rects}<text x="3" y="54" font-family="monospace" font-size="8.5" font-weight="700" fill="#000">${code13[0]}</text><text x="${qL + 24}" y="54" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle" fill="#000">${code13.slice(1, 7)}</text><text x="${qL + 71}" y="54" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle" fill="#000">${code13.slice(7, 13)}</text></svg>`;
+      return {
+        svg,
+        code: code13,
+        valid,
+        label: autoCalc ? `EAN-13 (авточек +${code13[12]})` : (valid ? 'EAN-13 OK' : 'Ошибка контрольной цифры EAN-13')
+      };
+    }
+
+    function renderCode128BSvg(rawText) {
+      const trimmed = String(rawText || '').trim();
+      let clean = '';
+      for (let i = 0; i < trimmed.length; i++) {
+        const c = trimmed.charCodeAt(i);
+        if (c >= 32 && c <= 126) clean += trimmed[i];
+      }
+      const valid = clean.length > 0 && clean === trimmed;
+      const codeStr = clean || '000000';
+      const codes = [104];
+      let sum = 104;
+      for (let i = 0; i < codeStr.length; i++) {
+        const val = codeStr.charCodeAt(i) - 32;
+        codes.push(val);
+        sum += val * (i + 1);
+      }
+      codes.push(sum % 103);
+      codes.push(106);
+
+      const q = 10;
+      let x = q;
+      let rects = '';
+      for (const code of codes) {
+        const pat = CODE128_PATTERNS[code];
+        let isBar = true;
+        for (let j = 0; j < pat.length; j++) {
+          const w = Number(pat[j]);
+          if (isBar) rects += `<rect x="${x}" y="1" width="${w}" height="41" fill="#000"/>`;
+          x += w;
+          isBar = !isBar;
+        }
+      }
+      const totalW = x + q;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} 56" width="100%" height="100%" shape-rendering="crispEdges"><rect width="${totalW}" height="56" fill="#fff"/>${rects}<text x="${(totalW / 2).toFixed(1)}" y="53" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle" fill="#000">${esc(codeStr)}</text></svg>`;
+      return {
+        svg,
+        code: codeStr,
+        valid,
+        label: valid ? 'Code-128B OK' : 'Очищены не-ASCII символы'
+      };
+    }
+
+    function normalizeKizString(raw) {
+      return String(raw || '').trim()
+        .replace(/\\x1d/gi, '\u001d')
+        .replace(/\\u001d/gi, '\u001d')
+        .replace(/<GS>/gi, '\u001d');
+    }
+
+    function parseGs1Kiz(raw) {
+      const norm = normalizeKizString(raw);
+      if (!norm) return { present: false, valid: false, norm: '', gtin: '', serial: '', crypto: '', dedupKey: '' };
+      const parts = norm.split('\u001d');
+      const head = parts[0] || '';
+      let gtin = '', serial = '';
+      if (head.startsWith('01') && head.length >= 16) {
+        gtin = head.slice(2, 16);
+        const rest = head.slice(16);
+        if (rest.startsWith('21')) serial = rest.slice(2);
+      }
+      const crypto = parts.slice(1).filter(Boolean).join(' | ');
+      const valid = /^\d{14}$/.test(gtin) && serial.length >= 4;
+      const dedupKey = (gtin && serial) ? `${gtin}|${serial}` : norm;
+      return { present: true, valid, norm, gtin, serial, crypto, dedupKey };
+    }
+
+    // ISO/IEC 16022 ECC-200 GS1 DataMatrix Encoder (GF(256) poly 0x12D, 10x10..48x48)
+    const DM_EXP = new Uint8Array(512);
+    const DM_LOG = new Uint8Array(256);
+    (() => {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        DM_EXP[i] = x;
+        DM_LOG[x] = i;
+        x <<= 1;
+        if (x >= 256) x ^= 0x12D;
+      }
+      for (let i = 255; i < 512; i++) DM_EXP[i] = DM_EXP[i - 255];
+    })();
+
+    const DM_SPECS = [
+      [10, 1, 8, 3, 5],
+      [12, 1, 10, 5, 7],
+      [14, 1, 12, 8, 10],
+      [16, 1, 14, 12, 12],
+      [18, 1, 16, 18, 14],
+      [20, 1, 18, 22, 18],
+      [22, 1, 20, 30, 20],
+      [24, 1, 22, 36, 24],
+      [26, 1, 24, 44, 28],
+      [32, 2, 14, 62, 36],
+      [36, 2, 16, 86, 42],
+      [40, 2, 18, 114, 48],
+      [44, 2, 20, 144, 56],
+      [48, 2, 22, 174, 68],
+    ];
+
+    function dmMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return DM_EXP[DM_LOG[a] + DM_LOG[b]];
+    }
+
+    function dmRsGenerator(ecLen) {
+      let poly = [1];
+      for (let i = 1; i <= ecLen; i++) {
+        const f1 = DM_EXP[i];
+        const nxt = new Array(poly.length + 1).fill(0);
+        for (let j = 0; j < poly.length; j++) {
+          nxt[j] ^= poly[j];
+          nxt[j + 1] ^= dmMul(poly[j], f1);
+        }
+        poly = nxt;
+      }
+      return poly;
+    }
+
+    function dmRsEcc(data, ecLen) {
+      const gen = dmRsGenerator(ecLen);
+      const res = data.concat(new Array(ecLen).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) {
+          for (let j = 1; j < gen.length; j++) {
+            res[i + j] ^= dmMul(gen[j], coef);
+          }
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    function encodeGs1DataMatrixCodewords(text, gs1 = true) {
+      const cw = gs1 ? [232] : [];
+      const isDigit = (c) => c >= '0' && c <= '9';
+      for (let i = 0; i < text.length; ) {
+        const ch = text[i];
+        if (ch === '\u001d') {
+          cw.push(232);
+          i += 1;
+        } else if (isDigit(ch) && i + 1 < text.length && isDigit(text[i + 1])) {
+          cw.push(130 + Number(text.slice(i, i + 2)));
+          i += 2;
+        } else {
+          const code = text.charCodeAt(i);
+          if (code <= 127) {
+            cw.push(code + 1);
+          } else {
+            cw.push(235);
+            cw.push((code & 0x7f) + 1);
+          }
+          i += 1;
+        }
+      }
+      return cw;
+    }
+
+    function dmPadCodewords(cw, capacity) {
+      const out = cw.slice();
+      if (out.length < capacity) out.push(129);
+      while (out.length < capacity) {
+        const pos = out.length + 1;
+        const r = ((149 * pos) % 253) + 1;
+        let val = 129 + r;
+        if (val > 254) val -= 254;
+        out.push(val);
+      }
+      return out;
+    }
+
+    function dmPlaceUtah(nrow, ncol, codewords) {
+      const grid = Array.from({ length: nrow }, () => new Int8Array(ncol).fill(-1));
+      function mod(r, c, chIdx, bit) {
+        if (r < 0) {
+          r += nrow;
+          c += 4 - ((nrow + 4) % 8);
+        }
+        if (c < 0) {
+          c += ncol;
+          r += 4 - ((ncol + 4) % 8);
+        }
+        grid[r][c] = (codewords[chIdx] >> (8 - bit)) & 1;
+      }
+      function utah(r, c, chIdx) {
+        mod(r - 2, c - 2, chIdx, 1); mod(r - 2, c - 1, chIdx, 2);
+        mod(r - 1, c - 2, chIdx, 3); mod(r - 1, c - 1, chIdx, 4); mod(r - 1, c, chIdx, 5);
+        mod(r, c - 2, chIdx, 6);     mod(r, c - 1, chIdx, 7);     mod(r, c, chIdx, 8);
+      }
+      function corner1(chIdx) {
+        mod(nrow - 1, 0, chIdx, 1); mod(nrow - 1, 1, chIdx, 2); mod(nrow - 1, 2, chIdx, 3);
+        mod(0, ncol - 2, chIdx, 4); mod(0, ncol - 1, chIdx, 5);
+        mod(1, ncol - 1, chIdx, 6); mod(2, ncol - 1, chIdx, 7); mod(3, ncol - 1, chIdx, 8);
+      }
+      function corner2(chIdx) {
+        mod(nrow - 3, 0, chIdx, 1); mod(nrow - 2, 0, chIdx, 2); mod(nrow - 1, 0, chIdx, 3);
+        mod(0, ncol - 4, chIdx, 4); mod(0, ncol - 3, chIdx, 5); mod(0, ncol - 2, chIdx, 6);
+        mod(0, ncol - 1, chIdx, 7); mod(1, ncol - 1, chIdx, 8);
+      }
+      function corner3(chIdx) {
+        mod(nrow - 3, 0, chIdx, 1); mod(nrow - 2, 0, chIdx, 2); mod(nrow - 1, 0, chIdx, 3);
+        mod(0, ncol - 2, chIdx, 4); mod(0, ncol - 1, chIdx, 5);
+        mod(1, ncol - 1, chIdx, 6); mod(2, ncol - 1, chIdx, 7); mod(3, ncol - 1, chIdx, 8);
+      }
+      function corner4(chIdx) {
+        mod(nrow - 1, 0, chIdx, 1); mod(nrow - 1, ncol - 1, chIdx, 2);
+        mod(0, ncol - 3, chIdx, 3); mod(0, ncol - 2, chIdx, 4); mod(0, ncol - 1, chIdx, 5);
+        mod(1, ncol - 3, chIdx, 6); mod(1, ncol - 2, chIdx, 7); mod(1, ncol - 1, chIdx, 8);
+      }
+
+      let ch = 0, row = 4, col = 0;
+      while (row < nrow || col < ncol) {
+        if (row === nrow && col === 0) corner1(ch++);
+        if (row === nrow - 2 && col === 0 && (ncol % 4 !== 0)) corner2(ch++);
+        if (row === nrow - 2 && col === 0 && (ncol % 8 === 4)) corner3(ch++);
+        if (row === nrow + 4 && col === 2 && (ncol % 8 === 0)) corner4(ch++);
+        do {
+          if (row < nrow && col >= 0 && grid[row][col] === -1) utah(row, col, ch++);
+          row -= 2; col += 2;
+        } while (row >= 0 && col < ncol);
+        row += 1; col += 3;
+        do {
+          if (row >= 0 && col < ncol && grid[row][col] === -1) utah(row, col, ch++);
+          row += 2; col -= 2;
+        } while (row < nrow && col >= 0);
+        row += 3; col += 1;
+      }
+      if (grid[nrow - 1][ncol - 1] === -1) {
+        grid[nrow - 1][ncol - 1] = 1;
+        grid[nrow - 2][ncol - 2] = 1;
+      }
+      for (let r = 0; r < nrow; r++) {
+        for (let c = 0; c < ncol; c++) {
+          if (grid[r][c] === -1) grid[r][c] = 0;
+        }
+      }
+      return grid;
+    }
+
+    function buildDataMatrixMatrix(text, gs1 = true) {
+      const rawCw = encodeGs1DataMatrixCodewords(text, gs1);
+      const spec = DM_SPECS.find(s => rawCw.length <= s[3]);
+      if (!spec) throw new Error('Payload too long for ECC-200 DataMatrix');
+      const [symSize, regs, regD, dataCw, ecCw] = spec;
+      const padded = dmPadCodewords(rawCw, dataCw);
+      const ecc = dmRsEcc(padded, ecCw);
+      const fullCw = padded.concat(ecc);
+      const dSide = regs * regD;
+      const dataGrid = dmPlaceUtah(dSide, dSide, fullCw);
+      const matrix = Array.from({ length: symSize }, () => new Uint8Array(symSize));
+      const regFull = regD + 2;
+      for (let rr = 0; rr < regs; rr++) {
+        for (let rc = 0; rc < regs; rc++) {
+          const top = rr * regFull;
+          const left = rc * regFull;
+          for (let lr = 0; lr < regFull; lr++) {
+            for (let lc = 0; lc < regFull; lc++) {
+              if (lc === 0 || lr === regFull - 1) {
+                matrix[top + lr][left + lc] = 1;
+              } else if (lr === 0) {
+                matrix[top + lr][left + lc] = (lc % 2 === 0) ? 1 : 0;
+              } else if (lc === regFull - 1) {
+                matrix[top + lr][left + lc] = (lr % 2 === 1) ? 1 : 0;
+              } else {
+                matrix[top + lr][left + lc] = dataGrid[rr * regD + (lr - 1)][rc * regD + (lc - 1)];
+              }
+            }
+          }
+        }
+      }
+      return matrix;
+    }
+
+    function renderKizMatrixSvg(kizNorm) {
+      let matrix;
+      try {
+        matrix = buildDataMatrixMatrix(kizNorm, true);
+      } catch (e) {
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"><rect width="24" height="24" fill="#fee2e2"/></svg>';
+      }
+      const N = matrix.length;
+      let cells = '';
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (matrix[r][c]) cells += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#000"/>`;
+        }
+      }
+      const vb = N + 4;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="100%" height="100%" shape-rendering="crispEdges"><rect width="${vb}" height="${vb}" fill="#fff"/>${cells}</svg>`;
+    }
+
+    const EAC_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="18" height="14"><path d="M2 2h9v3H5v7h5v3H5v8h6v3H2V2zm13 0h8l5 24h-3.5l-1.1-5.5h-6.8L15.5 26H12l3-24zm2.2 15.5h5.6L19 5.5l-1.8 12zM34 5.5C32 4 29 5 29 8.5v11c0 3.5 3 4.5 5 3v3c-4 1.5-8-0.5-8-5.5v-12c0-5 4-7 8-5.5v3z" fill="#000"/></svg>';
+
+    function parseCsv(text) {
+      const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(l => l.trim().length > 0);
+      if (!lines.length) return [];
+      const first = lines[0];
+      const delim = (first.split(';').length >= first.split(',').length) ? ';' : ',';
+      const splitLine = (line) => {
+        const res = [];
+        let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQ = !inQ;
+          } else if (ch === delim && !inQ) {
+            res.push(cur.trim()); cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        res.push(cur.trim());
+        return res;
+      };
+
+      const headers = splitLine(lines[0]).map(h => h.toLowerCase());
+      const hasHeader = headers.some(h => ['name', 'article', 'barcode', 'kiz', 'товар', 'артикул', 'шк', 'киз'].includes(h));
+      const startIdx = hasHeader ? 1 : 0;
+      const col = (arr, names, fallbackIdx) => {
+        if (hasHeader) {
+          for (const n of names) {
+            const i = headers.indexOf(n);
+            if (i !== -1 && arr[i] !== undefined) return arr[i];
+          }
+        }
+        return arr[fallbackIdx] ?? '';
+      };
+
+      const out = [];
+      for (let i = startIdx; i < lines.length; i++) {
+        const arr = splitLine(lines[i]);
+        if (!arr.some(Boolean)) continue;
+        out.push({
+          marketplace: col(arr, ['marketplace', 'мп'], 0) || 'WB',
+          name: col(arr, ['name', 'title', 'товар'], 1) || `Товар #${i}`,
+          article: col(arr, ['article', 'sku', 'артикул'], 2) || '-',
+          size: col(arr, ['size', 'размер'], 3),
+          color: col(arr, ['color', 'цвет'], 4),
+          barcode_type: (col(arr, ['barcode_type', 'type', 'тип_шк'], 5) || 'code128').toLowerCase(),
+          barcode: col(arr, ['barcode', 'штрихкод', 'шк'], 6),
+          kiz: col(arr, ['kiz', 'киз', 'datamatrix'], 7),
+          seller: col(arr, ['seller', 'продавец'], 8) || 'ИП Селлер РФ',
+          composition: col(arr, ['composition', 'состав'], 9),
+          country: col(arr, ['country', 'страна'], 10)
+        });
+      }
+      return out;
+    }
+
+    function annotateBatch(rawRows, checkHistory, historySet) {
+      const seenBatch = new Set();
+      return rawRows.map((row, idx) => {
+        const bcType = (row.barcode_type || '').includes('ean') ? 'ean13' : 'code128';
+        const bcRes = bcType === 'ean13' ? renderEan13Svg(row.barcode || row.article) : renderCode128BSvg(row.barcode || row.article);
+        const kiz = parseGs1Kiz(row.kiz);
+        let isDupKiz = false;
+        let dupReason = '';
+        if (kiz.present) {
+          if (seenBatch.has(kiz.dedupKey)) {
+            isDupKiz = true;
+            dupReason = 'ДУБЛЬ В ПАРТИИ';
+          } else {
+            seenBatch.add(kiz.dedupKey);
+            if (checkHistory && historySet && historySet.has(kiz.dedupKey)) {
+              isDupKiz = true;
+              dupReason = 'НАПЕЧАТАН РАНЕЕ';
+            }
+          }
+        }
+        return {
+          idx: idx + 1,
+          rawInput: row,
+          bcType,
+          bcRes,
+          barcodeFinal: bcRes.code,
+          kiz,
+          isDupKiz,
+          dupReason
+        };
+      });
+    }
+
+    function updatePrintPageRule() {
+      const map = { '58x40': '58mm 40mm', '75x120': '75mm 120mm', '43x25': '43mm 25mm' };
+      document.getElementById('dynamic-page-style').textContent = `@page { size: ${map[currentSize] || '58mm 40mm'}; margin: 0; }`;
+    }
+
+    function paintKizInspector(item) {
+      const qrBox = document.getElementById('kiz-inspector-qr');
+      const infoBox = document.getElementById('kiz-inspector-info');
+      if (!item || !item.kiz.present) {
+        qrBox.innerHTML = '<div style="font-size:10px;color:#64748b;text-align:center;padding-top:22px;">Без КИЗ</div>';
+        infoBox.innerHTML = 'Для выбранной позиции код КИЗ не указан (режим обычного штрихкода WB/Ozon).';
+        return;
+      }
+      qrBox.innerHTML = renderKizMatrixSvg(item.kiz.norm);
+      const statusBadge = item.isDupKiz
+        ? `<span class="tag tag-bad">${esc(item.dupReason)} — печать запрещена!</span>`
+        : (item.kiz.valid ? '<span class="tag tag-ok">GS1 КИЗ валиден</span>' : '<span class="tag tag-warn">Нестандартный формат КИЗ</span>');
+      infoBox.innerHTML = `
+        <div>${statusBadge}</div>
+        <div style="margin-top:4px;"><strong>(01) GTIN:</strong> <span class="mono">${esc(item.kiz.gtin || '—')}</span> · <strong>(21) Serial:</strong> <span class="mono">${esc(item.kiz.serial || '—')}</span></div>
+        <div><strong>(91/92) Крипто:</strong> <span class="mono">${esc(item.kiz.crypto || '—')}</span></div>
+      `;
+    }
+
+    function paintLabelsSheet() {
+      const stage = document.getElementById('labels-sheet');
+      const blockDup = document.getElementById('chk-block-dup-print')?.checked ?? false;
+      const printable = blockDup ? batchRows.filter(r => !r.isDupKiz) : batchRows;
+
+      if (!printable.length) {
+        stage.innerHTML = '<div style="color:#94a3b8;font-size:13px;">Нет этикеток для отображения.</div>';
+        return;
+      }
+
+      stage.innerHTML = printable.map(item => {
+        const x = item.rawInput;
+        const meta = [`Арт: ${x.article}`];
+        if (x.size) meta.push(`Р-р: ${x.size}`);
+        if (x.color) meta.push(`Цвет: ${x.color}`);
+        const kizHtml = (currentMode === 'combo' && item.kiz.present)
+          ? `<div class="tl-kiz-box"><div class="tl-kiz-qr">${renderKizMatrixSvg(item.kiz.norm)}</div><div class="tl-kiz-cap">ЧЗ КИЗ<br>${esc(item.kiz.serial.slice(0, 12))}</div></div>`
+          : '';
+        const dupOverlay = item.isDupKiz ? '<div class="dup-stamp"><span>ДУБЛЬ КИЗ</span></div>' : '';
+        const bot = [x.seller, x.composition, x.country].filter(Boolean).join(' · ');
+        return `
+          <div class="thermal-label size-${currentSize}">
+            ${dupOverlay}
+            <div class="tl-top">
+              <div class="tl-title">${esc(x.name)}</div>
+              <div class="tl-eac">${EAC_SVG}</div>
+            </div>
+            <div class="tl-meta">${esc(meta.join(' | '))}</div>
+            <div class="tl-mid">
+              <div class="tl-bc">${item.bcRes.svg}</div>
+              ${kizHtml}
+            </div>
+            <div class="tl-bot">${esc(bot)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBatchResults(rows, totalLoaded, hiddenCount, sourceLabel) {
+      const kizCount = rows.filter(r => r.kiz.present).length;
+      const dupCount = rows.filter(r => r.isDupKiz).length;
+      document.getElementById('kpi-total').textContent = hiddenCount > 0 ? `${totalLoaded} (в Demo ${rows.length})` : String(totalLoaded);
+      document.getElementById('kpi-ready').textContent = String(rows.length - dupCount);
+      document.getElementById('kpi-kiz').textContent = String(kizCount);
+      document.getElementById('kpi-dups').textContent = String(dupCount);
+
+      const lockBanner = document.getElementById('demo-lock-banner');
+      if (lockBanner) {
+        if (hiddenCount > 0) {
+          lockBanner.style.display = 'flex';
+          document.getElementById('demo-hidden-count').textContent = String(hiddenCount);
+        } else {
+          lockBanner.style.display = 'none';
+        }
+      }
+
+      const tbody = document.getElementById('batch-tbody');
+      tbody.innerHTML = '';
+      rows.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        if (r.isDupKiz) tr.className = 'dup-row';
+        tr.style.cursor = 'pointer';
+        tr.addEventListener('click', () => {
+          selectedPreviewIdx = idx;
+          paintKizInspector(r);
+        });
+        const kizCell = r.kiz.present
+          ? `<div class="mono">GTIN: ${esc(r.kiz.gtin || '—')}<br>S/N: ${esc(r.kiz.serial || '—')}<br>${esc(r.kiz.crypto.slice(0, 26))}</div>`
+          : '<span style="color:#64748b;">Без КИЗ</span>';
+        const statusCell = r.isDupKiz
+          ? `<span class="tag tag-bad">${esc(r.dupReason)}</span>`
+          : (r.kiz.present
+              ? (r.kiz.valid ? '<span class="tag tag-ok">КИЗ ОК</span>' : '<span class="tag tag-warn">ПРОВЕРИТЬ GS1</span>')
+              : '<span class="tag tag-ok">ТОЛЬКО ШК</span>');
+        tr.innerHTML = `
+          <td>${r.idx}</td>
+          <td><strong>${esc(r.rawInput.marketplace)}</strong> · ${esc(r.rawInput.name)}<br><span class="mono" style="color:#94a3b8;">Арт: ${esc(r.rawInput.article)} | ${esc(r.rawInput.size)}</span></td>
+          <td><div class="mono">${esc(r.barcodeFinal)}</div><div style="font-size:11px;color:${r.bcRes.valid ? '#34d399' : '#fbbf24'};">${esc(r.bcRes.label)}</div></td>
+          <td>${kizCell}</td>
+          <td>${statusCell}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('batch-table-card').style.display = 'block';
+
+      const firstKizItem = rows.find(r => r.kiz.present) || rows[0];
+      paintKizInspector(firstKizItem);
+      updatePrintPageRule();
+      paintLabelsSheet();
+      if (sourceLabel) {
+        showToast(`${sourceLabel}: обработано ${rows.length} этикеток (найдено дублей КИЗ: ${dupCount}).`);
+      }
+    }
+
+    
+    const DEMO_MAX_LABELS = 10;
+    let currentSize = '58x40';
+    let currentMode = 'barcode';
+    let batchRows = [];
+    let selectedPreviewIdx = 0;
+
+    function enforceDemoSizeAndMode(requestedSize, requestedMode) {
+      if (requestedSize && requestedSize !== '58x40') {
+        jumpToPaywall(`Формат ${requestedSize} мм (Ozon / Мини-бирка) доступен в Pro-версии (#ORD-006, 890 ₽ навсегда).`);
+        return false;
+      }
+      if (requestedMode && requestedMode !== 'barcode') {
+        jumpToPaywall('Комбинированный макет «ШК + 2D-матрица КИЗ Честный ЗНАК» на одной этикетке доступен в Pro-версии (#ORD-006, 890 ₽).');
+        return false;
+      }
+      return true;
+    }
+
+    function applyBatch(rawRows, sourceLabel) {
+      const totalLoaded = rawRows.length;
+      const slicedRows = rawRows.slice(0, DEMO_MAX_LABELS);
+      const hiddenCount = Math.max(0, totalLoaded - slicedRows.length);
+
+      batchRows = annotateBatch(slicedRows, false);
+      renderBatchResults(batchRows, totalLoaded, hiddenCount, sourceLabel);
+    }
+
+    function jumpToPaywall(msg) {
+      const el = document.getElementById('paywall-unlock');
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.style.outline = '2px solid #22c55e';
+      el.style.outlineOffset = '4px';
+      if (msg) showToast(msg);
+      setTimeout(() => { el.style.outline = 'none'; }, 2400);
+    }
+
+
+    function buildSingleFromForm() {
+      const qty = Math.max(1, Math.min(500, parseInt(document.getElementById('s-qty').value || '1', 10)));
+      const item = {
+        marketplace: document.getElementById('s-mkt').value,
+        name: document.getElementById('s-name').value.trim() || 'Товар',
+        article: document.getElementById('s-art').value.trim() || 'SKU-01',
+        size: document.getElementById('s-size').value.trim(),
+        color: document.getElementById('s-color').value.trim(),
+        barcode_type: document.getElementById('s-bctype').value,
+        barcode: document.getElementById('s-bc').value.trim(),
+        kiz: document.getElementById('s-kiz').value.trim(),
+        seller: document.getElementById('s-seller').value.trim(),
+        composition: document.getElementById('s-comp').value.trim(),
+        country: ''
+      };
+      const rows = Array.from({ length: qty }, () => ({ ...item }));
+      applyBatch(rows, 'Конструктор');
+    }
+
+    document.getElementById('btn-apply-single').addEventListener('click', buildSingleFromForm);
+    document.getElementById('btn-load-sample').addEventListener('click', () => {
+      const parsed = parseCsv(SAMPLE_CSV);
+      applyBatch(parsed, 'Загружен пример партии');
+    });
+
+    document.getElementById('btn-print-labels').addEventListener('click', () => {
+      if (!batchRows.length) { showToast('Сначала соберите этикетку или загрузите CSV.'); return; }
+      updatePrintPageRule();
+      if (typeof saveBatchToRegistry === 'function') saveBatchToRegistry(batchRows);
+      window.print();
+    });
+
+    const dz = document.getElementById('csv-dropzone');
+    const fi = document.getElementById('csv-file-input');
+    function handleFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const buf = new Uint8Array(reader.result);
+        let text = new TextDecoder('utf-8').decode(buf);
+        if (text.includes('\uFFFD')) {
+          try { text = new TextDecoder('windows-1251').decode(buf); } catch (e) {}
+        }
+        const parsed = parseCsv(text);
+        if (!parsed.length) { showToast('Не удалось прочитать строки CSV/TXT.'); return; }
+        applyBatch(parsed, `Файл ${file.name}`);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+    dz.addEventListener('click', () => fi.click());
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault(); dz.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    fi.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+    });
+
+    
+    document.getElementById('size-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      enforceDemoSizeAndMode(btn.dataset.size, null);
+    });
+    document.getElementById('mode-chips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      enforceDemoSizeAndMode(null, btn.dataset.mode);
+    });
+    document.getElementById('btn-pro-batch').addEventListener('click', () => {
+      jumpToPaywall('Безлимит 5 000+ этикеток, 75×120 Ozon и комбо «ШК + КИЗ» открываются в Pro (#ORD-006, 890 ₽).');
+    });
+    document.getElementById('btn-banner-unlock').addEventListener('click', () => {
+      jumpToPaywall('Оплатите #ORD-006 (890 ₽) и отправьте код в Telegram @Alexey_492 — получите полный архив за 2 минуты.');
+    });
+
+
+    // Initial render of single label on load
+    buildSingleFromForm();
+  </script>
+</body>
+</html>

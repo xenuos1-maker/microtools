@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Компаратор спецрежимов 2026: ПСН (20 млн) vs УСН+НДС (5%/7%/22%) vs АУСН (8%/20%) | AgentSyndicate</title>
+  <meta name="description" content="Бесплатный локальный калькулятор налоговой реформы 2026: сравнение ПСН (порог 20 млн ₽), УСН + НДС 5%/7%/22% и АУСН 8%/20% (без НДС до 60 млн ₽). Ползунок обрыва 20 млн ₽, 100% в браузере без ИНН и звонков банков.">
+  <link rel="canonical" href="https://xenuos1-maker.github.io/microtools/demo-004/">
+  <meta property="og:title" content="Компаратор спецрежимов 2026: ПСН vs УСН+НДС vs АУСН — Живое Демо | AgentSyndicate">
+  <meta property="og:description" content="Проверьте обрыв налога на пороге 20 млн ₽ в 2026 году: сколько вы переплатите на УСН + НДС 5% и как экономит АУСН 8% без НДС и взносов. 100% локально в браузере.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xenuos1-maker.github.io/microtools/demo-004/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Компаратор спецрежимов 2026: ПСН (20 млн) vs УСН+НДС (5%/7%/22%) vs АУСН (8%/20%)",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser (100% Client-Side Offline)",
+    "url": "https://xenuos1-maker.github.io/microtools/demo-004/",
+    "offers": {
+      "@type": "Offer",
+      "price": "790",
+      "priceCurrency": "RUB"
+    },
+    "description": "Локальный калькулятор налогов ИП и ООО в 2026 году: порог НДС 20 млн руб. на УСН, лимит ПСН 20 млн руб., взносы ИП 57 390 руб. + 1%, и льготная АУСН без НДС и страховых взносов до 60 млн руб."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(99, 102, 241, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --indigo: #6366f1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+        radial-gradient(800px 480px at 95% 0%, rgba(16, 185, 129, 0.15), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 16px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #10b981);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 14px;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .badge-privacy { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-demo { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-pro { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.45); }
+    .hero { margin-bottom: 22px; }
+    .hero h1 {
+      margin: 0 0 10px; font-size: clamp(25px, 3.4vw, 39px); line-height: 1.14;
+      font-weight: 900; letter-spacing: -0.025em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin: 0; max-width: 880px; color: var(--muted); font-size: 15px; }
+    .privacy-strip {
+      margin-top: 14px; padding: 11px 15px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #a7f3d0; font-size: 13px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+      margin-bottom: 20px;
+    }
+    .calc-grid {
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.2fr);
+      gap: 22px; align-items: start;
+    }
+    @media (max-width: 980px) { .calc-grid { grid-template-columns: 1fr; } }
+    .section-title {
+      margin: 0 0 14px; font-size: 14px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #cbd5e1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: #e2e8f0;
+      padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: #fff; }
+    .rev-hero-box {
+      padding: 16px; border-radius: 14px; background: #0b1222;
+      border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 14px;
+    }
+    .rev-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+    .rev-val { font-size: 28px; font-weight: 900; color: #38bdf8; font-variant-numeric: tabular-nums; }
+    .rev-slider {
+      width: 100%; accent-color: #38bdf8; cursor: pointer; height: 8px;
+    }
+    .rev-marks {
+      display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 600;
+    }
+    .rev-marks .cliff-mark { color: #fbbf24; font-weight: 800; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .input-ctl {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.24); background: #0b1222;
+      color: #f8fafc; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; outline: none;
+    }
+    .input-ctl:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+    .cliff-alert {
+      padding: 14px 16px; border-radius: 14px; margin-bottom: 16px;
+      display: flex; align-items: flex-start; gap: 12px; font-size: 13.5px; line-height: 1.5;
+    }
+    .cliff-alert.below { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #d1fae5; }
+    .cliff-alert.crossed { background: rgba(244, 63, 94, 0.13); border: 1px solid rgba(244, 63, 94, 0.42); color: #ffe4e6; }
+    .winner-banner {
+      padding: 16px 18px; border-radius: 14px; margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .winner-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #6ee7b7; font-weight: 800; }
+    .winner-name { font-size: 20px; font-weight: 900; color: #ffffff; margin-top: 2px; }
+    .winner-save { text-align: right; }
+    .winner-save-num { font-size: 22px; font-weight: 900; color: #34d399; font-variant-numeric: tabular-nums; }
+    .winner-save-sub { font-size: 12px; color: #cbd5e1; }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .cards-grid { grid-template-columns: 1fr; } }
+    .regime-card {
+      padding: 16px; border-radius: 14px; background: #0b1222;
+      border: 1px solid var(--border); position: relative;
+    }
+    .regime-card.best { border-color: rgba(16, 185, 129, 0.65); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.28); }
+    .regime-card.disq { opacity: 0.72; border-color: rgba(244, 63, 94, 0.35); }
+    .rc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .rc-name { font-weight: 800; font-size: 15px; color: #fff; }
+    .rc-tag {
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .tag-win { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .tag-ok { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .tag-no { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+    .rc-total { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; color: #f8fafc; margin-bottom: 4px; }
+    .rc-eff { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .rc-lines { display: grid; gap: 5px; font-size: 12.5px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .rc-line { display: flex; justify-content: space-between; color: #cbd5e1; }
+    .rc-line strong { font-variant-numeric: tabular-nums; color: #f8fafc; }
+    .chart-box {
+      padding: 14px; border-radius: 14px; background: #0b1222; border: 1px solid var(--border);
+    }
+    .locked-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .locked-card {
+      padding: 15px; border-radius: 14px; background: rgba(15, 23, 42, 0.75);
+      border: 1px dashed rgba(148, 163, 184, 0.35); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .locked-title { font-weight: 800; font-size: 14px; color: #e2e8f0; }
+    .locked-desc { font-size: 12.5px; color: var(--muted); }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 15px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, #06b6d4); color: #022c22; }
+    .btn-unlock-sm { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1e1b4b; }
+    .btn-ghost { background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #0b1222; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: #111c33; color: #cbd5e1; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.win-row { background: rgba(16, 185, 129, 0.09); }
+    tr.disq-row { opacity: 0.62; }
+    tr.cliff-row { background: rgba(244, 63, 94, 0.12); }
+    .tabs {
+      display: inline-flex; flex-wrap: wrap; background: var(--surface-2); padding: 5px;
+      border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; gap: 4px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted); padding: 9px 14px;
+      border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      background: #0f172a; color: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6); display: none; max-width: 380px;
+    }
+    footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .panel, .regime-card, table, th, td {
+        background: #ffffff !important; color: #0f172a !important;
+        border-color: #cbd5e1 !important; box-shadow: none !important;
+      }
+      .winner-banner { background: #ecfdf5 !important; color: #064e3b !important; border-color: #10b981 !important; }
+      .winner-title, .winner-name, .winner-save-num, .winner-save-sub { color: #064e3b !important; }
+      .wrap { max-width: 100%; padding: 0; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">26</div>
+        <div>
+          <div>TaxShield 2026 &bull; Компаратор спецрежимов</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">ПСН (порог 20 млн ₽) &bull; УСН+НДС (5%/7%/22%) &bull; АУСН (8%/20% до 60 млн)</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="pill badge-privacy">&#128274; 100% локально &mdash; без ИНН и банков</span>
+        <span class="pill badge-demo">DEMO &bull; 2 базовых режима</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Налоговый обрыв <span>20 млн ₽ в 2026</span>: где бизнес теряет меньше</h1>
+      <p>
+        С 2026 года порог освобождения от НДС на УСН и лимит Патента (ПСН) упали до <strong>20 млн ₽</strong>, а фиксированные взносы ИП выросли до <strong>57 390 ₽</strong> (+1% до 321 818 ₽). Двигайте ползунок выручки и мгновенно сравните <strong>УСН 6% + НДС 5%/7%</strong> против <strong>АУСН 8% без НДС</strong>.
+      </p>
+      <div class="privacy-strip">
+        <span>&#128737; <strong>100% локально в браузере — без ИНН, телефона и звонков банков.</strong></span>
+        <span>Ваши реальные обороты и ФОТ не покидают вкладку (Zero-Backend, 0 байт на сервер).</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="calc-grid">
+        <div>
+          <div class="section-title">
+            <span>1. Параметры бизнеса 2026</span>
+            <span style="font-size:11px;color:var(--accent);">МРОТ 2026: 27 093 ₽</span>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-rev="18000000" data-staff="2" data-sal="55000" data-ent="ip">18 млн ₽ (до обрыва 20М)</button>
+            <button type="button" class="preset-btn" data-rev="21000000" data-staff="2" data-sal="60000" data-ent="ip">21 млн ₽ (обрыв 20М!)</button>
+            <button type="button" class="preset-btn" data-rev="36000000" data-staff="4" data-sal="70000" data-ent="ip">36 млн ₽ + 4 сотр.</button>
+            <button type="button" class="preset-btn" data-rev="58000000" data-staff="5" data-sal="75000" data-ent="ooo">58 млн ₽ (ООО, потолок АУСН)</button>
+          </div>
+
+          <div class="rev-hero-box">
+            <div class="rev-top">
+              <label for="f-rev" style="font-size:13px;font-weight:700;color:#cbd5e1;">Годовая выручка (₽/год)</label>
+              <div id="rev-display" class="rev-val">21 000 000 ₽</div>
+            </div>
+            <input id="f-rev" class="rev-slider" type="range" min="1000000" max="80000000" step="500000" value="21000000">
+            <div class="rev-marks">
+              <span>1 млн</span>
+              <span class="cliff-mark">&#9889; 20 млн (НДС / слёт ПСН)</span>
+              <span>40 млн</span>
+              <span class="cliff-mark">60 млн (лимит АУСН)</span>
+              <span>80 млн</span>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-rev-num">Точная выручка, ₽/год</label>
+              <input id="f-rev-num" class="input-ctl" type="number" min="100000" max="80000000" step="10000" value="21000000">
+            </div>
+            <div class="field">
+              <label for="f-entity">Форма бизнеса</label>
+              <select id="f-entity" class="input-ctl">
+                <option value="ip" selected>ИП (взносы 57 390 ₽ + 1%)</option>
+                <option value="ooo">ООО (без фикс. взносов ИП)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-staff">Сотрудников в штате, чел.</label>
+              <input id="f-staff" class="input-ctl" type="number" min="0" max="30" step="1" value="2">
+            </div>
+            <div class="field">
+              <label for="f-salary">Средняя зарплата (gross), ₽/мес</label>
+              <input id="f-salary" class="input-ctl" type="number" min="0" max="500000" step="5000" value="60000">
+            </div>
+            <div class="field full">
+              <label for="f-msp">Тариф страховых взносов за штат (УСН 2026)</label>
+              <select id="f-msp" class="input-ctl">
+                <option value="1" selected>Льгота МСП (30% до 1.5 МРОТ 40 640 ₽ + 15% сверх) + 0.2% травм.</option>
+                <option value="0">Общий тариф (30% со всего ФОТ + 0.2% травматизм)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <span>2. Сравнение 2 базовых режимов (Demo)</span>
+            <span id="demo-mode-note" style="font-size:11px;color:#fcd34d;">Открыты 2 из 7 режимов</span>
+          </div>
+
+          <div id="cliff-alert" class="cliff-alert crossed"></div>
+
+          <div id="winner-banner" class="winner-banner">
+            <div>
+              <div class="winner-title">Оптимальный из 2 базовых режимов</div>
+              <div id="win-name" class="winner-name">АУСН 8% (Доходы)</div>
+            </div>
+            <div class="winner-save">
+              <div id="win-save" class="winner-save-num">+0 ₽/год</div>
+              <div id="win-save-sub" class="winner-save-sub">экономия относительно альтернативы</div>
+            </div>
+          </div>
+
+          <div id="cards-container" class="cards-grid"></div>
+
+          <div class="chart-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:700;color:#cbd5e1;">
+              <span>Кривая налоговой нагрузки (1M &ndash; 80M ₽): скачок на пороге 20 млн ₽</span>
+              <span style="color:#94a3b8;">УСН 6%+НДС vs АУСН 8%</span>
+            </div>
+            <svg id="cliff-svg" viewBox="0 0 640 210" width="100%" height="210" role="img" aria-label="График обрыва 20 млн рублей 2026"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <span>3. Остальные 5 режимов, матрица перелома 20М и отчеты &mdash; в Pro (#ORD-004)</span>
+        <button type="button" class="btn btn-unlock-sm" onclick="jumpToPaywall('Разблокируйте все 7 режимов, таблицу точки перелома 20 млн и экспорт CSV/PDF за 790 ₽ (#ORD-004).')">Открыть все 7 режимов (790 ₽)</button>
+      </div>
+      <p style="margin:0;font-size:13.5px;color:var(--muted);">
+        В публичном Demo активен расчет только для <strong>УСН 6% + НДС 5%/7%</strong> и <strong>АУСН 8%</strong>. Если у вас маржа ниже 40%, есть поставщики с входным НДС 22% или выручка около 20 млн ₽ на Патенте &mdash; реальным победителем часто оказывается один из 5 закрытых режимов:
+      </p>
+
+      <div class="locked-grid">
+        <div class="locked-card">
+          <div>
+            <div class="locked-title">&#128274; ПСН (Патент до 20 млн ₽)</div>
+            <div class="locked-desc">Точный расчет с уменьшением на взносы ИП/штат и проверкой риска слёта с патента при превышении 20 млн ₽.</div>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="jumpToPaywall('Расчет ПСН + проверка риска слёта на пороге 20 млн ₽ доступны в Pro (#ORD-004).')">Доступно в Pro &rarr;</button>
+        </div>
+        <div class="locked-card">
+          <div>
+            <div class="locked-title">&#128274; УСН 15% (Д-Р) + НДС 5%/7%</div>
+            <div class="locked-desc">Учет всех затрат, ФОТ, взносов ИП и минимального налога 1% от выручки без НДС.</div>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="jumpToPaywall('УСН 15% Доходы-Расходы + НДС 5%/7% доступны в Pro (#ORD-004).')">Доступно в Pro &rarr;</button>
+        </div>
+        <div class="locked-card">
+          <div>
+            <div class="locked-title">&#128274; УСН 6% и 15% + НДС 22% (с вычетом)</div>
+            <div class="locked-desc">Выгоднее ставки 5%/7%, если доля расходов с входным НДС от поставщиков велика!</div>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="jumpToPaywall('Сравнение с НДС 22% и вычетом входного НДС доступно в Pro (#ORD-004).')">Доступно в Pro &rarr;</button>
+        </div>
+        <div class="locked-card">
+          <div>
+            <div class="locked-title">&#128274; АУСН 20% (Д-Р, мин. 3%)</div>
+            <div class="locked-desc">Для торговли/услуг с высокой долей расходов до 60 млн ₽: 0% НДС + 0% взносов за ИП и 5 сотр.</div>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="jumpToPaywall('Расчет АУСН 20% (Доходы-Расходы) и минимум 3% доступны в Pro (#ORD-004).')">Доступно в Pro &rarr;</button>
+        </div>
+        <div class="locked-card">
+          <div>
+            <div class="locked-title">&#128274; Таблица перелома 20М + 12 мес. + CSV/PDF</div>
+            <div class="locked-desc">Матрица выручки 10M&ndash;75M ₽, помесячный кэшфлоу, экспорт в Excel CSV, печать PDF директору и Python CLI.</div>
+          </div>
+          <button type="button" class="btn btn-unlock-sm" onclick="jumpToPaywall('Таблица перелома 20М, кэшфлоу 12 мес., CSV/PDF и Python CLI — в Pro за 790 ₽ (#ORD-004).')">Получить Pro за 790 ₽</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYWALL_WIDGET_START -->
+<section id="paywall-unlock" class="pw-card" aria-labelledby="pw-heading">
+  <style>
+    .pw-card {
+      position: relative;
+      margin: 28px 0;
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1120 0%, #111c33 55%, #172554 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .pw-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0) 70%);
+      pointer-events: none;
+    }
+    .pw-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(210px, 240px);
+      gap: 26px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .pw-grid { grid-template-columns: 1fr; }
+    }
+    .pw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    .pw-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pw-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .pw-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .pw-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .pw-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .pw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pw-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 55%, #06b6d4 100%);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pw-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .pw-price-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(2, 44, 34, 0.18);
+      font-weight: 900;
+    }
+    .pw-order-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pw-order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fde047;
+      letter-spacing: 0.04em;
+    }
+    .pw-copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pw-copy-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .pw-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .pw-delivery {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .pw-qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .pw-qr-frame {
+      width: 168px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .pw-qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .pw-qr-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+  <div class="pw-grid">
+    <div>
+      <div class="pw-badge">PRO UNLOCK &bull; РАЗОВАЯ ОПЛАТА &bull; НАВСЕГДА</div>
+      <h2 id="pw-heading" class="pw-title">Разблокировать все 7 режимов 2026 + Таблицу 20М + CSV/PDF</h2>
+      <p class="pw-sub">Откройте ПСН (до 20 млн), УСН 15% Д-Р, НДС 22% с вычетом входного НДС, АУСН 20%, матрицу точки перелома 10M–75M ₽, помесячный кэшфлоу, выгрузку в Excel CSV и печать отчета директору.</p>
+      <ul class="pw-list">
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Все 7 спецрежимов 2026: ПСН, УСН 6%/15% (НДС 5%/7%/22%), АУСН 8%/20%</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Калькулятор ФОТ и страховых взносов (МСП 30%/15% vs АУСН 0%)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Таблица перелома 20М/60М ₽ + Кэшфлоу 12 мес. + Excel CSV + Печать PDF</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Бонус: Python CLI-компаратор без зависимостей (навсегда офлайн)</span></li>
+      </ul>
+      <div class="pw-actions">
+        <a class="pw-cta" href="https://yoomoney.ru/fundraise/1LTNPE2606J.261202" target="_blank" rel="noopener noreferrer">
+          <span>Оплатить / Разблокировать полную версию</span>
+          <span class="pw-price-pill">790 ₽</span>
+        </a>
+        <div class="pw-order-box">
+          <span>Код заказа:</span>
+          <span id="pw-order-id" class="pw-order-code">#ORD-004</span>
+          <button type="button" class="pw-copy-btn" id="pw-copy-order-btn" onclick="(function(btn){var code='#ORD-004';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).catch(function(){});}else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}btn.textContent='Скопировано!';setTimeout(function(){btn.textContent='Копировать';},1800);})(this)">Копировать</button>
+        </div>
+      </div>
+      <div class="pw-delivery">&#9889; <strong>После оплаты напишите код <span style="color:#fde047;">#ORD-004</span> в <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Telegram @Alexey_492</a></strong> — пришлю полную версию без лимитов за 2 минуты.</div>
+    </div>
+    <div class="pw-qr-panel">
+      <div class="pw-qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" role="img" aria-label="QR-код для оплаты" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;border-radius:12px;"><rect width="41" height="41" fill="#ffffff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h9v1h-9zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM19 6h9v1h-9zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h3v1h-3zM24 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h5v1h-5zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h6v1h-6zM18 15h1v1h-1zM23 15h3v1h-3zM32 15h3v1h-3zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h4v1h-4zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM27 16h1v1h-1zM32 16h2v1h-2zM35 16h1v1h-1zM7 17h2v1h-2zM13 17h9v1h-9zM24 17h8v1h-8zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h5v1h-5zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h5v1h-5zM35 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h6v1h-6zM20 19h1v1h-1zM22 19h9v1h-9zM33 19h2v1h-2zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h4v1h-4zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h4v1h-4zM16 21h2v1h-2zM20 21h4v1h-4zM25 21h3v1h-3zM29 21h3v1h-3zM33 21h3v1h-3zM4 22h3v1h-3zM8 22h4v1h-4zM13 22h1v1h-1zM15 22h7v1h-7zM24 22h2v1h-2zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h3v1h-3zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM19 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h5v1h-5zM5 24h7v1h-7zM13 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h2v1h-2zM15 25h3v1h-3zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h3v1h-3zM31 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM13 26h3v1h-3zM19 26h2v1h-2zM24 26h2v1h-2zM28 26h1v1h-1zM30 26h3v1h-3zM34 26h2v1h-2zM4 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h3v1h-3zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM17 28h3v1h-3zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h6v1h-6zM34 28h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h3v1h-3zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM18 31h2v1h-2zM23 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h3v1h-3zM24 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM32 33h5v1h-5zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM21 34h3v1h-3zM26 34h2v1h-2zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h4v1h-4zM20 35h1v1h-1zM22 35h4v1h-4zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z" fill="#0f172a"/></svg>
+      </div>
+      <div class="pw-qr-caption">Оплата по QR-коду (ЮMoney)</div>
+      <div class="pw-qr-sub">Укажите <strong>#ORD-004</strong> в комментарии</div>
+    </div>
+  </div>
+</section>
+<!-- PAYWALL_WIDGET_END -->
+
+    <footer>
+      <div>TaxShield 2026 (#ORD-004) &bull; 100% локально в браузере (0 байт на сервер) &bull; Поддержка: <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer">@Alexey_492</a></div>
+      <div><a href="../index.html">&larr; Все микро-инструменты AgentSyndicate</a></div>
+    </footer>
+  </div>
+
+  <div id="demo-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const VAT_THRESHOLD_2026 = 20000000;
+    const VAT5_LIMIT_2026 = 272500000;
+    const VAT7_LIMIT_2026 = 490500000;
+    const AUSN_MAX_REV = 60000000;
+    const AUSN_MAX_STAFF = 5;
+    const IP_FIXED_2026 = 57390;
+    const IP_1PCT_CAP_2026 = 321818;
+    const AUSN_INJURY_2026 = 2959;
+    const MSP_15MROT_2026 = 40639.5;
+
+    function fmtRub(val) {
+      const sign = val < 0 ? '−' : '';
+      return sign + Math.round(Math.abs(val)).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function jumpToPaywall(msg) {
+      const pw = document.getElementById('paywall-unlock');
+      if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const toast = document.getElementById('demo-toast');
+      if (toast && msg) {
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 4200);
+      }
+    }
+
+    function calcStaffInsurance(staff, salaryMonth, useMsp) {
+      if (staff <= 0 || salaryMonth <= 0) return 0;
+      const basePart = useMsp
+        ? Math.min(salaryMonth, MSP_15MROT_2026) * 0.30 + Math.max(0, salaryMonth - MSP_15MROT_2026) * 0.15
+        : salaryMonth * 0.30;
+      const injury = salaryMonth * 0.002;
+      return Math.round(staff * 12 * (basePart + injury));
+    }
+
+    function calcIpInsurance(entity, baseFor1Pct) {
+      if (entity !== 'ip') return 0;
+      const varPart = Math.min(IP_1PCT_CAP_2026, Math.max(0, baseFor1Pct - 300000) * 0.01);
+      return Math.round(IP_FIXED_2026 + varPart);
+    }
+
+    function calcDemoTwoRegimes(rev, entity, staff, salary, useMsp) {
+      const staffIns = calcStaffInsurance(staff, salary, useMsp);
+
+      // 1. УСН 6% + НДС 5%/7%
+      let vatRate = 0;
+      let vatLabel = '0% (до 20 млн ₽)';
+      if (rev > VAT_THRESHOLD_2026 && rev <= VAT5_LIMIT_2026) {
+        vatRate = 0.05;
+        vatLabel = '5% (5/105)';
+      } else if (rev > VAT5_LIMIT_2026 && rev <= VAT7_LIMIT_2026) {
+        vatRate = 0.07;
+        vatLabel = '7% (7/107)';
+      }
+      const vatOut = vatRate === 0 ? 0 : rev * vatRate / (1 + vatRate);
+      const netRev = rev - vatOut;
+      const ipIns = calcIpInsurance(entity, netRev);
+      const rawUsn = netRev * 0.06;
+      const maxReduce = (entity === 'ip' && staff === 0) ? rawUsn : rawUsn * 0.50;
+      const usnTax = Math.max(0, rawUsn - Math.min(ipIns + staffIns, maxReduce));
+      const usnTotal = Math.round(vatOut + usnTax + ipIns + staffIns);
+
+      const usnObj = {
+        id: 'usn6_vat5',
+        name: 'УСН 6% (Доходы) + НДС 5%/7%',
+        eligible: rev <= VAT7_LIMIT_2026,
+        reason: rev <= VAT7_LIMIT_2026 ? ('НДС: ' + vatLabel) : 'Превышен лимит УСН 490.5 млн ₽',
+        vatPayable: Math.round(vatOut),
+        regimeTax: Math.round(usnTax),
+        ipIns: Math.round(ipIns),
+        staffIns: Math.round(staffIns),
+        totalTax: usnTotal,
+        effPct: rev > 0 ? (usnTotal / rev * 100) : 0
+      };
+
+      // 2. АУСН 8% (Доходы, 0% НДС, 0% взносов)
+      const ausnOk = (rev <= AUSN_MAX_REV) && (staff <= AUSN_MAX_STAFF);
+      let ausnReason = '0% НДС • 0% взносов';
+      if (rev > AUSN_MAX_REV) ausnReason = 'Недоступен: выручка > 60 млн ₽';
+      else if (staff > AUSN_MAX_STAFF) ausnReason = 'Недоступен: штат > 5 чел.';
+      const injuryFee = (staff > 0 || entity === 'ooo') ? AUSN_INJURY_2026 : 0;
+      const ausnTax = Math.round(rev * 0.08);
+      const ausnTotal = ausnTax + injuryFee;
+
+      const ausnObj = {
+        id: 'ausn8',
+        name: 'АУСН 8% (Доходы без НДС)',
+        eligible: ausnOk,
+        reason: ausnReason,
+        vatPayable: 0,
+        regimeTax: ausnTax,
+        ipIns: 0,
+        staffIns: injuryFee,
+        totalTax: ausnTotal,
+        effPct: rev > 0 ? (ausnTotal / rev * 100) : 0
+      };
+
+      return [usnObj, ausnObj];
+    }
+
+    function drawCliffChart(currentRev, entity, staff, salary, useMsp) {
+      const svg = document.getElementById('cliff-svg');
+      const W = 640, H = 210, padL = 54, padR = 16, padT = 18, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minR = 1000000, maxR = 80000000;
+
+      const revs = [];
+      for (let r = 1000000; r <= 20000000; r += 1000000) revs.push(r);
+      revs.push(20050000);
+      for (let r = 21000000; r <= 60000000; r += 2000000) revs.push(r);
+      revs.push(60050000);
+      for (let r = 62000000; r <= 80000000; r += 3000000) revs.push(r);
+
+      const ptsUsn = [];
+      const ptsAusn = [];
+      let maxTax = 1000000;
+      for (const r of revs) {
+        const [u, a] = calcDemoTwoRegimes(r, entity, staff, salary, useMsp);
+        ptsUsn.push([r, u.totalTax]);
+        if (a.eligible) ptsAusn.push([r, a.totalTax]);
+        if (u.totalTax > maxTax) maxTax = u.totalTax;
+        if (a.eligible && a.totalTax > maxTax) maxTax = a.totalTax;
+      }
+      maxTax = Math.ceil(maxTax / 1000000) * 1000000;
+
+      const xOf = (r) => padL + ((r - minR) / (maxR - minR)) * plotW;
+      const yOf = (t) => padT + plotH - (t / maxTax) * plotH;
+
+      const pathUsn = ptsUsn.map((p, i) => (i === 0 ? 'M' : 'L') + xOf(p[0]).toFixed(1) + ' ' + yOf(p[1]).toFixed(1)).join(' ');
+      const pathAusn = ptsAusn.map((p, i) => (i === 0 ? 'M' : 'L') + xOf(p[0]).toFixed(1) + ' ' + yOf(p[1]).toFixed(1)).join(' ');
+
+      const x20 = xOf(20000000).toFixed(1);
+      const x60 = xOf(60000000).toFixed(1);
+      const xCur = xOf(Math.max(minR, Math.min(maxR, currentRev))).toFixed(1);
+
+      let yTicks = '';
+      for (let k = 0; k <= 4; k++) {
+        const val = maxTax * (k / 4);
+        const y = yOf(val).toFixed(1);
+        yTicks += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3"/>`;
+        yTicks += `<text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" fill="#94a3b8" font-size="10">${(val / 1000000).toFixed(1)}M</text>`;
+      }
+
+      svg.innerHTML = `
+        ${yTicks}
+        <line x1="${x20}" y1="${padT}" x2="${x20}" y2="${padT + plotH}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="${Number(x20) + 4}" y="${padT + 11}" fill="#fbbf24" font-size="10" font-weight="700">Обрыв 20M (НДС)</text>
+        <line x1="${x60}" y1="${padT}" x2="${x60}" y2="${padT + plotH}" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="${Number(x60) - 4}" y="${padT + 11}" text-anchor="end" fill="#c084fc" font-size="10" font-weight="700">Лимит АУСН 60M</text>
+        <path d="${pathUsn}" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+        <path d="${pathAusn}" fill="none" stroke="#10b981" stroke-width="2.6"/>
+        <line x1="${xCur}" y1="${padT}" x2="${xCur}" y2="${padT + plotH}" stroke="#ffffff" stroke-width="1.4" opacity="0.7"/>
+        <text x="${padL}" y="${H - 6}" fill="#94a3b8" font-size="10">1M</text>
+        <text x="${x20}" y="${H - 6}" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">20M</text>
+        <text x="${x60}" y="${H - 6}" text-anchor="middle" fill="#c084fc" font-size="10" font-weight="700">60M</text>
+        <text x="${W - padR}" y="${H - 6}" text-anchor="end" fill="#94a3b8" font-size="10">80M ₽</text>
+        <rect x="${padL + 10}" y="${padT + plotH - 38}" width="166" height="32" rx="6" fill="rgba(15,23,42,0.88)" stroke="rgba(148,163,184,0.25)"/>
+        <line x1="${padL + 18}" y1="${padT + plotH - 27}" x2="${padL + 34}" y2="${padT + plotH - 27}" stroke="#38bdf8" stroke-width="2.6"/>
+        <text x="${padL + 40}" y="${padT + plotH - 23}" fill="#e2e8f0" font-size="10" font-weight="700">УСН 6% + НДС 5%</text>
+        <line x1="${padL + 18}" y1="${padT + plotH - 13}" x2="${padL + 34}" y2="${padT + plotH - 13}" stroke="#10b981" stroke-width="2.6"/>
+        <text x="${padL + 40}" y="${padT + plotH - 9}" fill="#e2e8f0" font-size="10" font-weight="700">АУСН 8% (0% НДС)</text>
+      `;
+    }
+
+    function updateDemo() {
+      const rev = Math.max(100000, Math.min(80000000, Number(document.getElementById('f-rev-num').value) || 21000000));
+      const entity = document.getElementById('f-entity').value;
+      const staff = Math.max(0, parseInt(document.getElementById('f-staff').value, 10) || 0);
+      const salary = Math.max(0, Number(document.getElementById('f-salary').value) || 0);
+      const useMsp = document.getElementById('f-msp').value === '1';
+
+      document.getElementById('rev-display').textContent = fmtRub(rev);
+
+      const [usn, ausn] = calcDemoTwoRegimes(rev, entity, staff, salary, useMsp);
+
+      const alertEl = document.getElementById('cliff-alert');
+      if (rev > VAT_THRESHOLD_2026) {
+        alertEl.className = 'cliff-alert crossed';
+        alertEl.innerHTML = `<span style="font-size:18px;">&#9888;</span><div><strong>Обрыв 20 млн ₽ пройден:</strong> на УСН автоматически включился НДС 5% (+<strong>${fmtRub(usn.vatPayable)}/год</strong>), а Патент (ПСН) утрачен. При штате до 5 чел. и выручке до 60 млн ₽ проверьте выгоду перехода на АУСН без НДС.</div>`;
+      } else {
+        alertEl.className = 'cliff-alert below';
+        alertEl.innerHTML = `<span style="font-size:18px;">&#9989;</span><div><strong>До порога 20 млн ₽:</strong> НДС на УСН = 0 ₽, ПСН еще действует. Запас до налогового обрыва: <strong>${fmtRub(VAT_THRESHOLD_2026 - rev)}</strong>. Передвиньте ползунок правее 20 млн ₽, чтобы увидеть скачок.</div>`;
+      }
+
+      const eligible = [usn, ausn].filter(r => r.eligible).sort((a, b) => a.totalTax - b.totalTax);
+      const best = eligible[0];
+      const other = eligible[1];
+
+      document.getElementById('win-name').textContent = best.name;
+      if (other) {
+        const diff = other.totalTax - best.totalTax;
+        document.getElementById('win-save').textContent = '+' + fmtRub(diff) + '/год';
+        document.getElementById('win-save-sub').textContent = 'экономия против ' + other.name;
+      } else {
+        document.getElementById('win-save').textContent = fmtRub(best.totalTax) + '/год';
+        document.getElementById('win-save-sub').textContent = 'АУСН недоступен по лимиту (>60 млн ₽ или >5 чел.)';
+      }
+
+      const cardsHtml = [usn, ausn].map(r => {
+        const isBest = r.id === best.id;
+        const tag = !r.eligible
+          ? '<span class="rc-tag tag-no">Недоступен</span>'
+          : (isBest ? '<span class="rc-tag tag-win">Победитель</span>' : '<span class="rc-tag tag-ok">Дороже</span>');
+        return `
+          <div class="regime-card ${isBest ? 'best' : ''} ${!r.eligible ? 'disq' : ''}">
+            <div class="rc-head">
+              <div class="rc-name">${esc(r.name)}</div>
+              ${tag}
+            </div>
+            <div class="rc-total">${r.eligible ? fmtRub(r.totalTax) : 'Запрещен'}</div>
+            <div class="rc-eff">${r.eligible ? ('Эффективная нагрузка: ' + r.effPct.toFixed(2) + '% от выручки &bull; ' + esc(r.reason)) : esc(r.reason)}</div>
+            <div class="rc-lines">
+              <div class="rc-line"><span>НДС 2026 к уплате:</span><strong>${fmtRub(r.vatPayable)}</strong></div>
+              <div class="rc-line"><span>Налог УСН / АУСН:</span><strong>${fmtRub(r.regimeTax)}</strong></div>
+              <div class="rc-line"><span>Взносы ИП (57 390 + 1%):</span><strong>${fmtRub(r.ipIns)}</strong></div>
+              <div class="rc-line"><span>Взносы за штат / травм.:</span><strong>${fmtRub(r.staffIns)}</strong></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cards-container').innerHTML = cardsHtml;
+
+      drawCliffChart(rev, entity, staff, salary, useMsp);
+    }
+
+    const sliderEl = document.getElementById('f-rev');
+    const numEl = document.getElementById('f-rev-num');
+    sliderEl.addEventListener('input', () => {
+      numEl.value = sliderEl.value;
+      updateDemo();
+    });
+    const syncDemoFromNum = () => {
+      const v = Math.max(1000000, Math.min(80000000, Number(numEl.value) || 1000000));
+      sliderEl.value = v;
+      updateDemo();
+    };
+    numEl.addEventListener('input', syncDemoFromNum);
+    numEl.addEventListener('change', syncDemoFromNum);
+    ['f-entity', 'f-staff', 'f-salary', 'f-msp'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDemo);
+      document.getElementById(id).addEventListener('change', updateDemo);
+    });
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sliderEl.value = btn.dataset.rev;
+        numEl.value = btn.dataset.rev;
+        document.getElementById('f-staff').value = btn.dataset.staff;
+        document.getElementById('f-salary').value = btn.dataset.sal;
+        document.getElementById('f-entity').value = btn.dataset.ent;
+        updateDemo();
+      });
+    });
+
+    updateDemo();
+  </script>
+</body>
+</html>

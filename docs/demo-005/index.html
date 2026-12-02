@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Офлайн-генератор Счета с QR (ГОСТ Р 56042-2014 ST00012), Акта и УПД 2026 — НДС 5%, 7%, 22%</title>
+  <link rel="canonical" href="https://xenuos1-maker.github.io/microtools/demo-005/">
+  <meta name="description" content="Бесплатный офлайн-генератор Счета на оплату с банковским QR-кодом ГОСТ Р 56042-2014 (ST00012), Акта и УПД 2026. Поддержка НДС 5%, 7%, 10%, 22%, сумма прописью РФ, проверка ИНН и БИК/р/с ЦБ РФ 100% локально в браузере.">
+  <meta property="og:title" content="Офлайн-генератор Счета с QR (ГОСТ Р 56042-2014 ST00012), Акта и УПД 2026 — НДС 5%, 7%, 22%">
+  <meta property="og:description" content="Сформируйте счет с платежным QR ГОСТ ST00012, НДС 5%/7%/22% и суммой прописью за 30 секунд без 1С и отправки реквизитов на сервер.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xenuos1-maker.github.io/microtools/demo-005/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Офлайн-генератор Счета с платежным QR (ГОСТ Р 56042-2014 ST00012) + Акта + УПД 2026",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side Offline)",
+    "url": "https://xenuos1-maker.github.io/microtools/demo-005/",
+    "offers": {
+      "@type": "Offer",
+      "price": "690",
+      "priceCurrency": "RUB"
+    },
+    "description": "Локальный браузерный генератор счетов с векторным QR ГОСТ Р 56042-2014 (ST00012), актов и УПД 2026 со ставками НДС 5%, 7%, 10%, 22%, суммой прописью и валидацией реквизитов ЦБ РФ."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 460px at 8% -8%, rgba(14, 165, 233, 0.22), transparent 60%),
+        radial-gradient(800px 450px at 92% 0%, rgba(16, 185, 129, 0.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 20px 18px 60px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15.5px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      display: grid; place-items: center; font-weight: 900; color: #022c22; font-size: 13px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge-privacy { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-demo { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-pro { background: rgba(99, 102, 241, 0.2); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.45); }
+    .privacy-shield {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 14px; margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 13.5px; color: #e0f2fe;
+    }
+    .hero h1 {
+      margin: 0 0 8px; font-size: clamp(23px, 3.2vw, 34px); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin: 0 0 18px; color: var(--muted); max-width: 920px; font-size: 14.5px; }
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .preset-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .btn { border: none; border-radius: 10px; padding: 10px 15px; font-size: 13px; font-weight: 700; cursor: pointer; transition: filter 0.15s ease; }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #22c55e, #10b981); color: #022c22; }
+    .btn-ghost { background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border); }
+    .btn-danger-outline { background: rgba(244, 63, 94, 0.14); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .btn-pro-lock { background: rgba(245, 158, 11, 0.15); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .btn-unlock-sm { background: #22c55e; color: #022c22; font-weight: 800; white-space: nowrap; }
+    .btn-link { background: none; border: none; color: #94a3b8; font-size: 11.5px; cursor: pointer; text-decoration: underline; padding: 0; }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(380px, 500px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+    }
+    .sec-title {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #38bdf8; margin: 16px 0 10px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .sec-title:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #0b1222; color: #f8fafc; font-size: 13px; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #38bdf8; }
+    .val-ok { color: #34d399; font-weight: 700; font-size: 11px; }
+    .val-bad { color: #fb7185; font-weight: 700; font-size: 11px; }
+    .val-warn { color: #fbbf24; font-weight: 700; font-size: 11px; }
+    .items-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 16px 0 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .items-head h3 { margin: 0; font-size: 13px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; }
+    .counter-pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: #7dd3fc; text-transform: none; letter-spacing: 0; }
+    .items-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .item-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 8px;
+    }
+    .item-top { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .item-num { font-size: 11.5px; font-weight: 800; color: #94a3b8; width: 20px; text-align: center; }
+    .item-del { background: rgba(244,63,94,0.16); color: #fda4af; border: 1px solid rgba(244,63,94,0.3); border-radius: 7px; padding: 5px 8px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .item-nums { display: grid; grid-template-columns: 76px 86px 1fr 94px; gap: 8px; align-items: end; }
+    @media (max-width: 520px) { .item-nums { grid-template-columns: 1fr 1fr; } }
+    .item-sum { font-size: 12.5px; font-weight: 800; color: #34d399; text-align: right; padding: 8px 4px; font-variant-numeric: tabular-nums; }
+    .pro-lock-card {
+      margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(99, 102, 241, 0.15));
+      border: 1px solid rgba(245, 158, 11, 0.4); font-size: 12.5px;
+    }
+    .pro-lock-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; color: #fde68a; }
+    .pro-lock-card p { margin: 0 0 10px; color: #cbd5e1; font-size: 12px; line-height: 1.45; }
+    .pro-tag { display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 800; background: rgba(245, 158, 11, 0.25); color: #fde047; margin-left: 4px; }
+    .subcard { margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+    .subcard-title { font-size: 12px; font-weight: 800; color: #6ee7b7; margin-bottom: 8px; }
+    .file-inp { font-size: 11.5px; color: #cbd5e1; width: 100%; }
+    .mini-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+    .mini-row input[type="range"] { flex: 1; }
+    .profile-row { display: flex; gap: 6px; align-items: center; }
+    .profile-row input, .profile-row select { flex: 1; min-width: 0; }
+
+    /* Right Preview Column */
+    .preview-col { display: flex; flex-direction: column; gap: 12px; }
+    .preview-toolbar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .doc-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .doc-tab {
+      border: 1px solid var(--border); background: var(--surface-2); color: #cbd5e1;
+      padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .doc-tab.active { background: rgba(14, 165, 233, 0.22); border-color: rgba(56, 189, 248, 0.6); color: #e0f2fe; }
+    .doc-tab-locked { opacity: 0.85; }
+    .gost-bar {
+      background: #0b1222; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .gost-code {
+      flex: 1; min-width: 240px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; color: #7dd3fc; word-break: break-all; line-height: 1.4;
+    }
+    .preview-stage {
+      background: #1e293b; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; overflow-x: auto; display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+
+    /* Crisp White Print-Ready A4 Sheet */
+    .a4-sheet {
+      position: relative;
+      width: 794px;
+      min-height: 1080px;
+      background: #ffffff;
+      color: #000000;
+      padding: 36px 42px;
+      box-shadow: 0 22px 50px rgba(2, 6, 23, 0.55);
+      font-family: "Times New Roman", Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.35;
+      border-radius: 3px;
+    }
+    
+    .a4-watermark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .a4-watermark span {
+      transform: rotate(-32deg);
+      font-family: Arial, sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: rgba(220, 38, 38, 0.13);
+      border: 4px solid rgba(220, 38, 38, 0.14);
+      padding: 10px 26px;
+      border-radius: 12px;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .inv-head-wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+    .bank-tbl { flex: 1; border-collapse: collapse; font-size: 11.5px; }
+    .bank-tbl td { border: 1px solid #000; padding: 4px 7px; vertical-align: top; }
+    .bank-sub { font-size: 9.5px; color: #334155; margin-top: 2px; }
+    .qr-card {
+      width: 146px; flex: 0 0 146px; border: 1px solid #000; padding: 5px;
+      text-align: center; background: #fff;
+    }
+    .qr-card svg { display: block; width: 134px; height: 134px; margin: 0 auto; }
+    .qr-lbl { font-family: Arial, sans-serif; font-size: 8.5px; font-weight: 700; margin-top: 3px; color: #0f172a; }
+    .doc-h1 {
+      font-size: 16px; font-weight: 700; border-bottom: 2px solid #000;
+      padding-bottom: 6px; margin: 8px 0 10px;
+    }
+    .meta-tbl { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 11.5px; }
+    .meta-tbl td { border: none; padding: 2.5px 4px; vertical-align: top; }
+    .meta-k { width: 96px; color: #334155; }
+    .doc-tbl { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 11.5px; }
+    .doc-tbl th, .doc-tbl td { border: 1px solid #000; padding: 5px 6px; vertical-align: top; }
+    .doc-tbl th { background: #f1f5f9; font-weight: 700; text-align: center; }
+    .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .c { text-align: center; }
+    .totals-box { margin-left: auto; width: 320px; font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .totals-box > div { display: flex; justify-content: space-between; padding: 2px 0; }
+    .totals-box .grand { font-size: 13px; border-top: 1px solid #000; padding-top: 4px; margin-top: 2px; }
+    .words-line { margin: 10px 0 14px; font-size: 12px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+    .inv-signs { position: relative; display: flex; justify-content: space-between; gap: 20px; margin-top: 26px; font-size: 12px; min-height: 70px; }
+    .inv-note { margin-top: 28px; font-size: 10px; color: #334155; border-top: 1px dashed #94a3b8; padding-top: 8px; }
+    .act-clause { margin: 10px 0 24px; font-size: 12px; }
+    .act-signs { display: flex; justify-content: space-between; gap: 30px; margin-top: 26px; font-size: 12px; }
+    .sign-col { flex: 1; }
+    .sign-line-wrap { position: relative; min-height: 84px; padding-top: 24px; }
+    .mp-note { font-size: 10px; color: #475569; margin-top: 4px; }
+    .fax-stamp { position: absolute; pointer-events: none; opacity: 0.9; z-index: 2; }
+    .fax-sig { position: absolute; pointer-events: none; z-index: 3; }
+    .fax-inv { left: 95px; top: -22px; }
+    .fax-act { left: 60px; top: -6px; }
+    .fax-upd { left: 75px; top: -8px; }
+    .upd-sheet { font-size: 10.5px; padding: 26px 28px; }
+    .upd-top { display: flex; gap: 12px; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 8px; }
+    .upd-status-box { width: 155px; flex: 0 0 155px; border-right: 1px solid #000; padding-right: 8px; font-weight: 700; }
+    .upd-badge { display: inline-block; border: 2px solid #000; padding: 1px 7px; font-size: 13px; margin-left: 4px; }
+    .upd-hint { font-weight: 400; font-size: 9px; margin-top: 6px; color: #334155; }
+    .upd-head-fields { flex: 1; font-size: 10px; line-height: 1.38; }
+    .upd-tbl { font-size: 9.5px; }
+    .upd-tbl th, .upd-tbl td { padding: 3px 4px; }
+    .upd-total-row { background: #f8fafc; }
+    .upd-signs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; font-size: 10px; }
+
+    .lock-banner {
+      margin-top: 20px; padding: 16px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 13.5px;
+    }
+    .lock-banner strong { color: #fde68a; display: block; margin-bottom: 3px; }
+    .lock-banner span { color: #cbd5e1; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      display: grid; place-items: center; z-index: 120; padding: 16px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-box {
+      width: 100%; max-width: 620px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+    .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
+    .modal-box p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; }
+    .chk-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #cbd5e1; margin: 0; }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; max-width: 380px; background: #0f172a;
+      border: 1px solid #22c55e; color: #f8fafc; padding: 12px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 20px 45px rgba(0,0,0,0.65);
+      opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.2s ease; z-index: 150;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    @page { size: A4 portrait; margin: 10mm 12mm; }
+    @media print {
+      body { background: #ffffff !important; margin: 0; }
+      .wrap { max-width: none; padding: 0; margin: 0; }
+      .topbar, .privacy-shield, .hero, .preset-bar, .editor-col, .preview-toolbar, .gost-bar, .lock-banner, #paywall-unlock, .toast, footer, .modal-backdrop {
+        display: none !important;
+      }
+      .workspace, .preview-col, .preview-stage {
+        display: block !important; padding: 0 !important; margin: 0 !important;
+        background: none !important; border: none !important; box-shadow: none !important;
+      }
+      .a4-sheet {
+        width: 100% !important; min-height: auto !important; margin: 0 !important;
+        padding: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+        page-break-after: always;
+      }
+      .a4-sheet:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">QR</div>
+        <div>AgentSyndicate &bull; Счет QR ГОСТ + Акт + УПД 2026</div>
+      </div>
+      <div class="badges">
+        <span class="pill badge-privacy">100% OFFLINE В БРАУЗЕРЕ</span>
+        <span class="pill badge-demo">DEMO: СЧЕТ ДО 3 ПОЗИЦИЙ</span>
+      </div>
+    </header>
+
+    <div class="privacy-shield" role="note">
+      <strong>Приватность бухгалтерии и факсимиле:</strong>
+      <span>Ваши реквизиты, цены контрактов, PNG-сканы печати и подписи обрабатываются строго локально в браузере (0 байт на сервер) — без регистрации и облачных хранилищ.</span>
+    </div>
+
+    <section class="hero">
+      <h1>Офлайн-генератор <span>Счета с QR ГОСТ Р 56042-2014</span>, Акта и УПД 2026</h1>
+      <p>Моментальная генерация банковского платежного QR-кода (<code>ST00012</code>) для оплаты в 1 клик из СберБизнес, Т-Бизнес и Альфа, расчет НДС 2026 (<strong>Без НДС, 5%, 7%, 10%, 22%</strong> сверху и в том числе), точная сумма прописью РФ и проверка ключей р/с, к/с по БИК ЦБ РФ.</p>
+    </section>
+
+    <div class="preset-bar">
+      <span class="preset-lbl">Быстрые примеры 2026:</span>
+      <button type="button" id="btn-preset-ooo22" class="btn btn-ghost btn-sm">ООО (НДС 22% в т.ч.)</button>
+      <button type="button" id="btn-preset-ip5" class="btn btn-ghost btn-sm">ИП на УСН (НДС 5% сверху)</button>
+      <button type="button" id="btn-preset-nonds" class="btn btn-ghost btn-sm">ИП / УСН (Без НДС)</button>
+    </div>
+
+    <main class="workspace">
+      <section class="panel editor-col" aria-label="Редактор реквизитов и позиций">
+        <div class="sec-title">Параметры документа и НДС 2026</div>
+        <div class="grid-2">
+          <div>
+            <label for="f-doc-num">Номер документа</label>
+            <input type="text" id="f-doc-num">
+          </div>
+          <div>
+            <label for="f-doc-date">Дата документа</label>
+            <input type="date" id="f-doc-date">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="f-vat-rate">Ставка НДС (РФ 2026)</label>
+            <select id="f-vat-rate">
+              <option value="22">НДС 22% (базовая 2026)</option>
+              <option value="10">НДС 10% (льготная)</option>
+              <option value="7">НДС 7% (УСН спецставка 2026)</option>
+              <option value="5">НДС 5% (УСН спецставка 2026)</option>
+              <option value="0">Без НДС</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-vat-mode">Режим НДС</label>
+            <select id="f-vat-mode">
+              <option value="inclusive">НДС в том числе (22/122, 5/105)</option>
+              <option value="exclusive">НДС сверху (+22%, +5%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div style="grid-column: span 2;">
+            <label for="f-basis">Основание (договор / заказ)</label>
+            <input type="text" id="f-basis">
+          </div>
+        </div>
+
+        <div class="sec-title">Поставщик (Получатель платежа) и Банк</div>
+        <div>
+          <label for="s-name">Наименование (ООО / ИП)</label>
+          <input type="text" id="s-name">
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="s-inn">ИНН <span id="v-s-inn"></span></label>
+            <input type="text" id="s-inn" maxlength="12">
+          </div>
+          <div>
+            <label for="s-kpp">КПП (пусто для ИП) <span id="v-s-kpp"></span></label>
+            <input type="text" id="s-kpp" maxlength="9">
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <label for="s-addr">Юридический адрес</label>
+          <input type="text" id="s-addr">
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="s-bik">БИК банка <span id="v-s-bik"></span></label>
+            <input type="text" id="s-bik" maxlength="9">
+          </div>
+          <div>
+            <label for="s-bank">Банк получателя</label>
+            <input type="text" id="s-bank">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="s-rs">Расчетный счет (20 цифр) <span id="v-s-rs"></span></label>
+            <input type="text" id="s-rs" maxlength="20">
+          </div>
+          <div>
+            <label for="s-ks">Корр. счет (20 цифр) <span id="v-s-ks"></span></label>
+            <input type="text" id="s-ks" maxlength="20">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="s-dir">Руководитель</label>
+            <input type="text" id="s-dir">
+          </div>
+          <div>
+            <label for="s-acc">Главный бухгалтер</label>
+            <input type="text" id="s-acc">
+          </div>
+        </div>
+
+        <div class="sec-title">Покупатель (Заказчик)</div>
+        <div>
+          <label for="b-name">Наименование покупателя</label>
+          <input type="text" id="b-name">
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="b-inn">ИНН покупателя <span id="v-b-inn"></span></label>
+            <input type="text" id="b-inn" maxlength="12">
+          </div>
+          <div>
+            <label for="b-kpp">КПП покупателя</label>
+            <input type="text" id="b-kpp" maxlength="9">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label for="b-addr">Адрес покупателя</label>
+            <input type="text" id="b-addr">
+          </div>
+          <div>
+            <label for="b-sig">Подписант (для Акта/УПД)</label>
+            <input type="text" id="b-sig">
+          </div>
+        </div>
+
+        
+          <div class="items-head">
+            <h3>Позиции документа <span id="items-counter" class="counter-pill">3 / 3 (Demo)</span></h3>
+            <div class="items-btns">
+              <button type="button" id="btn-add-item" class="btn btn-primary btn-sm">+ Добавить позицию</button>
+              <button type="button" class="btn btn-pro-lock btn-sm" data-locked="1">Вставить из Excel/CSV (PRO)</button>
+            </div>
+          </div>
+        <div id="items-list"></div>
+
+        
+          <div class="pro-lock-card">
+            <div class="pro-lock-head">
+              <strong>Факсимиле (PNG Печать и Подпись) + Профили компаний</strong>
+              <span class="pro-tag">PRO 690 ₽</span>
+            </div>
+            <p>В Demo-версии на бланке выводится водяной знак «ОБРАЗЕЦ DEMO», а наложение прозрачных PNG печати и подписи, сохранение профилей в localStorage, Акт, УПД 2026 и безлимитная вставка из Excel открываются после разблокировки Pro.</p>
+            <button type="button" class="btn btn-unlock-sm" data-locked="1">Разблокировать Pro за 690 ₽ →</button>
+          </div>
+      </section>
+
+      <section class="preview-col" aria-label="Предпросмотр листа A4 и печать">
+        <div class="preview-toolbar">
+          
+        <div class="doc-tabs" role="tablist" aria-label="Выбор документа">
+          <button type="button" class="doc-tab active" data-doc="invoice">Счет на оплату (QR)</button>
+          <button type="button" class="doc-tab doc-tab-locked" data-locked="1" title="Доступно в Pro-версии (690 ₽)">Акт <span class="pro-tag">PRO</span></button>
+          <button type="button" class="doc-tab doc-tab-locked" data-locked="1" title="Доступно в Pro-версии (690 ₽)">УПД 2026 <span class="pro-tag">PRO</span></button>
+          <button type="button" class="doc-tab doc-tab-locked" data-locked="1" title="Доступно в Pro-версии (690 ₽)">Пакет (3 листа) <span class="pro-tag">PRO</span></button>
+        </div>
+          <button type="button" id="btn-print" class="btn btn-emerald">Печать / Сохранить в PDF (A4)</button>
+        </div>
+
+        <div class="gost-bar">
+          <div class="gost-code" id="gost-string-out"></div>
+          <button type="button" id="btn-copy-gost" class="btn btn-ghost btn-sm">Копировать ST00012</button>
+        </div>
+
+        <div class="preview-stage" id="preview-stage"></div>
+      </section>
+    </main>
+
+    
+      <div class="lock-banner">
+        <div>
+          <strong>Demo-режим: Счет на оплату до 3 позиций + водяной знак «ОБРАЗЕЦ DEMO»</strong>
+          <span>В Pro-версии (690 ₽ навсегда): безлимит позиций, вставка таблиц из Excel, Акт + УПД 2026 (статус 1/2), чистое наложение PNG-печати и подписи без водяных знаков + Python CLI.</span>
+        </div>
+        <button type="button" class="btn btn-unlock-sm" data-locked="1">Открыть Pro — 690 ₽</button>
+      </div>
+      <!-- PAYWALL_WIDGET_START -->
+<section id="paywall-unlock" class="pw-card" aria-labelledby="pw-heading">
+  <style>
+    .pw-card {
+      position: relative;
+      margin: 28px 0;
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1120 0%, #111c33 55%, #172554 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .pw-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0) 70%);
+      pointer-events: none;
+    }
+    .pw-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(210px, 240px);
+      gap: 26px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .pw-grid { grid-template-columns: 1fr; }
+    }
+    .pw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    .pw-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .pw-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .pw-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .pw-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .pw-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 1px;
+    }
+    .pw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pw-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 55%, #06b6d4 100%);
+      color: #022c22;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pw-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .pw-price-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(2, 44, 34, 0.18);
+      font-weight: 900;
+    }
+    .pw-order-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .pw-order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fde047;
+      letter-spacing: 0.04em;
+    }
+    .pw-copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pw-copy-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .pw-hint {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    .pw-delivery {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .pw-qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .pw-qr-frame {
+      width: 168px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .pw-qr-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .pw-qr-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+  <div class="pw-grid">
+    <div>
+      <div class="pw-badge">PRO UNLOCK &bull; РАЗОВАЯ ОПЛАТА &bull; НАВСЕГДА</div>
+      <h2 id="pw-heading" class="pw-title">Открыть полный комплект: Счет + Акт + УПД 2026 навсегда</h2>
+      <p class="pw-sub">Снимите лимит 3 позиций и водяной знак DEMO. Получите безлимитную офлайн-версию со вставкой таблиц из Excel, Актом, УПД 2026, чистой PNG-печатью и подписью + Python CLI.</p>
+      <ul class="pw-list">
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Безлимит позиций в счете + быстрая вставка таблицы из Excel / CSV</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Полный комплект на печать A4/PDF: Счет (QR ГОСТ) + Акт + УПД 2026 (статус 1/2)</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Наложение прозрачных PNG печати и подписи локально без водяных знаков</span></li>
+          <li><span class="pw-check" aria-hidden="true">&#10003;</span><span>Сохранение профилей компаний в браузере + бонусный Python CLI (invoice_cli.py)</span></li>
+      </ul>
+      <div class="pw-actions">
+        <a class="pw-cta" href="https://yoomoney.ru/fundraise/1LTNPE2606J.261202" target="_blank" rel="noopener noreferrer">
+          <span>Оплатить / Разблокировать полную версию</span>
+          <span class="pw-price-pill">690 ₽</span>
+        </a>
+        <div class="pw-order-box">
+          <span>Код заказа:</span>
+          <span id="pw-order-id" class="pw-order-code">#ORD-005</span>
+          <button type="button" class="pw-copy-btn" id="pw-copy-order-btn" onclick="(function(btn){var code='#ORD-005';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).catch(function(){});}else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}btn.textContent='Скопировано!';setTimeout(function(){btn.textContent='Копировать';},1800);})(this)">Копировать</button>
+        </div>
+      </div>
+      <div class="pw-delivery">&#9889; <strong>После оплаты напишите код <span style="color:#fde047;">#ORD-005</span> в <a href="https://t.me/Alexey_492" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Telegram @Alexey_492</a></strong> — пришлю полную версию без лимитов за 2 минуты.</div>
+    </div>
+    <div class="pw-qr-panel">
+      <div class="pw-qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" role="img" aria-label="QR-код для оплаты" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;border-radius:12px;"><rect width="41" height="41" fill="#ffffff"/><path d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h9v1h-9zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM19 6h9v1h-9zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h3v1h-3zM24 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h5v1h-5zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h2v1h-2zM18 11h2v1h-2zM25 11h1v1h-1zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM30 12h5v1h-5zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h6v1h-6zM18 15h1v1h-1zM23 15h3v1h-3zM32 15h3v1h-3zM4 16h1v1h-1zM7 16h1v1h-1zM9 16h4v1h-4zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM27 16h1v1h-1zM32 16h2v1h-2zM35 16h1v1h-1zM7 17h2v1h-2zM13 17h9v1h-9zM24 17h8v1h-8zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h5v1h-5zM13 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h2v1h-2zM28 18h5v1h-5zM35 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h6v1h-6zM20 19h1v1h-1zM22 19h9v1h-9zM33 19h2v1h-2zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h2v1h-2zM15 20h1v1h-1zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h2v1h-2zM31 20h4v1h-4zM36 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM11 21h4v1h-4zM16 21h2v1h-2zM20 21h4v1h-4zM25 21h3v1h-3zM29 21h3v1h-3zM33 21h3v1h-3zM4 22h3v1h-3zM8 22h4v1h-4zM13 22h1v1h-1zM15 22h7v1h-7zM24 22h2v1h-2zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h3v1h-3zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h4v1h-4zM19 23h1v1h-1zM21 23h2v1h-2zM24 23h2v1h-2zM27 23h1v1h-1zM30 23h5v1h-5zM5 24h7v1h-7zM13 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h2v1h-2zM15 25h3v1h-3zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h3v1h-3zM31 25h1v1h-1zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM13 26h3v1h-3zM19 26h2v1h-2zM24 26h2v1h-2zM28 26h1v1h-1zM30 26h3v1h-3zM34 26h2v1h-2zM4 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM25 27h3v1h-3zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h3v1h-3zM17 28h3v1h-3zM21 28h1v1h-1zM24 28h1v1h-1zM27 28h6v1h-6zM34 28h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h3v1h-3zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h2v1h-2zM22 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM18 31h2v1h-2zM23 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h4v1h-4zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM15 32h2v1h-2zM18 32h2v1h-2zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h3v1h-3zM24 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM32 33h5v1h-5zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h1v1h-1zM21 34h3v1h-3zM26 34h2v1h-2zM30 34h2v1h-2zM33 34h2v1h-2zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h4v1h-4zM20 35h1v1h-1zM22 35h4v1h-4zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM4 36h7v1h-7zM12 36h2v1h-2zM16 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h2v1h-2zM33 36h1v1h-1zM35 36h1v1h-1z" fill="#0f172a"/></svg>
+      </div>
+      <div class="pw-qr-caption">Оплата по QR-коду (ЮMoney)</div>
+      <div class="pw-qr-sub">Укажите <strong>#ORD-005</strong> в комментарии</div>
+    </div>
+  </div>
+</section>
+<!-- PAYWALL_WIDGET_END -->
+
+    <footer>
+      <span>AgentSyndicate MicroTools &bull; Локальный генератор Счетов (ГОСТ ST00012), Актов и УПД 2026</span>
+      <span>0 ₽ бэкенд &bull; Векторный QR ISO/IEC 18004 внутри страницы</span>
+    </footer>
+  </div>
+
+  
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const IS_DEMO = true;
+    const DEMO_MAX_ITEMS = 3;
+
+    // =========================================================================
+    // 1. Pure-JS ISO/IEC 18004 QR SVG Encoder (Versions 1-20, ECC Level M)
+    // =========================================================================
+    const QR_M_SPECS = {
+      1:[26,10,1,16,0,0], 2:[44,16,1,28,0,0], 3:[70,26,1,44,0,0], 4:[100,18,2,32,0,0],
+      5:[134,24,2,43,0,0], 6:[172,16,4,27,0,0], 7:[196,18,4,31,0,0], 8:[242,22,2,38,2,39],
+      9:[292,22,3,36,2,37], 10:[346,26,4,43,1,44], 11:[404,30,1,50,4,51], 12:[466,22,6,36,2,37],
+      13:[532,22,8,37,1,38], 14:[581,24,4,40,5,41], 15:[655,24,5,41,5,42], 16:[733,28,7,45,3,46],
+      17:[815,28,10,46,1,47], 18:[901,26,9,43,4,44], 19:[991,26,3,44,11,45], 20:[1085,26,3,41,13,42]
+    };
+    const QR_ALIGN = {
+      1:[], 2:[6,18], 3:[6,22], 4:[6,26], 5:[6,30], 6:[6,34], 7:[6,22,38], 8:[6,24,42],
+      9:[6,26,46], 10:[6,28,50], 11:[6,30,54], 12:[6,32,58], 13:[6,34,62], 14:[6,26,46,66],
+      15:[6,26,48,70], 16:[6,26,50,74], 17:[6,30,54,78], 18:[6,30,56,82], 19:[6,30,58,86], 20:[6,34,62,90]
+    };
+
+    const GF_EXP = new Uint8Array(512);
+    const GF_LOG = new Uint8Array(256);
+    (function initGF() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11D;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+    })();
+
+    function gfMul(a, b) {
+      return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+    }
+
+    function rsRemainder(data, ecLen) {
+      let poly = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const nxt = new Array(poly.length + 1).fill(0);
+        const f1 = GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          nxt[j] ^= poly[j];
+          nxt[j + 1] ^= gfMul(poly[j], f1);
+        }
+        poly = nxt;
+      }
+      const res = data.concat(new Array(ecLen).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) {
+          for (let j = 1; j < poly.length; j++) res[i + j] ^= gfMul(poly[j], coef);
+        }
+      }
+      return res.slice(data.length);
+    }
+
+    function qrFormatBits(mask) {
+      const data = mask; // ECC M = 00
+      let rem = data << 10;
+      for (let b = 14; b >= 10; b--) {
+        if ((rem >> b) & 1) rem ^= 0x537 << (b - 10);
+      }
+      return ((data << 10) | rem) ^ 0x5412;
+    }
+
+    function qrVersionBits(v) {
+      let rem = v << 12;
+      for (let b = 17; b >= 12; b--) {
+        if ((rem >> b) & 1) rem ^= 0x1F25 << (b - 12);
+      }
+      return (v << 12) | rem;
+    }
+
+    function generateQrSvg(text) {
+      let bytes = Array.from(new TextEncoder().encode(text));
+      let version = 0;
+      for (let v = 1; v <= 20; v++) {
+        const [, , g1b, g1d, g2b, g2d] = QR_M_SPECS[v];
+        const totalData = g1b * g1d + g2b * g2d;
+        const cBits = v <= 9 ? 8 : 16;
+        const cap = Math.floor((totalData * 8 - 4 - cBits) / 8);
+        if (bytes.length <= cap) { version = v; break; }
+      }
+      if (!version) {
+        version = 20;
+        bytes = bytes.slice(0, 663);
+      }
+
+      const [, ecLen, g1b, g1d, g2b, g2d] = QR_M_SPECS[version];
+      const totalDataCw = g1b * g1d + g2b * g2d;
+      const totalDataBits = totalDataCw * 8;
+      const cBits = version <= 9 ? 8 : 16;
+      const bits = [];
+      const pushBits = (val, w) => {
+        for (let s = w - 1; s >= 0; s--) bits.push((val >> s) & 1);
+      };
+      pushBits(4, 4);
+      pushBits(bytes.length, cBits);
+      for (const b of bytes) pushBits(b, 8);
+      pushBits(0, Math.min(4, totalDataBits - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byte = 0;
+        for (let k = 0; k < 8; k++) byte = (byte << 1) | bits[i + k];
+        dataCw.push(byte);
+      }
+      const pads = [0xEC, 0x11];
+      let pi = 0;
+      while (dataCw.length < totalDataCw) dataCw.push(pads[pi++ % 2]);
+
+      const dBlocks = [];
+      const eBlocks = [];
+      let off = 0;
+      for (let i = 0; i < g1b; i++) {
+        const blk = dataCw.slice(off, off + g1d);
+        off += g1d;
+        dBlocks.push(blk);
+        eBlocks.push(rsRemainder(blk, ecLen));
+      }
+      for (let i = 0; i < g2b; i++) {
+        const blk = dataCw.slice(off, off + g2d);
+        off += g2d;
+        dBlocks.push(blk);
+        eBlocks.push(rsRemainder(blk, ecLen));
+      }
+
+      const interleaved = [];
+      const maxD = Math.max(...dBlocks.map(b => b.length));
+      for (let i = 0; i < maxD; i++) for (const b of dBlocks) if (i < b.length) interleaved.push(b[i]);
+      for (let i = 0; i < ecLen; i++) for (const e of eBlocks) interleaved.push(e[i]);
+
+      const size = 17 + 4 * version;
+      const grid = Array.from({ length: size }, () => new Uint8Array(size));
+      const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+      const setF = (r, c, v) => {
+        if (r >= 0 && r < size && c >= 0 && c < size) { grid[r][c] = v; isFunc[r][c] = 1; }
+      };
+      const drawFinder = (tr, tc) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            if (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) {
+              const on = dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+              setF(tr + dr, tc + dc, on ? 1 : 0);
+            } else setF(tr + dr, tc + dc, 0);
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      for (const rc of QR_ALIGN[version]) {
+        for (const cc of QR_ALIGN[version]) {
+          if ((rc <= 8 && cc <= 8) || (rc <= 8 && cc >= size - 9) || (rc >= size - 9 && cc <= 8)) continue;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              setF(rc + dr, cc + dc, (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0)) ? 1 : 0);
+            }
+          }
+        }
+      }
+
+      for (let i = 8; i < size - 8; i++) {
+        if (!isFunc[6][i]) setF(6, i, i % 2 === 0 ? 1 : 0);
+        if (!isFunc[i][6]) setF(i, 6, i % 2 === 0 ? 1 : 0);
+      }
+      setF(4 * version + 9, 8, 1);
+      for (let i = 0; i < 9; i++) if (i !== 6) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+      for (let i = size - 8; i < size; i++) isFunc[8][i] = 1;
+      for (let i = size - 7; i < size; i++) isFunc[i][8] = 1;
+
+      if (version >= 7) {
+        const vb = qrVersionBits(version);
+        for (let i = 0; i < 18; i++) {
+          const bit = (vb >> i) & 1;
+          const a = size - 11 + (i % 3);
+          const b = Math.floor(i / 3);
+          setF(a, b, bit);
+          setF(b, a, bit);
+        }
+      }
+
+      const stream = [];
+      for (const cw of interleaved) for (let s = 7; s >= 0; s--) stream.push((cw >> s) & 1);
+      let bi = 0, up = true, col = size - 1;
+      while (col > 0) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const r = up ? (size - 1 - step) : step;
+          for (const dc of [0, -1]) {
+            const c = col + dc;
+            if (!isFunc[r][c]) grid[r][c] = bi < stream.length ? stream[bi++] : 0;
+          }
+        }
+        col -= 2;
+        up = !up;
+      }
+
+      let best = null, bestSc = 1e9;
+      for (let mask = 0; mask < 8; mask++) {
+        const cand = grid.map(r => Uint8Array.from(r));
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (isFunc[r][c]) continue;
+            let cond = false;
+            if (mask === 0) cond = (r + c) % 2 === 0;
+            else if (mask === 1) cond = r % 2 === 0;
+            else if (mask === 2) cond = c % 3 === 0;
+            else if (mask === 3) cond = (r + c) % 3 === 0;
+            else if (mask === 4) cond = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            else if (mask === 5) cond = ((r * c) % 2) + ((r * c) % 3) === 0;
+            else if (mask === 6) cond = (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+            else cond = (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+            if (cond) cand[r][c] ^= 1;
+          }
+        }
+        const fmt = qrFormatBits(mask);
+        const fb = Array.from({ length: 15 }, (_, i) => (fmt >> i) & 1);
+        const tl = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+        tl.forEach(([rr, cc], idx) => { cand[rr][cc] = fb[14 - idx]; });
+        for (let i = 0; i < 7; i++) cand[size - 1 - i][8] = fb[14 - i];
+        for (let i = 0; i < 8; i++) cand[8][size - 8 + i] = fb[7 - i];
+
+        let sc = 0, dark = 0;
+        for (let r = 0; r < size; r++) {
+          let rc = cand[r][0], rl = 1;
+          dark += rc;
+          for (let c = 1; c < size; c++) {
+            dark += cand[r][c];
+            if (cand[r][c] === rc) rl++;
+            else { if (rl >= 5) sc += 3 + (rl - 5); rc = cand[r][c]; rl = 1; }
+          }
+          if (rl >= 5) sc += 3 + (rl - 5);
+        }
+        for (let c = 0; c < size; c++) {
+          let rc = cand[0][c], rl = 1;
+          for (let r = 1; r < size; r++) {
+            if (cand[r][c] === rc) rl++;
+            else { if (rl >= 5) sc += 3 + (rl - 5); rc = cand[r][c]; rl = 1; }
+          }
+          if (rl >= 5) sc += 3 + (rl - 5);
+        }
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = cand[r][c];
+            if (v === cand[r][c+1] && v === cand[r+1][c] && v === cand[r+1][c+1]) sc += 3;
+          }
+        }
+        sc += Math.floor(Math.abs((dark * 100) / (size * size) - 50) / 5) * 10;
+        if (sc < bestSc) { bestSc = sc; best = cand; }
+      }
+
+      const qz = 2;
+      const vb = size + qz * 2;
+      const parts = [];
+      for (let r = 0; r < size; r++) {
+        const y = r + qz;
+        let c = 0;
+        while (c < size) {
+          if (best[r][c]) {
+            const st = c;
+            while (c < size && best[r][c]) c++;
+            parts.push(`M${st + qz} ${y}h${c - st}v1h-${c - st}z`);
+          } else c++;
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges" role="img" aria-label="QR ГОСТ Р 56042-2014"><rect width="${vb}" height="${vb}" fill="#ffffff"/><path d="${parts.join('')}" fill="#000000"/></svg>`;
+    }
+
+    // =========================================================================
+    // 2. Russian Banking Validators, VAT 2026 & Amount in Words
+    // =========================================================================
+    function validateInn(raw) {
+      const d = String(raw || '').replace(/\D/g, '');
+      if (!d) return { ok: false, cls: 'val-warn', msg: 'Не указан' };
+      if (d.length === 10) {
+        const w = [2, 4, 10, 3, 5, 9, 4, 6, 8];
+        const c = (w.reduce((a, wt, i) => a + wt * Number(d[i]), 0) % 11) % 10;
+        return c === Number(d[9])
+          ? { ok: true, cls: 'val-ok', msg: '✓ ИНН ЮЛ OK' }
+          : { ok: false, cls: 'val-bad', msg: '✕ Ошибка КС ИНН' };
+      }
+      if (d.length === 12) {
+        const w1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+        const w2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+        const c11 = (w1.reduce((a, wt, i) => a + wt * Number(d[i]), 0) % 11) % 10;
+        const c12 = (w2.reduce((a, wt, i) => a + wt * Number(d[i]), 0) % 11) % 10;
+        return (c11 === Number(d[10]) && c12 === Number(d[11]))
+          ? { ok: true, cls: 'val-ok', msg: '✓ ИНН ИП OK' }
+          : { ok: false, cls: 'val-bad', msg: '✕ Ошибка КС ИНН' };
+      }
+      return { ok: false, cls: 'val-bad', msg: `✕ ${d.length} цифр (нужно 10/12)` };
+    }
+
+    function validateKpp(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return { ok: true, cls: 'val-ok', msg: 'Без КПП (ИП)' };
+      return /^\d{4}[\dA-Z]{2}\d{3}$/.test(s)
+        ? { ok: true, cls: 'val-ok', msg: '✓ КПП OK' }
+        : { ok: false, cls: 'val-bad', msg: '✕ 9 знаков' };
+    }
+
+    function validateBik(raw) {
+      const d = String(raw || '').replace(/\D/g, '');
+      if (d.length !== 9) return { ok: false, cls: 'val-bad', msg: '✕ Нужно 9 цифр' };
+      if (!d.startsWith('04')) return { ok: false, cls: 'val-warn', msg: '! Не 04...' };
+      return { ok: true, cls: 'val-ok', msg: '✓ БИК РФ OK' };
+    }
+
+    function validateCbrAcc(bikRaw, accRaw, isKs) {
+      const bik = String(bikRaw || '').replace(/\D/g, '');
+      const acc = String(accRaw || '').replace(/\D/g, '');
+      if (bik.length !== 9) return { ok: false, cls: 'val-warn', msg: 'Введите БИК' };
+      if (acc.length !== 20) return { ok: false, cls: 'val-bad', msg: `✕ ${acc.length}/20 цифр` };
+      const prefix = isKs ? ('0' + bik.slice(4, 6)) : bik.slice(6, 9);
+      const s = prefix + acc;
+      const weights = [7, 1, 3];
+      let sum = 0;
+      for (let i = 0; i < 23; i++) sum += Number(s[i]) * weights[i % 3];
+      return (sum % 10 === 0)
+        ? { ok: true, cls: 'val-ok', msg: isKs ? '✓ Ключ к/с ЦБ OK' : '✓ Ключ р/с ЦБ OK' }
+        : { ok: false, cls: 'val-bad', msg: isKs ? '✕ Ключ к/с ЦБ' : '✕ Ключ р/с ЦБ' };
+    }
+
+    function morph(n, forms) {
+      const n100 = Math.abs(n) % 100;
+      const n10 = n100 % 10;
+      if (n100 >= 11 && n100 <= 19) return forms[2];
+      if (n10 === 1) return forms[0];
+      if (n10 >= 2 && n10 <= 4) return forms[1];
+      return forms[2];
+    }
+
+    function amountInWords(totalKopecks) {
+      const safeKop = Math.max(0, Math.round(totalKopecks));
+      const rub = Math.floor(safeKop / 100);
+      const kop = safeKop % 100;
+      let rubWords = 'Ноль рублей';
+      if (rub > 0) {
+        const hundreds = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
+        const tens = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+        const teens = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+        const onesM = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+        const onesF = ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+        const scales = [
+          { fem: false, forms: ['', '', ''] },
+          { fem: true, forms: ['тысяча', 'тысячи', 'тысяч'] },
+          { fem: false, forms: ['миллион', 'миллиона', 'миллионов'] },
+          { fem: false, forms: ['миллиард', 'миллиарда', 'миллиардов'] },
+          { fem: false, forms: ['триллион', 'триллиона', 'триллионов'] }
+        ];
+        const parts = [];
+        let n = rub;
+        let scIdx = 0;
+        while (n > 0) {
+          const triad = n % 1000;
+          n = Math.floor(n / 1000);
+          if (triad > 0) {
+            const sc = scales[scIdx] || scales[scales.length - 1];
+            const h = Math.floor(triad / 100);
+            const t = Math.floor((triad % 100) / 10);
+            const u = triad % 10;
+            const tw = [];
+            if (h) tw.push(hundreds[h]);
+            if (t === 1) tw.push(teens[u]);
+            else {
+              if (t > 1) tw.push(tens[t]);
+              if (u) tw.push((sc.fem ? onesF : onesM)[u]);
+            }
+            if (scIdx > 0) tw.push(morph(triad, sc.forms));
+            parts.unshift(...tw);
+          }
+          scIdx++;
+        }
+        const joined = parts.join(' ');
+        rubWords = joined.charAt(0).toUpperCase() + joined.slice(1) + ' ' + morph(rub, ['рубль', 'рубля', 'рублей']);
+      }
+      const kopStr = String(kop).padStart(2, '0');
+      return `${rubWords} ${kopStr} ${morph(kop, ['копейка', 'копейки', 'копеек'])}`;
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtMoney(kopecks) {
+      const safe = Math.round(kopecks);
+      const rub = Math.floor(safe / 100);
+      const kop = Math.abs(safe % 100);
+      return rub.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + String(kop).padStart(2, '0');
+    }
+
+    function fmtQty(q) {
+      return Number(q).toLocaleString('ru-RU', { maximumFractionDigits: 4 });
+    }
+
+    function formatRuDate(iso) {
+      const m = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+      const p = String(iso || '').split('-');
+      if (p.length !== 3) return iso;
+      const mm = Number(p[1]) - 1;
+      return `${p[2]} ${m[mm] || p[1]} ${p[0]} г.`;
+    }
+
+    // =========================================================================
+    // 3. State, Presets & VAT 2026 Calculation
+    // =========================================================================
+    const PRESETS = {
+      ooo22: {
+        docNumber: '2026-042',
+        docDate: '2026-12-02',
+        basis: 'Договор оказания услуг № 14/26-ИТ от 15.11.2026',
+        vatRate: 22,
+        vatMode: 'inclusive',
+        updStatus: 1,
+        supplier: {
+          name: 'ООО "Альфа Технолоджис"',
+          inn: '7707412347',
+          kpp: '770701001',
+          address: '125009, г. Москва, ул. Тверская, д. 18, оф. 412',
+          bankName: 'ПАО СБЕРБАНК',
+          bik: '044525225',
+          correspAcc: '30101810400000000225',
+          personalAcc: '40702810538000123456',
+          director: 'Иванов С.П.',
+          accountant: 'Смирнова Е.В.'
+        },
+        buyer: {
+          name: 'ООО "Вектор Ритейл"',
+          inn: '7725398127',
+          kpp: '772501001',
+          address: '115280, г. Москва, ул. Ленинская Слобода, д. 26',
+          signatory: 'Козлов Д.А.'
+        },
+        items: [
+          { name: 'Разработка и интеграция модуля обмена с 1С:Предприятие 8.3', unit: 'усл.', okei: '796', qty: 1, price: 85000 },
+          { name: 'Настройка автовыгрузки УПД 2026 (НДС 22%) и банковских QR', unit: 'усл.', okei: '796', qty: 1, price: 34500 },
+          { name: 'Техническое сопровождение (ноябрь–декабрь 2026)', unit: 'мес.', okei: '362', qty: 2, price: 12750 }
+        ]
+      },
+      ip5: {
+        docNumber: '118',
+        docDate: '2026-12-02',
+        basis: 'Счет-оферта на поставку и пусконаладку оборудования',
+        vatRate: 5,
+        vatMode: 'exclusive',
+        updStatus: 1,
+        supplier: {
+          name: 'ИП Волков Алексей Сергеевич',
+          inn: '771543219898',
+          kpp: '',
+          address: '127254, г. Москва, Огородный проезд, д. 16',
+          bankName: 'АО «ТБанк»',
+          bik: '044525974',
+          correspAcc: '30101810145250000974',
+          personalAcc: '40802810800000456789',
+          director: 'Волков А.С.',
+          accountant: 'Не предусмотрен'
+        },
+        buyer: {
+          name: 'ООО "Вектор Ритейл"',
+          inn: '7725398127',
+          kpp: '772501001',
+          address: '115280, г. Москва, ул. Ленинская Слобода, д. 26',
+          signatory: 'Козлов Д.А.'
+        },
+        items: [
+          { name: 'Партия термопринтеров этикеток Xprinter XP-365B (USB+LAN)', unit: 'шт.', okei: '796', qty: 4, price: 8900 },
+          { name: 'Настройка шаблонов Честный ЗНАК и калибровка 58×40 мм', unit: 'усл.', okei: '796', qty: 1, price: 6500 }
+        ]
+      },
+      nonds: {
+        docNumber: '45/БН',
+        docDate: '2026-12-02',
+        basis: 'Без договора (оплата по счету, УСН без НДС)',
+        vatRate: 0,
+        vatMode: 'inclusive',
+        updStatus: 2,
+        supplier: {
+          name: 'ИП Волков Алексей Сергеевич',
+          inn: '771543219898',
+          kpp: '',
+          address: '127254, г. Москва, Огородный проезд, д. 16',
+          bankName: 'АО «ТБанк»',
+          bik: '044525974',
+          correspAcc: '30101810145250000974',
+          personalAcc: '40802810800000456789',
+          director: 'Волков А.С.',
+          accountant: 'Не предусмотрен'
+        },
+        buyer: {
+          name: 'ООО "Вектор Ритейл"',
+          inn: '7725398127',
+          kpp: '772501001',
+          address: '115280, г. Москва, ул. Ленинская Слобода, д. 26',
+          signatory: 'Козлов Д.А.'
+        },
+        items: [
+          { name: 'Аудит и оптимизация юнит-экономики магазина (WB + Ozon)', unit: 'усл.', okei: '796', qty: 1, price: 24900 },
+          { name: 'Консультация по переходу на АУСН 8% в 2026 году', unit: 'час', okei: '356', qty: 2, price: 4500 }
+        ]
+      }
+    };
+
+    const state = JSON.parse(JSON.stringify(PRESETS.ooo22));
+
+    function calculateDocument() {
+      const r = Number(state.vatRate || 0);
+      const mode = state.vatMode;
+      let totNetKop = 0, totVatKop = 0, totGrossKop = 0;
+      const lines = state.items.map((it, idx) => {
+        const qty = Math.max(0, Number(it.qty) || 0);
+        const priceRub = Math.max(0, Number(it.price) || 0);
+        const inputKop = Math.round(qty * priceRub * 100);
+        let netKop = inputKop, vatKop = 0, grossKop = inputKop;
+        if (r > 0) {
+          if (mode === 'inclusive') {
+            grossKop = inputKop;
+            vatKop = Math.round((grossKop * r) / (100 + r));
+            netKop = grossKop - vatKop;
+          } else {
+            netKop = inputKop;
+            vatKop = Math.round((netKop * r) / 100);
+            grossKop = netKop + vatKop;
+          }
+        }
+        totNetKop += netKop;
+        totVatKop += vatKop;
+        totGrossKop += grossKop;
+        const unitNetKop = qty > 0 ? Math.round(netKop / qty) : 0;
+        const grossPriceKop = qty > 0 ? Math.round(grossKop / qty) : Math.round(priceRub * 100);
+        return { ...it, idx: idx + 1, qty, priceRub, netKop, vatKop, grossKop, unitNetKop, grossPriceKop };
+      });
+      return { lines, totNetKop, totVatKop, totGrossKop };
+    }
+
+    function buildGostString(totGrossKop) {
+      const s = state.supplier;
+      const clean = (v) => String(v || '').replace(/[|\r\n]+/g, ' ').trim();
+      const vatTxt = state.vatRate === 0 ? 'Без НДС' : `в т.ч. НДС ${state.vatRate}%`;
+      const purpose = clean(`Оплата по счету № ${state.docNumber} от ${formatRuDate(state.docDate)}. ${vatTxt}`);
+      const parts = [
+        'ST00012',
+        `Name=${clean(s.name)}`,
+        `PersonalAcc=${clean(s.personalAcc)}`,
+        `BankName=${clean(s.bankName)}`,
+        `BIC=${clean(s.bik)}`,
+        `CorrespAcc=${clean(s.correspAcc)}`,
+        `PayeeINN=${clean(s.inn)}`
+      ];
+      const kpp = clean(s.kpp);
+      if (kpp) parts.push(`KPP=${kpp}`);
+      parts.push(`Sum=${Math.max(0, Math.round(totGrossKop))}`);
+      parts.push(`Purpose=${purpose}`);
+      return parts.join('|');
+    }
+
+    function renderInvoiceSheet(calc, withDemoWatermark) {
+      const s = state.supplier;
+      const b = state.buyer;
+      const gost = buildGostString(calc.totGrossKop);
+      const qrSvg = generateQrSvg(gost);
+      const vatLine = state.vatRate === 0
+        ? 'Без налога (НДС)'
+        : `В том числе НДС (${state.vatRate}%):`;
+      const vatSumVal = state.vatRate === 0 ? '—' : fmtMoney(calc.totVatKop);
+
+      const rowsHtml = calc.lines.map(r => `
+        <tr>
+          <td class="c">${r.idx}</td>
+          <td>${esc(r.name)}</td>
+          <td class="r">${fmtQty(r.qty)}</td>
+          <td class="c">${esc(r.unit)}</td>
+          <td class="r">${fmtMoney(r.grossPriceKop)}</td>
+          <td class="r">${fmtMoney(r.grossKop)}</td>
+        </tr>
+      `).join('');
+
+      return `
+      <div class="a4-sheet">
+        ${withDemoWatermark ? `<div class="a4-watermark" aria-hidden="true"><span>ОБРАЗЕЦ DEMO • #ORD-005</span></div>` : ''}
+        <div class="inv-head-wrap">
+          <table class="bank-tbl">
+            <tr>
+              <td colspan="2" rowspan="2">
+                <strong>${esc(s.bankName)}</strong>
+                <div class="bank-sub">Банк получателя</div>
+              </td>
+              <td style="width:46px;">БИК</td>
+              <td style="width:140px;">${esc(s.bik)}</td>
+            </tr>
+            <tr>
+              <td>Сч. №</td>
+              <td>${esc(s.correspAcc)}</td>
+            </tr>
+            <tr>
+              <td>ИНН ${esc(s.inn)}</td>
+              <td>КПП ${esc(s.kpp || '—')}</td>
+              <td rowspan="2">Сч. №</td>
+              <td rowspan="2">${esc(s.personalAcc)}</td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <strong>${esc(s.name)}</strong>
+                <div class="bank-sub">Получатель</div>
+              </td>
+            </tr>
+          </table>
+          <div class="qr-card">
+            ${qrSvg}
+            <div class="qr-lbl">QR по ГОСТ Р 56042-2014</div>
+          </div>
+        </div>
+
+        <div class="doc-h1">Счет на оплату № ${esc(state.docNumber)} от ${esc(formatRuDate(state.docDate))}</div>
+
+        <table class="meta-tbl">
+          <tr><td class="meta-k">Поставщик:</td><td><strong>${esc(s.name)}</strong>, ИНН ${esc(s.inn)}${s.kpp ? ', КПП ' + esc(s.kpp) : ''}, ${esc(s.address)}</td></tr>
+          <tr><td class="meta-k">Покупатель:</td><td><strong>${esc(b.name)}</strong>, ИНН ${esc(b.inn)}${b.kpp ? ', КПП ' + esc(b.kpp) : ''}, ${esc(b.address)}</td></tr>
+          <tr><td class="meta-k">Основание:</td><td>${esc(state.basis || '—')}</td></tr>
+        </table>
+
+        <table class="doc-tbl">
+          <thead>
+            <tr>
+              <th style="width:28px;">№</th>
+              <th>Товары (работы, услуги)</th>
+              <th style="width:58px;">Кол-во</th>
+              <th style="width:44px;">Ед.</th>
+              <th style="width:90px;">Цена</th>
+              <th style="width:98px;">Сумма</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+
+        <div class="totals-box">
+          <div><span>Итого:</span><span>${fmtMoney(calc.totGrossKop)}</span></div>
+          <div><span>${vatLine}</span><span>${vatSumVal}</span></div>
+          <div class="grand"><span>Всего к оплате:</span><span>${fmtMoney(calc.totGrossKop)}</span></div>
+        </div>
+
+        <div class="words-line">
+          Всего наименований ${calc.lines.length}, на сумму ${fmtMoney(calc.totGrossKop)} руб.<br>
+          <strong>${esc(amountInWords(calc.totGrossKop))}</strong>
+        </div>
+
+        <div class="inv-signs">
+          <div>Руководитель _______________________ (${esc(s.director)})</div>
+          <div>Бухгалтер _______________________ (${esc(s.accountant)})</div>
+          
+        </div>
+
+        <div class="inv-note">
+          Внимание! Оплата данного счета означает согласие с условиями поставки товара / оказания услуг. Отсканируйте QR-код в приложении банка (СберБизнес, Т-Бизнес, Альфа, ВТБ) — реквизиты и сумма подставятся автоматически по стандарту ГОСТ Р 56042-2014 (ST00012).
+        </div>
+      </div>`;
+    }
+
+    
+    function jumpToPaywall(reason) {
+      showToast(reason || 'Функция доступна в Pro-версии (690 ₽, #ORD-005).');
+      const pw = document.getElementById('paywall-unlock');
+      if (pw) pw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    document.querySelectorAll('[data-locked="1"]').forEach(el => {
+      el.addEventListener('click', () => {
+        jumpToPaywall('Акт, УПД 2026, безлимит позиций и PNG-печать без водяного знака — в Pro-версии за 690 ₽.');
+      });
+    });
+
+    function buildActiveHtml(calc) {
+      return renderInvoiceSheet(calc, true);
+    }
+
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__tTimer);
+      window.__tTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function updateValidationBadges() {
+      const setVal = (id, res) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = res.cls;
+        el.textContent = res.msg;
+      };
+      setVal('v-s-inn', validateInn(state.supplier.inn));
+      setVal('v-s-kpp', validateKpp(state.supplier.kpp));
+      setVal('v-s-bik', validateBik(state.supplier.bik));
+      setVal('v-s-rs', validateCbrAcc(state.supplier.bik, state.supplier.personalAcc, false));
+      setVal('v-s-ks', validateCbrAcc(state.supplier.bik, state.supplier.correspAcc, true));
+      setVal('v-b-inn', validateInn(state.buyer.inn));
+    }
+
+    function recalcAndRender() {
+      updateValidationBadges();
+      const calc = calculateDocument();
+      const gost = buildGostString(calc.totGrossKop);
+      document.getElementById('gost-string-out').textContent = gost;
+      document.getElementById('preview-stage').innerHTML = buildActiveHtml(calc);
+      const cnt = document.getElementById('items-counter');
+      if (cnt) {
+        cnt.textContent = IS_DEMO ? `${state.items.length} / ${DEMO_MAX_ITEMS} (Demo)` : `${state.items.length} поз. (PRO)`;
+      }
+      document.querySelectorAll('.item-card').forEach((card, idx) => {
+        const sumEl = card.querySelector('.item-sum');
+        if (sumEl && calc.lines[idx]) sumEl.textContent = fmtMoney(calc.lines[idx].grossKop) + ' ₽';
+      });
+    }
+
+    function renderItemsEditor() {
+      const list = document.getElementById('items-list');
+      list.innerHTML = '';
+      state.items.forEach((it, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-top">
+            <span class="item-num">${idx + 1}</span>
+            <input type="text" class="it-name" placeholder="Наименование товара или услуги">
+            <button type="button" class="item-del" title="Удалить позицию">&times;</button>
+          </div>
+          <div class="item-nums">
+            <div><label>Ед.</label><input type="text" class="it-unit"></div>
+            <div><label>Кол-во</label><input type="number" class="it-qty" step="any" min="0"></div>
+            <div><label>Цена (₽)</label><input type="number" class="it-price" step="0.01" min="0"></div>
+            <div class="item-sum">0,00 ₽</div>
+          </div>
+        `;
+        card.querySelector('.it-name').value = it.name;
+        card.querySelector('.it-unit').value = it.unit;
+        card.querySelector('.it-qty').value = it.qty;
+        card.querySelector('.it-price').value = it.price;
+
+        card.querySelector('.it-name').addEventListener('input', (e) => { state.items[idx].name = e.target.value; recalcAndRender(); });
+        card.querySelector('.it-unit').addEventListener('input', (e) => { state.items[idx].unit = e.target.value; recalcAndRender(); });
+        card.querySelector('.it-qty').addEventListener('input', (e) => { state.items[idx].qty = e.target.value; recalcAndRender(); });
+        card.querySelector('.it-price').addEventListener('input', (e) => { state.items[idx].price = e.target.value; recalcAndRender(); });
+        card.querySelector('.item-del').addEventListener('click', () => {
+          if (state.items.length <= 1) { showToast('В документе должна остаться хотя бы 1 позиция.'); return; }
+          state.items.splice(idx, 1);
+          renderItemsEditor();
+          recalcAndRender();
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function bindField(elId, getObj, key) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.addEventListener('input', (e) => {
+        getObj()[key] = e.target.value;
+        recalcAndRender();
+      });
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('f-doc-num').value = state.docNumber;
+      document.getElementById('f-doc-date').value = state.docDate;
+      document.getElementById('f-vat-rate').value = String(state.vatRate);
+      document.getElementById('f-vat-mode').value = state.vatMode;
+      document.getElementById('f-basis').value = state.basis;
+      const updSel = document.getElementById('f-upd-status');
+      if (updSel) updSel.value = String(state.updStatus || 1);
+
+      document.getElementById('s-name').value = state.supplier.name;
+      document.getElementById('s-inn').value = state.supplier.inn;
+      document.getElementById('s-kpp').value = state.supplier.kpp;
+      document.getElementById('s-addr').value = state.supplier.address;
+      document.getElementById('s-bik').value = state.supplier.bik;
+      document.getElementById('s-bank').value = state.supplier.bankName;
+      document.getElementById('s-rs').value = state.supplier.personalAcc;
+      document.getElementById('s-ks').value = state.supplier.correspAcc;
+      document.getElementById('s-dir').value = state.supplier.director;
+      document.getElementById('s-acc').value = state.supplier.accountant;
+
+      document.getElementById('b-name').value = state.buyer.name;
+      document.getElementById('b-inn').value = state.buyer.inn;
+      document.getElementById('b-kpp').value = state.buyer.kpp;
+      document.getElementById('b-addr').value = state.buyer.address;
+      document.getElementById('b-sig').value = state.buyer.signatory;
+      renderItemsEditor();
+    }
+
+    bindField('f-doc-num', () => state, 'docNumber');
+    bindField('f-doc-date', () => state, 'docDate');
+    bindField('f-basis', () => state, 'basis');
+    document.getElementById('f-vat-rate').addEventListener('change', (e) => { state.vatRate = Number(e.target.value); recalcAndRender(); });
+    document.getElementById('f-vat-mode').addEventListener('change', (e) => { state.vatMode = e.target.value; recalcAndRender(); });
+
+    bindField('s-name', () => state.supplier, 'name');
+    bindField('s-inn', () => state.supplier, 'inn');
+    bindField('s-kpp', () => state.supplier, 'kpp');
+    bindField('s-addr', () => state.supplier, 'address');
+    bindField('s-bik', () => state.supplier, 'bik');
+    bindField('s-bank', () => state.supplier, 'bankName');
+    bindField('s-rs', () => state.supplier, 'personalAcc');
+    bindField('s-ks', () => state.supplier, 'correspAcc');
+    bindField('s-dir', () => state.supplier, 'director');
+    bindField('s-acc', () => state.supplier, 'accountant');
+
+    bindField('b-name', () => state.buyer, 'name');
+    bindField('b-inn', () => state.buyer, 'inn');
+    bindField('b-kpp', () => state.buyer, 'kpp');
+    bindField('b-addr', () => state.buyer, 'address');
+    bindField('b-sig', () => state.buyer, 'signatory');
+
+    document.getElementById('btn-add-item').addEventListener('click', () => {
+      if (IS_DEMO && state.items.length >= DEMO_MAX_ITEMS) {
+        jumpToPaywall(`В Demo-версии доступно до ${DEMO_MAX_ITEMS} позиций. Безлимит + вставка из Excel — в Pro (690 ₽).`);
+        return;
+      }
+      state.items.push({ name: 'Новая услуга / товар', unit: 'шт.', okei: '796', qty: 1, price: 5000 });
+      renderItemsEditor();
+      recalcAndRender();
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => { window.print(); });
+
+    document.getElementById('btn-copy-gost').addEventListener('click', () => {
+      const text = document.getElementById('gost-string-out').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Платежная строка GOST ST00012 скопирована!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast('Платежная строка GOST ST00012 скопирована!');
+      }
+    });
+
+    function applyPreset(key) {
+      const p = JSON.parse(JSON.stringify(PRESETS[key]));
+      Object.assign(state, p);
+      if (IS_DEMO && state.items.length > DEMO_MAX_ITEMS) state.items = state.items.slice(0, DEMO_MAX_ITEMS);
+      syncInputsFromState();
+      recalcAndRender();
+      showToast('Загружен пример реквизитов и позиций 2026.');
+    }
+    document.getElementById('btn-preset-ooo22').addEventListener('click', () => applyPreset('ooo22'));
+    document.getElementById('btn-preset-ip5').addEventListener('click', () => applyPreset('ip5'));
+    document.getElementById('btn-preset-nonds').addEventListener('click', () => applyPreset('nonds'));
+
+    syncInputsFromState();
+    recalcAndRender();
+  </script>
+</body>
+</html>

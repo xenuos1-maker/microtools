@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0a1122"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </linearGradient>
+    <radialGradient id="glowTopLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 70) rotate(28) scale(560 360)">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBottomRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1030 530) rotate(-25) scale(520 340)">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="cardSurface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#canvasBg)"/>
+  <rect width="1200" height="630" fill="url(#gridPattern)"/>
+  <rect width="1200" height="630" fill="url(#glowTopLeft)"/>
+  <rect width="1200" height="630" fill="url(#glowBottomRight)"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#accentBar)"/>
+
+  <!-- Outer subtle frame -->
+  <rect x="20" y="20" width="1160" height="590" rx="24" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  
+  
+  <g transform="translate(60, 56)">
+    <path d="M18 1L32 6V17.2C32 25.6 25.9 32.3 18 35C10.1 32.3 4 25.6 4 17.2V6L18 1Z" fill="#0f172a" stroke="url(#accentBar)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M9.5 24.5L13.6 11.8H16.2L18.4 18.4M10.8 20.6H16.6" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 13.7C25.3 12.5 23.9 11.9 22.3 11.9C20.5 11.9 19.3 12.9 19.3 14.3C19.3 15.7 20.6 16.3 22.6 16.8C24.8 17.4 26.3 18.2 26.3 20.3C26.3 22.5 24.5 24.1 22 24.1C20.1 24.1 18.7 23.3 18 22" stroke="#f8fafc" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="48" y="17" fill="#f8fafc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" letter-spacing="0.06em">AGENTSYNDICATE</text>
+    <text x="48" y="34" fill="#94a3b8" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace" font-size="12" font-weight="600" letter-spacing="0.08em">OFFLINE FINTECH MICROTOOLS 2026</text>
+  </g>
+
+
+  <!-- Left hero block -->
+  <rect x="60" y="124" width="320" height="32" rx="16" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="220" y="145" text-anchor="middle" fill="#6ee7b7" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="0.05em">6 ОФЛАЙН B2B-УТИЛИТ • БЕЗ ПОДПИСОК</text>
+
+  <text x="60" y="216" fill="#f8fafc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="48" font-weight="900" letter-spacing="-0.02em">Приватные</text>
+  <text x="60" y="272" fill="#38bdf8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="48" font-weight="900" letter-spacing="-0.02em">B2B микро-сервисы</text>
+  <text x="60" y="328" fill="#34d399" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" letter-spacing="-0.02em">для РФ-рынка 2026</text>
+
+  <text x="60" y="382" fill="#cbd5e1" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="500">Работают 100% локально во вкладке браузера:</text>
+  <text x="60" y="412" fill="#94a3b8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="500">файлы, прайсы, выписки 1С и КИЗ не покидают ПК.</text>
+
+  <!-- Feature pills -->
+  <g transform="translate(60, 452)">
+    <rect x="0" y="0" width="166" height="44" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.2"/>
+    <text x="83" y="27" text-anchor="middle" fill="#7dd3fc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">0 байт на сервер</text>
+
+    <rect x="180" y="0" width="176" height="44" rx="12" fill="#0f172a" stroke="#6366f1" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="268" y="27" text-anchor="middle" fill="#c7d2fe" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Законы РФ 2026</text>
+
+    <rect x="370" y="0" width="168" height="44" rx="12" fill="#0f172a" stroke="#10b981" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="454" y="27" text-anchor="middle" fill="#6ee7b7" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Pro от 690 &#8381;</text>
+  </g>
+
+  
+  <g transform="translate(636, 66)">
+    <rect width="244" height="146" rx="16" fill="url(#cardSurface)" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.4"/>
+    <rect x="14" y="14" width="76" height="24" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="52" y="30" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace" font-size="11.5" font-weight="700">#ORD-001</text>
+    <rect x="152" y="14" width="78" height="24" rx="12" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="191" y="30" text-anchor="middle" fill="#fde047" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="800">2 900 ₽</text>
+    <text x="16" y="70" fill="#f8fafc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800">Юнит-экономика WB / Ozon</text>
+    <text x="16" y="95" fill="#94a3b8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">УСН + НДС 5%/7%/22%</text>
+    <line x1="16" y1="112" x2="228" y2="112" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="22" cy="128" r="4" fill="#10b981"/>
+    <text x="33" y="132" fill="#6ee7b7" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Offline Demo + Pro</text>
+  </g>
+  <g transform="translate(898, 66)">
+    <rect width="244" height="146" rx="16" fill="url(#cardSurface)" stroke="#6366f1" stroke-opacity="0.38" stroke-width="1.4"/>
+    <rect x="14" y="14" width="76" height="24" rx="12" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="52" y="30" text-anchor="middle" fill="#6366f1" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace" font-size="11.5" font-weight="700">#ORD-002</text>
+    <rect x="152" y="14" width="78" height="24" rx="12" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="191" y="30" text-anchor="middle" fill="#fde047" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="800">990 ₽</text>
+    <text x="16" y="70" fill="#f8fafc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800">Выписки 1С ↔ Excel</text>
+    <text x="16" y="95" fill="#94a3b8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">kl_to_1c.txt CP1251</text>
+    <line x1="16" y1="112" x2="228" y2="112" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="22" cy="128" r="4" fill="#10b981"/>
+    <text x="33" y="132" fill="#6ee7b7" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Offline Demo + Pro</text>
+  </g>
+  <g transform="translate(636, 228)">
+    <rect width="244" height="146" rx="16" fill="url(#cardSurface)" stroke="#10b981" stroke-opacity="0.38" stroke-width="1.4"/>
+    <rect x="14" y="14" width="76" height="24" rx="12" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="52" y="30" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace" font-size="11.5" font-weight="700">#ORD-003</text>
+    <rect x="152" y="14" width="78" height="24" rx="12" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="191" y="30" text-anchor="middle" fill="#fde047" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="800">990 ₽</text>
+    <text x="16" y="70" fill="#f8fafc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800">Очиститель B2B-баз РФ</text>
+    <text x="16" y="95" fill="#94a3b8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">+7 • ИНН/ОГРН • Дубли</text>
+    <line x1="16" y1="112" x2="228" y2="112" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="22" cy="128" r="4" fill="#10b981"/>
+    <text x="33" y="132" fill="#6ee7b7" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Offline Demo + Pro</text>
+  </g>
+  <g transform="translate(898, 228)">
+    <rect width="244" height="146" rx="16" fill="url(#cardSurface)" stroke="#34d399" stroke-opacity="0.38" stroke-width="1.4"/>
+    <rect x="14" y="14" width="76" height="24" rx="12" fill="#34d399" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="52" y="30" text-anchor="middle" fill="#34d399" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace" font-size="11.5" font-weight="700">#ORD-004</text>
+    <rect x="152" y="14" width="78" height="24" rx="12" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="191" y="30" text-anchor="middle" fill="#fde047" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="800">790 ₽</text>
+    <text x="16" y="70" fill="#f8fafc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800">Налоги 2026: ПСН / АУСН</text>
+    <text x="16" y="95" fill="#94a3b8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">Порог 20 млн ₽ vs 60 млн</text>
+    <line x1="16" y1="112" x2="228" y2="112" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="22" cy="128" r="4" fill="#10b981"/>
+    <text x="33" y="132" fill="#6ee7b7" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Offline Demo + Pro</text>
+  </g>
+  <g transform="translate(636, 390)">
+    <rect width="244" height="146" rx="16" fill="url(#cardSurface)" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.4"/>
+    <rect x="14" y="14" width="76" height="24" rx="12" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="52" y="30" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace" font-size="11.5" font-weight="700">#ORD-005</text>
+    <rect x="152" y="14" width="78" height="24" rx="12" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="191" y="30" text-anchor="middle" fill="#fde047" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="800">690 ₽</text>
+    <text x="16" y="70" fill="#f8fafc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800">Счет с QR + Акт + УПД</text>
+    <text x="16" y="95" fill="#94a3b8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">ГОСТ ST00012 • НДС 2026</text>
+    <line x1="16" y1="112" x2="228" y2="112" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="22" cy="128" r="4" fill="#10b981"/>
+    <text x="33" y="132" fill="#6ee7b7" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Offline Demo + Pro</text>
+  </g>
+  <g transform="translate(898, 390)">
+    <rect width="244" height="146" rx="16" fill="url(#cardSurface)" stroke="#a78bfa" stroke-opacity="0.38" stroke-width="1.4"/>
+    <rect x="14" y="14" width="76" height="24" rx="12" fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="52" y="30" text-anchor="middle" fill="#a78bfa" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace" font-size="11.5" font-weight="700">#ORD-006</text>
+    <rect x="152" y="14" width="78" height="24" rx="12" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="191" y="30" text-anchor="middle" fill="#fde047" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="800">890 ₽</text>
+    <text x="16" y="70" fill="#f8fafc" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="800">Этикетки WB &amp; Ozon + КИЗ</text>
+    <text x="16" y="95" fill="#94a3b8" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">58×40 • Честный ЗНАК</text>
+    <line x1="16" y1="112" x2="228" y2="112" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="22" cy="128" r="4" fill="#10b981"/>
+    <text x="33" y="132" fill="#6ee7b7" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Offline Demo + Pro</text>
+  </g>
+
+
+  <!-- Bottom trust strip -->
+  <line x1="60" y1="548" x2="1140" y2="548" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="70" cy="577" r="5" fill="#10b981"/>
+  <text x="86" y="582" fill="#e2e8f0" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">100% в браузере &#8226; 0 &#8381; серверов &#8226; @Alexey_492</text>
+  <text x="1140" y="582" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace" font-size="15" font-weight="600">xenuos1-maker.github.io/microtools</text>
+</svg>
